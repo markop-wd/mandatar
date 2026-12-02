@@ -757,7 +757,8 @@
     isprazni(kutija);
     if (!P.grupe || !P.grupe.length) { kutija.hidden = true; return; }
     kutija.hidden = false;
-    var opcije = [{ id: "svi", kratko: "Svi", boja: "" }].concat(P.grupe);
+    // Mračne sile se pojavljuju tek kad obične pare nestanu.
+    var opcije = [{ id: "svi", kratko: "Svi", boja: "" }].concat(P.grupe.filter(function (g) { return g.id !== "zli" || stanje.mracno; }));
     opcije.forEach(function (g) {
       var d = el("button", "filter" + (stanje.filter === g.id ? " ukljucen" : ""), g.kratko || g.naziv);
       d.type = "button";
@@ -865,6 +866,7 @@
 
     var prethodna = null;
     redosled.forEach(function (l) {
+      if (l.grupa === "zli" && !stanje.mracno) return;
       if (stanje.filter !== "svi" && l.grupa !== stanje.filter) return;
       var grupa = grupaPoId[l.grupa];
       if (grupa && grupa.id !== prethodna) {
