@@ -378,6 +378,42 @@ button:focus-visible { outline: 3px solid var(--crveno); outline-offset: 2px; }
 .resor-ukloni:disabled:hover { background: none; color: var(--bledo); }
 .lik-posledica { background: #a100ff; }
 
+/* dovedeni i povučeni članovi, pravila na kartici, vest u natpisu */
+.cena-dzabe { background: #111111; color: #ffe500; transform: rotate(-2deg); }
+.resor-doveo,
+.ishod-doveo {
+  justify-self: start;
+  align-self: flex-start;
+  font-family: var(--kucani);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #111111;
+  background: #ffffff;
+  border: 2px solid #111111;
+  padding: 0 6px;
+}
+.lik-pravilo {
+  align-self: flex-start;
+  font-family: var(--kucani);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #ffe500;
+  background: #111111;
+  padding: 1px 6px;
+}
+.birate-vest { list-style: none; margin: 12px 0 0; padding: 0; }
+.birate-vest li {
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 3px 9px;
+  background: #111111;
+  color: #ffffff;
+  font-weight: 800;
+  border-left: 8px solid #e3120b;
+}
+
 /* ---------- filteri po grupama ---------- */
 .filteri { display: flex; flex-wrap: wrap; gap: 8px; }
 .filter {
@@ -610,6 +646,46 @@ button:focus-visible { outline: 3px solid var(--crveno); outline-offset: 2px; }
   .ishod-zbir dd { margin-bottom: 8px; }
 }
 .ishod-dugmad { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- hronika: šta će biti posle 1, 2, 4 i 10 godina ---------- */
+.hronika { margin: 0 0 20px; }
+.hronika-naslov {
+  display: inline-block;
+  margin: 0 0 4px;
+  padding: 4px 12px 2px;
+  font-family: var(--naslovni);
+  font-size: 1.5rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--ivica);
+  color: var(--papir);
+}
+.hronika-lista { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 6px solid var(--ivica); }
+.hronika-stavka { display: flex; flex-direction: column; gap: 5px; padding: 12px 0; }
+.hronika-stavka + .hronika-stavka { border-top: 2px dashed var(--ivica); }
+.hronika-glava { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.hronika-godina {
+  font-family: var(--kucani);
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #111111;
+  background: #ffe500;
+  border: 2px solid #111111;
+  padding: 0 8px;
+}
+.hronika-stanje {
+  font-family: var(--kucani);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--zeleno);
+  padding: 2px 7px;
+}
+.hronika-stavka.posle-pada .hronika-stanje { background: #e3120b; }
+.hronika-tekst { font-weight: 600; max-width: 66ch; }
 
 /* ---------- telefon ---------- */
 @media (max-width: 800px) {

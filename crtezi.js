@@ -84,6 +84,18 @@
         oblik("M20.5 41 L21.5 34.5 L26.5 34.5 L27.5 41 Z", "#fff") +
         linija("M22.5 33 Q23.5 31.5 22.5 30.6 M25.5 33 Q26.5 31.5 25.5 30.6", "#cfc7bb", 0.7);
     }
+    if (tip === "ktulu") {
+      return oblik("M4 48 C4 38 12 34 24 34 C36 34 44 38 44 48 Z", "#1f5a4a") +
+        oblik("M6 30 C2 22 5 16 11 17 L13 30 Z", "#2f7a63") + oblik("M42 30 C46 22 43 16 37 17 L35 30 Z", "#2f7a63") +
+        '<ellipse cx="24" cy="17" rx="13.5" ry="12.5" fill="#3d9a7c"/>' +
+        '<ellipse cx="18" cy="9" rx="2.2" ry="1.4" fill="#2f7a63"/><ellipse cx="29.5" cy="7.5" rx="1.8" ry="1.2" fill="#2f7a63"/><ellipse cx="24" cy="5.5" rx="1.4" ry="1" fill="#2f7a63"/>' +
+        '<ellipse cx="18" cy="18" rx="3.2" ry="2.3" fill="#ffe500"/><ellipse cx="30" cy="18" rx="3.2" ry="2.3" fill="#ffe500"/>' +
+        '<ellipse cx="18" cy="18" rx="2.4" ry="0.7" fill="' + TAMNO + '"/><ellipse cx="30" cy="18" rx="2.4" ry="0.7" fill="' + TAMNO + '"/>' +
+        linija("M14 13.4 L21.6 15.8 M34 13.4 L26.4 15.8", "#1f5a4a", 1.5) +
+        linija("M17 25 C15 31 19 35 16 41", "#3d9a7c", 3.4) + linija("M21.5 26 C20.5 33 23.5 37 21.5 44", "#3d9a7c", 3.4) +
+        linija("M26.5 26 C27.5 33 24.5 37 26.5 44", "#3d9a7c", 3.4) + linija("M31 25 C33 31 29 35 32 41", "#3d9a7c", 3.4) +
+        krug(16.4, 34, 0.8, "#bfe8d8") + krug(21.6, 36, 0.8, "#bfe8d8") + krug(26.4, 36, 0.8, "#bfe8d8") + krug(31.6, 34, 0.8, "#bfe8d8");
+    }
     if (tip === "zmaj") {
       return oblik("M6 48 C6 38 14 34 24 34 C34 34 42 38 42 48 Z", "#2f8f4a") +
         oblik("M13 14 L9 3 L18 10 Z", "#e7c14a") + oblik("M35 14 L39 3 L30 10 Z", "#e7c14a") +

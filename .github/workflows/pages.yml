@@ -25,7 +25,7 @@ jobs:
       - name: Samo fajlovi igre
         run: |
           mkdir sajt
-          cp index.html stil.css podaci.js crtezi.js igra.js sajt/
+          cp index.html stil.css podaci.js crtezi.js slika.js igra.js sajt/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
