@@ -43,60 +43,70 @@ window.PODACI = {
     {
       id: "predsednik",
       naziv: "Predsednik",
+      kratko: "Predsednik",
       opis: "Čestitke, odlikovanja i obraćanje naciji.",
       prazno: "Država je bez predsednika. Novogodišnju čestitku ove godine čita spiker."
     },
     {
       id: "premijer",
       naziv: "Predsednik vlade (premijer)",
+      kratko: "Premijer",
       opis: "Vodi sednice, čita ekspoze i odgovara za sve ostale.",
       prazno: "Sednice vlade niko ne vodi, pa su prvi put završene na vreme."
     },
     {
       id: "finansije",
       naziv: "Ministarstvo finansija",
+      kratko: "Finansije",
       opis: "Kasa, budžet i objašnjenje gde su pare.",
       prazno: "Kasa je ostala bez čuvara. Začudo, stanje je isto kao i pre."
     },
     {
       id: "spoljni",
       naziv: "Ministarstvo spoljnih poslova",
+      kratko: "Spoljni",
       opis: "Rukovanja, prijemi i izrazi duboke zabrinutosti.",
       prazno: "Na međunarodne skupove niko nije otišao. Primetio je samo ketering."
     },
     {
       id: "odbrana",
       naziv: "Ministarstvo odbrane",
+      kratko: "Odbrana",
       opis: "Parade, manevri i strogo poverljive fascikle.",
       prazno: "Odbranu zemlje privremeno je preuzeo portir sa kapije kasarne."
     },
     {
       id: "prosveta",
       naziv: "Ministarstvo prosvete",
+      kratko: "Prosveta",
       opis: "Škole, lektira i večita reforma.",
       prazno: "Bez ministra, reforma školstva je prvi put prošla bez izmena."
     },
     {
       id: "zdravlje",
       naziv: "Ministarstvo zdravlja",
+      kratko: "Zdravlje",
       opis: "Čekaonice, uputi i čaj od nane.",
       prazno: "Zdravstvo vodi automat za kafu iz čekaonice. Lista čekanja se nije promenila."
     },
     {
       id: "pravda",
       naziv: "Ministarstvo pravde",
+      kratko: "Pravda",
       opis: "Zakoni, pečati i rok koji ističe sutra.",
       prazno: "Pravda je spora, a bez ministra je i zvanično na godišnjem odmoru."
     },
     {
       id: "infrastruktura",
       naziv: "Ministarstvo infrastrukture i energetike",
+      kratko: "Infrastruktura",
       opis: "Putevi, struja i svečano presecanje vrpci.",
       prazno: "Vrpce su ostale nepresečene. Makaze su vraćene u magacin, uz revers."
     },
     {
       id: "kultura",
       naziv: "Ministarstvo kulture i informisanja",
+      kratko: "Kultura",
       opis: "Pozorišta, saopštenja i vesti u pola osam.",
       prazno: "Saopštenja za javnost piše dežurni domar. Kritika je, kažu, blagonaklona."
     }

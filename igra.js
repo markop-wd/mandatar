@@ -469,18 +469,67 @@
     document.documentElement.style.setProperty("--kasa-v", k.offsetHeight + "px");
   }
 
-  /* Posle izbora resora na telefonu spisak kandidata dolazi pod prst. */
+  /* Posle izbora mesta strana se vraća na veliki natpis "Birate" i spisak kandidata. */
   function naKandidate() {
-    if (!uzak()) return;
-    var n = document.getElementById("n-likovi");
+    var n = document.getElementById("birate");
     if (n.scrollIntoView) n.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
+  /*
+    Veliki natpis: koje mesto se upravo bira, i traka sa svim mestima (dodir menja mesto).
+  */
+  function crtajBirate() {
+    var kutija = document.getElementById("birate");
+    isprazni(kutija);
+
+    var redni = 0, aktivno = null;
+    P.resori.forEach(function (r, i) { if (r.id === stanje.aktivan) { aktivno = r; redni = i + 1; } });
+
+    var glava = el("div", "birate-glava");
+    if (aktivno) {
+      var sadasnji = ministar(aktivno.id);
+      glava.appendChild(el("p", "birate-oznaka", sadasnji ? "Menjate" : "Birate"));
+      glava.appendChild(el("h2", "birate-mesto", aktivno.naziv));
+      glava.appendChild(el("p", "birate-opis", aktivno.opis));
+      var meta = el("p", "birate-meta");
+      meta.appendChild(el("span", "birate-broj", "Mesto " + redni + " od " + P.resori.length));
+      meta.appendChild(el("span", "birate-pare", "Na raspolaganju: " + iznos(raspolozivo())));
+      if (sadasnji) meta.appendChild(el("span", "birate-sad", "Sada: " + sadasnji.ime));
+      glava.appendChild(meta);
+    } else {
+      glava.appendChild(el("p", "birate-oznaka", "Gotovo"));
+      glava.appendChild(el("h2", "birate-mesto", "Sva mesta su popunjena"));
+      glava.appendChild(el("p", "birate-opis", "Dodirnite mesto u traci ispod ako želite zamenu."));
+    }
+    kutija.appendChild(glava);
+
+    var traka = el("div", "mesta");
+    traka.setAttribute("role", "group");
+    traka.setAttribute("aria-label", "Mesta u vladi");
+    P.resori.forEach(function (r, i) {
+      var l = ministar(r.id);
+      var d = el("button", "mesto" + (r.id === stanje.aktivan ? " aktivno" : "") + (l ? " popunjeno" : ""));
+      d.type = "button";
+      d.setAttribute("aria-pressed", r.id === stanje.aktivan ? "true" : "false");
+      d.setAttribute("aria-label", r.naziv + (l ? ": " + l.ime : ": upražnjeno"));
+      if (l) d.appendChild(znak(l));
+      else d.appendChild(el("span", "znak znak-prazan", String(i + 1)));
+      d.appendChild(el("span", "mesto-ime", r.kratko || r.naziv));
+      d.addEventListener("click", function () { izaberiResor(r.id); });
+      traka.appendChild(d);
+    });
+    kutija.appendChild(traka);
+
+    // Na telefonu aktivno mesto u traci treba da bude vidljivo bez prevlačenja.
+    var akt = traka.querySelector(".mesto.aktivno");
+    if (akt && traka.scrollTo) traka.scrollTo({ left: Math.max(0, akt.offsetLeft - traka.clientWidth / 2 + akt.offsetWidth / 2) });
   }
 
   function crtajLikove() {
     var poruka = document.getElementById("za-resor");
     if (stanje.aktivan) {
       var r = P.resori.filter(function (x) { return x.id === stanje.aktivan; })[0];
-      poruka.textContent = "Birate za: " + r.naziv + ". Na raspolaganju: " + iznos(raspolozivo()) + ".";
+      poruka.textContent = "Birate: " + r.naziv + " · " + iznos(raspolozivo());
     } else {
       poruka.textContent = "Sva mesta su popunjena. Izaberite mesto ako želite zamenu.";
     }
@@ -648,6 +697,7 @@
     crtajResore();
     crtajFiltere();
     crtajLikove();
+    crtajBirate();
     meriKasu();
   }
 

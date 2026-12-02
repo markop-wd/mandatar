@@ -33,26 +33,28 @@
   </div>
 
   <main class="omot">
-    <p class="uputstvo">
-      Izaberite mesto, od predsednika do ministara, pa lika koji će ga zauzeti. Svako ima cenu, a kasa je jedna.
-      Kasa je mala: ko hoće punu vladu, moraće da pozove i neku mračnu silu. One pune kasu, ali imaju posledice.
-    </p>
 
     <section id="ishod" class="ishod" hidden tabindex="-1" aria-label="Ishod"></section>
 
-    <div class="tabla">
-      <section class="stub" aria-labelledby="n-resori">
-        <h2 id="n-resori">Sastav</h2>
-        <ol id="resori" class="resori"></ol>
-      </section>
+    <section class="birate" id="birate" aria-live="polite" aria-label="Mesto koje se bira"></section>
+    <p class="uputstvo">
+      Birajte redom, od predsednika do ministara: dodirnite lika i mesto je popunjeno. Svako ima cenu, a kasa je jedna.
+      Kasa je mala: ko hoće punu vladu, moraće da pozove i neku mračnu silu. One pune kasu, ali imaju posledice.
+    </p>
 
-      <section class="stub" aria-labelledby="n-likovi">
+    <div class="tabla">
+      <section class="stub stub-likovi" aria-labelledby="n-likovi">
         <div class="stub-glava">
           <h2 id="n-likovi">Kandidati</h2>
           <div class="filteri" id="filteri" role="group" aria-label="Prikaži"></div>
         </div>
         <p class="za-resor" id="za-resor"></p>
         <ul id="likovi" class="likovi"></ul>
+      </section>
+
+      <section class="stub stub-sastav" aria-labelledby="n-resori">
+        <h2 id="n-resori">Sastav</h2>
+        <ol id="resori" class="resori"></ol>
       </section>
     </div>
   </main>
