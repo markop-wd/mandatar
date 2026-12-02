@@ -816,6 +816,8 @@
         var naslov = el("li", "grupa-naslov");
         naslov.style.setProperty("--boja-grupe", grupa.boja || "");
         naslov.appendChild(el("span", "grupa-ime", grupa.naziv));
+        var uGrupi = P.likovi.filter(function (x) { return x.grupa === grupa.id; }).length;
+        naslov.appendChild(el("span", "grupa-broj", String(uGrupi)));
         lista.appendChild(naslov);
       }
       var gde = resorLika(l.id);
