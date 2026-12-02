@@ -305,7 +305,7 @@
     svg.setAttribute("focusable", "false");
     svg.innerHTML =
       '<defs><clipPath id="' + id + '"><circle cx="24" cy="24" r="24"/></clipPath></defs>' +
-      '<circle cx="24" cy="24" r="24" fill="hsl(' + (nijansa || 0) + ',55%,86%)"/>' +
+      '<circle cx="24" cy="24" r="24" fill="hsl(' + (nijansa || 0) + ',92%,62%)"/>' +
       '<g clip-path="url(#' + id + ')">' + (opis.tip ? posebni(opis.tip) : lice(opis)) + "</g>";
     return svg;
   };

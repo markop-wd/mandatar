@@ -31,9 +31,9 @@ window.PODACI = {
 
   /* Grupe u koje su likovi podeljeni (redosled prikaza). "boja" je naglasak grupe. */
   grupe: [
-    { id: "komsiluk", naziv: "Komšiluk", kratko: "Komšiluk", boja: "#d9822b" },
-    { id: "internet", naziv: "Internet", kratko: "Internet", boja: "#d1477a" },
-    { id: "sitnis", naziv: "Za sitne pare", kratko: "Sitne pare", boja: "#2f9a7a" }
+    { id: "komsiluk", naziv: "Komšiluk", kratko: "Komšiluk", boja: "#ff7a00" },
+    { id: "internet", naziv: "Internet", kratko: "Internet", boja: "#ff3d9a" },
+    { id: "sitnis", naziv: "Za sitne pare", kratko: "Sitne pare", boja: "#19c37d" }
   ],
 
   /* Mesta u vladi. Prva dva (predsednik, premijer) igra ističe zlatnom bojom. */
