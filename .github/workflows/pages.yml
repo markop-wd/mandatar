@@ -21,14 +21,14 @@ jobs:
       name: github-pages
       url: ${{ steps.objava.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Samo fajlovi igre
         run: |
           mkdir sajt
           cp index.html stil.css podaci.js crtezi.js igra.js sajt/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: sajt
       - id: objava
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
