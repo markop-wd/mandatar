@@ -200,7 +200,128 @@ button:focus-visible { outline: 3px solid var(--crveno); outline-offset: 2px; }
 .dugme.glavno:not(:disabled):hover { background: #111111; color: #ffe500; }
 .dugme.glavno:disabled { opacity: 0.4; }
 
-.uputstvo { font-family: var(--kucani); font-size: 0.92rem; color: var(--bledo); margin: 18px 0; max-width: 64ch; }
+.uputstvo {
+  list-style: none;
+  counter-reset: korak;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 20px;
+  padding: 0;
+  font-family: var(--kucani);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--bledo);
+}
+.uputstvo li { counter-increment: korak; display: flex; align-items: baseline; gap: 6px; }
+.uputstvo li::before {
+  content: counter(korak);
+  flex: 0 0 auto;
+  font-family: var(--naslovni);
+  font-weight: 400;
+  font-size: 1rem;
+  color: #111111;
+  background: #ffe500;
+  border: 2px solid #111111;
+  padding: 0 6px;
+}
+
+[hidden] { display: none !important; }
+
+/* ---------- Vlada dana: traka sa današnjim izazovom ---------- */
+.dana {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  background: var(--list);
+  border: 3px dashed var(--ivica);
+}
+.dana.ukljucena { background: #111111; color: #ffffff; border: 3px solid #111111; box-shadow: 6px 6px 0 #e3120b; }
+.dana-tekst { flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dana-oznaka { font-family: var(--kucani); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: var(--bledo); }
+.dana.ukljucena .dana-oznaka { color: #ffe500; }
+.dana-naziv { font-family: var(--naslovni); font-weight: 400; font-size: 1.5rem; line-height: 1.05; text-transform: uppercase; letter-spacing: 0.03em; }
+.dana-opis { font-size: 0.92rem; font-weight: 600; }
+.dana .dugme { color: #111111; }
+.dana .dugme.glavno { color: #ffffff; }
+.dana-uslovi, .izazov-uslovi { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 100%; }
+.dana-uslovi li, .izazov-uslovi li {
+  font-family: var(--kucani);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 1px 7px;
+  background: #e3120b;
+  color: #ffffff;
+}
+.dana-uslovi li.da, .izazov-uslovi li.da { background: #0a8f4f; }
+
+/* ---------- ocena i titula u ishodu ---------- */
+.ocena {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  margin: 0 0 18px;
+  border: 4px solid var(--ivica);
+  box-shadow: 6px 6px 0 var(--ivica);
+}
+.ocena-broj {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px 6px;
+  background: #ffe500;
+  color: #111111;
+}
+.ocena-vrednost { font-family: var(--naslovni); font-weight: 400; font-size: clamp(3.4rem, 15vw, 5.4rem); line-height: 0.9; }
+.ocena-oznaka { font-family: var(--kucani); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; }
+.ocena-od { font-family: var(--kucani); font-size: 0.74rem; font-weight: 800; }
+.ocena-titula {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 14px;
+  background: #111111;
+  color: #ffffff;
+}
+.ocena-titula .ocena-oznaka { color: #ffe500; }
+.titula-naziv { font-family: var(--naslovni); font-weight: 400; font-size: clamp(1.7rem, 7vw, 2.6rem); line-height: 1; text-transform: uppercase; letter-spacing: 0.02em; }
+.titula-tekst { font-size: 0.95rem; font-weight: 600; color: #e6e6e6; }
+
+.ishod-izazov {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 18px;
+  padding: 8px 12px;
+  border: 3px solid var(--ivica);
+  border-left: 12px solid #e3120b;
+}
+.ishod-izazov.ispunjen { border-left-color: #0a8f4f; }
+.izazov-ime { font-family: var(--naslovni); font-weight: 400; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.izazov-ishod { font-family: var(--kucani); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; color: #ffffff; background: #e3120b; padding: 1px 7px; }
+.ishod-izazov.ispunjen .izazov-ishod { background: #0a8f4f; }
+
+/* savez: zelena oznaka na kartici i u ishodu */
+.lik-savez {
+  align-self: flex-start;
+  font-family: var(--kucani);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: #0a8f4f;
+  padding: 1px 6px;
+}
+.svadja-posledica.dobra { background: #0a8f4f; }
 
 /* ---------- veliki natpis: koje mesto se bira ---------- */
 .birate {
@@ -810,11 +931,27 @@ button:focus-visible { outline: 3px solid var(--crveno); outline-offset: 2px; }
 }
 
 @media (max-width: 560px) {
-  .zaglavlje { padding: 18px 0 28px; }
-  .podnaslov { font-size: 0.88rem; }
-  .uputstvo { margin: 12px 0; }
-  .ozbiljno-veza { display: flex; }
-  .ozbiljno-strelica { margin-left: auto; }
+  /* Malo zaglavlje: naslov i veza u jednom redu, da izbor bude na prvom ekranu. */
+  .zaglavlje { padding: 8px 0 20px; }
+  .zaglavlje .omot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .zaglavlje h1 { font-size: 2.1rem; text-shadow: 2px 2px 0 #e3120b; }
+  .podnaslov { display: none; }
+  #ozbiljno { margin-top: 0; min-width: 0; }
+  .ozbiljno-veza { gap: 6px; padding: 3px 6px 3px 3px; border-width: 2px; box-shadow: 3px 3px 0 #ffe500; }
+  .ozbiljno-znacka { font-size: 0.7rem; }
+  .ozbiljno-za, .ozbiljno-protiv { padding: 5px 4px; }
+  #ozbiljno .ozbiljno-mali { font-size: 0; }
+  #ozbiljno .ozbiljno-mali::before { content: "Ozbiljnija vlada:"; font-size: 0.62rem; white-space: nowrap; }
+  .ozbiljno-naziv { font-size: 0.92rem; white-space: nowrap; }
+  .ozbiljno-strelica { font-size: 1rem; }
+  .ishod-ozbiljno { display: flex; padding: 7px 12px 7px 7px; border-width: 3px; }
+  .ishod-ozbiljno .ozbiljno-naziv { font-size: 1.25rem; }
+  .ishod-ozbiljno .ozbiljno-mali { font-size: 0.74rem; }
+  .ishod-ozbiljno .ozbiljno-strelica { margin-left: auto; }
+  .uputstvo { margin: 0 0 16px; font-size: 0.8rem; }
+  .birate { margin-top: 14px; }
+  .dana { margin-top: 14px; margin-bottom: 0; }
+  .dana .dugme { flex: 1 1 100%; }
 
   /* Traka sa kasom: iznos i merač u jednom redu, tri dugmeta u drugom. */
   .kasa-red { gap: 8px 12px; padding-top: 8px; padding-bottom: 10px; }

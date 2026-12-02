@@ -26,7 +26,8 @@
     proglaseno: false,
     doveo: {},         // idResora -> idLika koji je tog člana doveo ili povukao (takav član se ne plaća ako je doveden)
     besplatno: {},     // idResora -> true: član je doveden i ne košta ništa
-    vest: []           // šta se upravo desilo samo od sebe (prikazuje se u natpisu "Birate")
+    vest: [],          // šta se upravo desilo samo od sebe (prikazuje se u natpisu "Birate")
+    izazov: null       // Vlada dana: izazov koji se trenutno igra (ili null)
   };
 
   var likPoId = {};
@@ -45,7 +46,23 @@
     }, 0);
   }
 
-  function ostatak() { return P.budzet - potroseno(); }
+  // Budžet partije: u "Vladi dana" izazov može da ga promeni.
+  function budzet() { return (stanje.izazov && stanje.izazov.budzet) || P.budzet; }
+
+  function ostatak() { return budzet() - potroseno(); }
+
+  function brojZlih() {
+    return P.resori.filter(function (r) { var l = ministar(r.id); return l && l.cena < 0; }).length;
+  }
+
+  // Lik koji u ovoj partiji ne može u vladu (pravila izazova).
+  function zabranjen(lik) {
+    var z = stanje.izazov;
+    if (!z) return false;
+    if (z.bezGrupe && lik.grupa === z.bezGrupe) return true;
+    if (typeof z.najviseZlih === "number" && lik.cena < 0 && !resorLika(lik.id) && brojZlih() >= z.najviseZlih) return true;
+    return false;
+  }
 
   function resorLika(likId) {
     for (var i = 0; i < P.resori.length; i++) {
@@ -75,6 +92,9 @@
   function mozeDaSeUzme(lik) {
     if (!stanje.aktivan) return false;
     if (resorLika(lik.id)) return false;
+    if (zabranjen(lik)) return false;
+    var sadasnji = ministar(stanje.aktivan);
+    if (sadasnji && sadasnji.neRazresiv) return false;
     return lik.cena <= raspolozivo();
   }
 
@@ -110,7 +130,60 @@
     return imena;
   }
 
-  // Ukupna ocena vlade: sastav, pogoci, nesuglasice i kasa (osobine se još ne koriste).
+  /* ---------- savezi ---------- */
+  // Parovi iz P.savezi kod kojih su oba lika trenutno u vladi.
+  function savezi() {
+    return (P.savezi || []).filter(function (n) {
+      return !!resorLika(n.ko[0]) && !!resorLika(n.ko[1]);
+    });
+  }
+
+  // Imena članova vlade sa kojima bi ovaj lik bio u savezu.
+  function uSavezuSa(lik) {
+    var imena = [];
+    (P.savezi || []).forEach(function (n) {
+      var drugi = n.ko[0] === lik.id ? n.ko[1] : (n.ko[1] === lik.id ? n.ko[0] : null);
+      if (drugi && resorLika(drugi)) imena.push(likPoId[drugi].ime);
+    });
+    return imena;
+  }
+
+  /* ---------- Vlada dana ---------- */
+  function dvaZnaka(n) { return (n < 10 ? "0" : "") + n; }
+  function datumKljuc(d) { return "" + d.getFullYear() + dvaZnaka(d.getMonth() + 1) + dvaZnaka(d.getDate()); }
+  function datumLepo(kljuc) { return parseInt(kljuc.slice(6, 8), 10) + ". " + parseInt(kljuc.slice(4, 6), 10) + ". " + kljuc.slice(0, 4) + "."; }
+
+  // Izazov za dati dan (ključ GGGGMMDD): isti za sve, redom iz P.izazovi.
+  function izazovZaDan(kljuc) {
+    if (!P.izazovi || !P.izazovi.length || !/^\d{8}$/.test(kljuc)) return null;
+    var dan = Math.floor(Date.UTC(+kljuc.slice(0, 4), +kljuc.slice(4, 6) - 1, +kljuc.slice(6, 8)) / 86400000);
+    var z = P.izazovi[((dan % P.izazovi.length) + P.izazovi.length) % P.izazovi.length];
+    var kopija = { datum: kljuc };
+    Object.keys(z).forEach(function (k) { kopija[k] = z[k]; });
+    return kopija;
+  }
+
+  // Uslovi izazova koji se proveravaju na kraju: [{ tekst, ispunjen }].
+  function usloviIzazova() {
+    var z = stanje.izazov, redovi = [];
+    if (!z) return redovi;
+    if (z.budzet) redovi.push({ tekst: "Budžet " + iznos(z.budzet), ispunjen: true });
+    if (z.bezGrupe) redovi.push({ tekst: "Bez grupe: " + ((grupaPoId[z.bezGrupe] || {}).naziv || z.bezGrupe), ispunjen: true });
+    if (typeof z.najviseZlih === "number") redovi.push({ tekst: "Mračnih sila najviše: " + z.najviseZlih, ispunjen: brojZlih() <= z.najviseZlih });
+    if (z.mora && likPoId[z.mora]) redovi.push({ tekst: "U vladi mora biti: " + likPoId[z.mora].ime, ispunjen: !!resorLika(z.mora) });
+    if (z.mesto) {
+      var m = ministar(z.mesto);
+      redovi.push({ tekst: imeMestaKratko(z.mesto) + " mora biti iz grupe: " + ((grupaPoId[z.grupa] || {}).naziv || z.grupa), ispunjen: !!(m && m.grupa === z.grupa) });
+    }
+    return redovi;
+  }
+
+  function ukljuciIzazov(da) {
+    stanje.izazov = da ? izazovZaDan(datumKljuc(new Date())) : null;
+    ispocetka();
+  }
+
+  // Ukupna ocena vlade: sastav, pogoci, savezi, nesuglasice, posledice i kasa (osobine se još ne koriste).
   function presuda() {
     var popunjeno = 0, pogodaka = 0, poGrupi = {};
     var stavke = P.resori.map(function (r) {
@@ -137,7 +210,8 @@
     // Isto važi i za svaku mračnu silu u vladi (lik sa poljem "posledica").
     var svadje = sukobi();
     var zli = stavke.filter(function (s) { return s.lik && s.lik.posledica; }).map(function (s) { return s.lik; });
-    var zaTrajanje = Math.max(0, pogodaka - svadje.length - zli.length);
+    var sav = savezi();
+    var zaTrajanje = Math.max(0, pogodaka + sav.length - svadje.length - zli.length);
     var trajanje = "", trajeDo = 0;
     for (var i = 0; i < P.trajanje.length; i++) {
       if (zaTrajanje >= P.trajanje[i].najmanje) {
@@ -149,11 +223,36 @@
 
     var ost = ostatak(), kasa;
     if (ost === 0) kasa = P.kasa.prazna;
-    else if (ost * 10 >= P.budzet * 3) kasa = P.kasa.puna.replace("{x}", iznos(ost));
+    else if (ost * 10 >= budzet() * 3) kasa = P.kasa.puna.replace("{x}", iznos(ost));
     else kasa = P.kasa.srednja.replace("{x}", iznos(ost));
+
+    // Ocena 0-100: pogoci i savezi nose, nesuglasice i mračne sile skidaju, popunjena mesta i štednja dodaju malo.
+    var ocena = pogodaka * 8 + sav.length * 6 - svadje.length * 6 - zli.length * 7 + popunjeno * 2 +
+      Math.min(5, Math.floor(Math.max(0, ost) / 5));
+    ocena = Math.max(0, Math.min(100, ocena));
+    var T = P.titule || {}, titula = null;
+    if (T.posebne) {
+      if (popunjeno * 2 <= P.resori.length) titula = T.posebne.bezVlade;
+      else if (zli.length >= 3) titula = T.posebne.dusa;
+      else if (popunjeno === P.resori.length && zli.length === 0) titula = T.posebne.cist;
+    }
+    if (!titula) {
+      (T.poOceni || []).some(function (t) { if (ocena >= t.najmanje) { titula = t; return true; } return false; });
+    }
+    var uslovi = usloviIzazova();
+    var izazov = stanje.izazov ? {
+      naziv: stanje.izazov.naziv,
+      datum: datumLepo(stanje.izazov.datum),
+      uslovi: uslovi,
+      ispunjen: popunjeno > 0 && uslovi.every(function (u) { return u.ispunjen; })
+    } : null;
 
     return {
       ishod: P.ishodi[kljuc],
+      ocena: ocena,
+      titula: titula || { naziv: "", tekst: "" },
+      savezi: sav,
+      izazov: izazov,
       stavke: stavke,
       popunjeno: popunjeno,
       pogodaka: pogodaka,
@@ -227,7 +326,10 @@
   }
 
   function tekstZaDeljenje(p) {
-    var redovi = [P.naslov + ": " + p.ishod.naslov, p.ishod.tekst, ""];
+    var redovi = [P.naslov + ": " + p.ishod.naslov, "Ocena " + p.ocena + "/100: " + p.titula.naziv + ".", p.ishod.tekst, ""];
+    if (p.izazov) {
+      redovi.splice(2, 0, "Vlada dana " + p.izazov.datum + " (" + p.izazov.naziv + "): " + (p.izazov.ispunjen ? "izazov ispunjen" : "izazov nije ispunjen") + ".");
+    }
     p.stavke.forEach(function (s) {
       redovi.push(s.resor.naziv + " – " + (s.lik ? s.lik.ime : "upražnjeno"));
       redovi.push("  " + s.tekst);
@@ -239,7 +341,12 @@
       p.zli.forEach(function (l) { redovi.push("  " + l.posledica + " (posledica: pogodak manje)"); });
       redovi.push("");
     }
-    redovi.push("Puni pogoci: " + p.pogodaka + " od " + P.resori.length + ", posle posledica " + p.zaTrajanje + ".");
+    if (p.savezi.length) {
+      redovi.push("Savezi:");
+      p.savezi.forEach(function (n) { redovi.push("  " + n.tekst + " (pogodak više)"); });
+      redovi.push("");
+    }
+    redovi.push("Puni pogoci: " + p.pogodaka + " od " + P.resori.length + ", savezi " + p.savezi.length + ", posle posledica " + p.zaTrajanje + ".");
     redovi.push("Nesuglasice: " + p.svadje.length + ". Mračne sile: " + p.zli.length + ".");
     redovi.push("Trajanje mandata: " + p.trajanje);
     redovi.push(p.kasa);
@@ -266,7 +373,7 @@
   function nemaObicnih() {
     if (!stanje.aktivan) return false;
     var para = raspolozivo();
-    return !P.likovi.some(function (l) { return l.cena >= 0 && !resorLika(l.id) && l.cena <= para; });
+    return !P.likovi.some(function (l) { return l.cena >= 0 && !resorLika(l.id) && !zabranjen(l) && l.cena <= para; });
   }
 
   // Prebacuje spisak na mračne sile kad pare nestanu i vraća ga kad ih opet ima.
@@ -274,7 +381,9 @@
   function proveriKasu() {
     var zli = (P.grupe || []).filter(function (g) { return g.id === "zli"; })[0];
     if (!zli) return false;
-    if (nemaObicnih()) {
+    // Ako izazov ne dozvoljava (više) mračnih sila, nema ni prelaska.
+    var imaZlih = P.likovi.some(function (l) { return l.cena < 0 && !resorLika(l.id) && !zabranjen(l); });
+    if (nemaObicnih() && imaZlih) {
       if (stanje.mracno) return false;
       stanje.mracno = true;
       stanje.filter = "zli";
@@ -326,15 +435,18 @@
     if (!window.history || !history.replaceState) return;
     try {
       var osnova = location.pathname + location.search;
-      history.replaceState(null, "", proglaseno ? osnova + "#v=" + sastavKaoTekst() : osnova);
+      history.replaceState(null, "", proglaseno
+        ? osnova + "#v=" + sastavKaoTekst() + (stanje.izazov ? "&d=" + stanje.izazov.datum : "")
+        : osnova);
     } catch (e) { /* neki pregledači to ne daju na file://, igra radi i bez toga */ }
   }
 
   // Čita sastav iz adrese. Vraća true samo ako je ispravan: poznati likovi, bez
   // ponavljanja i u okviru budžeta.
   function procitajAdresu() {
-    var m = /^#v=([a-z0-9.~\-]+)$/.exec(location.hash || "");
+    var m = /^#v=([a-z0-9.~\-]+)(?:&d=(\d{8}))?$/.exec(location.hash || "");
     if (!m) return false;
+    stanje.izazov = m[2] ? izazovZaDan(m[2]) : null;
     var delovi = m[1].split(".");
     if (delovi.length !== P.resori.length) return false;
     var dodela = {}, besplatno = {}, vidjeni = {}, zbir = 0, ima = 0;
@@ -350,7 +462,7 @@
       else zbir += likPoId[id].cena;
       ima++;
     }
-    if (!ima || zbir > P.budzet) return false;
+    if (!ima || zbir > budzet()) return false;
     stanje.dodela = dodela;
     stanje.besplatno = besplatno;
     stanje.doveo = {};
@@ -383,7 +495,11 @@
           crtez: s.lik && window.CRTEZ && P.crtezi ? window.CRTEZ(P.crtezi[s.lik.id], nijansa) : null
         };
       }),
+      ocena: p.ocena,
+      titula: p.titula.naziv,
+      izazov: p.izazov ? "VLADA DANA " + p.izazov.datum + " · " + p.izazov.naziv + (p.izazov.ispunjen ? " ✔" : " ✘") : "",
       pogodaka: p.pogodaka,
+      saveza: p.savezi.length,
       mesta: P.resori.length,
       posledica: p.svadje.length + p.zli.length,
       zaTrajanje: p.zaTrajanje,
@@ -482,11 +598,11 @@
     var vesti = [];
     (lik.povlaci || []).forEach(function (p) {
       var ko = likPoId[p.ko];
-      if (!ko || ko.id === lik.id || !vaziZa(p, resorId)) return;
+      if (!ko || ko.id === lik.id || !vaziZa(p, resorId) || zabranjen(ko)) return;
       var sada = resorLika(ko.id);
       var cilj = p.mesto;
       var tamo = cilj && cilj !== resorId ? ministar(cilj) : null;
-      if (!cilj || cilj === resorId || (tamo && tamo.id !== ko.id && tamo.cena < 0)) {
+      if (!cilj || cilj === resorId || (tamo && tamo.id !== ko.id && (tamo.cena < 0 || tamo.neRazresiv))) {
         if (sada) return;              // već je u vladi, a traženo mesto ne može da dobije
         cilj = prviPrazan(resorId);
         if (!cilj) return;
@@ -513,7 +629,7 @@
       var koliko = d.koga ? kandidati.length : (d.koliko || 1);
       var dosli = [];
       kandidati.forEach(function (k) {
-        if (dosli.length >= koliko || k.id === lik.id || resorLika(k.id)) return;
+        if (dosli.length >= koliko || k.id === lik.id || resorLika(k.id) || zabranjen(k)) return;
         var mesto = prviPrazan(resorId);
         if (!mesto) return;
         stanje.dodela[mesto] = k.id;
@@ -541,6 +657,7 @@
 
   // Mračne sile pune kasu. Razrešenje je moguće samo ako kasa posle toga ne ode u minus.
   function mozeDaSeRazresi(lik) {
+    if (lik.neRazresiv) return false;
     var mesto = resorLika(lik.id);
     if (mesto && stanje.besplatno[mesto.id]) return true;
     return ostatak() + lik.cena >= 0;
@@ -607,8 +724,10 @@
     stanje.besplatno = {};
     stanje.doveo = {};
     stanje.vest = [];
-    var slobodni = P.likovi.slice();
-    var para = P.budzet;
+    var bezGrupe = stanje.izazov && stanje.izazov.bezGrupe;
+    var bezZlih = stanje.izazov && typeof stanje.izazov.najviseZlih === "number";
+    var slobodni = P.likovi.filter(function (l) { return l.grupa !== bezGrupe && !(bezZlih && l.cena < 0); });
+    var para = budzet();
     var redosled = promesaj(P.resori);
 
     redosled.forEach(function (r, k) {
@@ -702,12 +821,38 @@
     return z;
   }
 
+  // Traka "Vlada dana" iznad natpisa: današnji izazov i dugme za ulazak ili izlazak.
+  function crtajDana() {
+    var kutija = document.getElementById("dana");
+    if (!kutija) return;
+    isprazni(kutija);
+    var danas = izazovZaDan(datumKljuc(new Date()));
+    var z = stanje.izazov || danas;
+    if (!z) { kutija.hidden = true; return; }
+    kutija.hidden = false;
+    kutija.className = "dana" + (stanje.izazov ? " ukljucena" : "");
+    var tekst = el("div", "dana-tekst");
+    tekst.appendChild(el("span", "dana-oznaka", "Vlada dana " + datumLepo(z.datum)));
+    tekst.appendChild(el("strong", "dana-naziv", z.naziv));
+    tekst.appendChild(el("span", "dana-opis", z.opis));
+    kutija.appendChild(tekst);
+    if (stanje.izazov) {
+      var ul = el("ul", "dana-uslovi");
+      usloviIzazova().forEach(function (u) { ul.appendChild(el("li", u.ispunjen ? "da" : "ne", (u.ispunjen ? "✔ " : "✘ ") + u.tekst)); });
+      kutija.appendChild(ul);
+    }
+    var d = el("button", "dugme " + (stanje.izazov ? "sporedno" : "glavno"), stanje.izazov ? "Izađi iz izazova" : "Igraj izazov");
+    d.type = "button";
+    d.addEventListener("click", function () { ukljuciIzazov(!stanje.izazov); });
+    kutija.appendChild(d);
+  }
+
   function crtajKasu() {
     var ost = ostatak();
     document.getElementById("ostatak").textContent = iznos(ost);
-    document.getElementById("od-ukupno").textContent = "od " + iznos(P.budzet);
+    document.getElementById("od-ukupno").textContent = "od " + iznos(budzet());
     document.getElementById("traka").style.width =
-      Math.max(0, Math.min(100, (ost / P.budzet) * 100)) + "%";
+      Math.max(0, Math.min(100, (ost / budzet()) * 100)) + "%";
     document.getElementById("proglasi").disabled = brojPopunjenih() === 0;
   }
 
@@ -732,7 +877,9 @@
           red.appendChild(el("span", "resor-doveo", (stanje.besplatno[r.id] ? "doveo: " : "povukao: ") + likPoId[stanje.doveo[r.id]].ime));
         }
         izbor.appendChild(red);
-        if (!mozeDaSeRazresi(l)) izbor.appendChild(el("span", "resor-duzan", "Ne može se razrešiti: bez njega je kasa u minusu"));
+        if (!mozeDaSeRazresi(l)) izbor.appendChild(el("span", "resor-duzan", l.neRazresiv
+          ? "Ne može se razrešiti: konkurs je u pripremi"
+          : "Ne može se razrešiti: bez njega je kasa u minusu"));
       } else {
         izbor.appendChild(el("span", "resor-prazan",
           stanje.aktivan === r.id ? "Izaberite kandidata sa spiska" : "Upražnjeno"));
@@ -758,7 +905,10 @@
     if (!P.grupe || !P.grupe.length) { kutija.hidden = true; return; }
     kutija.hidden = false;
     // Mračne sile se pojavljuju tek kad obične pare nestanu.
-    var opcije = [{ id: "svi", kratko: "Svi", boja: "" }].concat(P.grupe.filter(function (g) { return g.id !== "zli" || stanje.mracno; }));
+    var opcije = [{ id: "svi", kratko: "Svi", boja: "" }].concat(P.grupe.filter(function (g) {
+      if (stanje.izazov && stanje.izazov.bezGrupe === g.id) return false;
+      return g.id !== "zli" || stanje.mracno;
+    }));
     opcije.forEach(function (g) {
       var d = el("button", "filter" + (stanje.filter === g.id ? " ukljucen" : ""), g.kratko || g.naziv);
       d.type = "button";
@@ -867,6 +1017,7 @@
     var prethodna = null;
     redosled.forEach(function (l) {
       if (l.grupa === "zli" && !stanje.mracno) return;
+      if (stanje.izazov && stanje.izazov.bezGrupe === l.grupa) return;
       if (stanje.filter !== "svi" && l.grupa !== stanje.filter) return;
       var grupa = grupaPoId[l.grupa];
       if (grupa && grupa.id !== prethodna) {
@@ -900,6 +1051,8 @@
       if (!gde) {
         var svadja = uSvadjiSa(l);
         if (svadja.length) telo.appendChild(el("span", "lik-svadja", "Ne podnosi se sa: " + svadja.join(", ")));
+        var savez = uSavezuSa(l);
+        if (savez.length) telo.appendChild(el("span", "lik-savez", "Slaže se sa: " + savez.join(", ")));
         if (l.posledica) telo.appendChild(el("span", "lik-svadja lik-posledica", "Ima posledice: kraći mandat"));
         pravilaLika(l).forEach(function (t) { telo.appendChild(el("span", "lik-pravilo", t)); });
       }
@@ -922,6 +1075,29 @@
     kutija.appendChild(el("h2", "ishod-naslov", p.ishod.naslov));
     kutija.appendChild(el("p", "ishod-tekst", p.ishod.tekst));
 
+    var oc = el("div", "ocena");
+    var broj = el("div", "ocena-broj");
+    broj.appendChild(el("span", "ocena-oznaka", "Ocena"));
+    broj.appendChild(el("strong", "ocena-vrednost", String(p.ocena)));
+    broj.appendChild(el("span", "ocena-od", "od 100"));
+    oc.appendChild(broj);
+    var tit = el("div", "ocena-titula");
+    tit.appendChild(el("span", "ocena-oznaka", "Titula"));
+    tit.appendChild(el("strong", "titula-naziv", p.titula.naziv));
+    tit.appendChild(el("span", "titula-tekst", p.titula.tekst));
+    oc.appendChild(tit);
+    kutija.appendChild(oc);
+
+    if (p.izazov) {
+      var iz = el("div", "ishod-izazov" + (p.izazov.ispunjen ? " ispunjen" : ""));
+      iz.appendChild(el("strong", "izazov-ime", "Vlada dana " + p.izazov.datum + " · " + p.izazov.naziv));
+      iz.appendChild(el("span", "izazov-ishod", p.izazov.ispunjen ? "Izazov ispunjen" : "Izazov nije ispunjen"));
+      var ul = el("ul", "izazov-uslovi");
+      p.izazov.uslovi.forEach(function (u) { ul.appendChild(el("li", u.ispunjen ? "da" : "ne", (u.ispunjen ? "✔ " : "✘ ") + u.tekst)); });
+      iz.appendChild(ul);
+      kutija.appendChild(iz);
+    }
+
     var lista = el("ul", "ishod-lista");
     p.stavke.forEach(function (s) {
       var li = el("li", "ishod-stavka" + (s.lik ? "" : " prazna") + (s.pogodak ? " pogodak" : ""));
@@ -940,22 +1116,24 @@
     kutija.appendChild(lista);
 
     // Nesuglasice i cena mračnih sila na jednom mestu, svaka sa svojom posledicom.
-    if (p.svadje.length || p.zli.length) {
+    if (p.svadje.length || p.zli.length || p.savezi.length) {
       var blok = el("div", "ishod-svadje");
-      blok.appendChild(el("h3", "ishod-svadje-naslov", "Nesuglasice i posledice"));
+      blok.appendChild(el("h3", "ishod-svadje-naslov", "Savezi, nesuglasice i posledice"));
       var sl = el("ul", "ishod-svadje-lista");
-      var stavka = function (vrsta, tekst) {
+      var stavka = function (vrsta, tekst, dobro) {
         var li = el("li", null);
         li.appendChild(el("span", "svadja-vrsta", vrsta));
         li.appendChild(el("span", "svadja-tekst", tekst));
-        li.appendChild(el("span", "svadja-posledica", "Posledica: jedan pun pogodak manje"));
+        li.appendChild(el("span", "svadja-posledica" + (dobro ? " dobra" : ""),
+          dobro ? "Korist: jedan pun pogodak više" : "Posledica: jedan pun pogodak manje"));
         sl.appendChild(li);
       };
+      p.savezi.forEach(function (n) { stavka("Savez", n.tekst, true); });
       p.svadje.forEach(function (n) { stavka("Nesuglasica", n.tekst); });
       p.zli.forEach(function (l) { stavka("Cena mračnih sila", l.posledica); });
       blok.appendChild(sl);
       var ukupno = p.svadje.length + p.zli.length;
-      blok.appendChild(el("p", "svadje-zbir", "Ukupno: " + p.pogodaka + " punih pogodaka − " + ukupno +
+      blok.appendChild(el("p", "svadje-zbir", "Ukupno: " + p.pogodaka + " punih pogodaka + " + p.savezi.length + " − " + ukupno +
         " = " + p.zaTrajanje + " za trajanje mandata."));
       kutija.appendChild(blok);
     }
@@ -963,6 +1141,7 @@
     var zbir = el("dl", "ishod-zbir");
     [
       ["Puni pogoci", p.pogodaka + " od " + P.resori.length + (p.zaTrajanje !== p.pogodaka ? ", posle posledica " + p.zaTrajanje : "")],
+      ["Savezi", p.savezi.length === 0 ? "nijedan" : String(p.savezi.length)],
       ["Nesuglasice", p.svadje.length === 0 ? "nema, za sada" : String(p.svadje.length)],
       ["Mračne sile", p.zli.length === 0 ? "nijedna" : String(p.zli.length)],
       ["Trajanje mandata", p.trajanje],
@@ -1051,6 +1230,10 @@
     crtajFiltere();
     crtajLikove();
     crtajBirate();
+    crtajDana();
+    // Uputstvo je potrebno samo pre prvog izbora.
+    var uputstvo = document.querySelector(".uputstvo");
+    if (uputstvo) uputstvo.hidden = brojPopunjenih() > 0 || stanje.proglaseno;
     meriKasu();
   }
 

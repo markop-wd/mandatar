@@ -107,7 +107,41 @@
     y -= 44;
     ctx.font = "600 31px " + OBICNI;
     y = pisi(ctx, o.opis, IVICA, y, unutra, 42);
-    y += 16;
+    y += 6;
+
+    /* ocena i titula */
+    if (typeof o.ocena === "number") {
+      var ov = 150, ow = 250;
+      ctx.fillStyle = ZUTO;
+      ctx.fillRect(IVICA, y, ow, ov);
+      ctx.fillStyle = CRNO;
+      ctx.fillRect(IVICA + ow, y, unutra - ow, ov);
+      ctx.lineWidth = 6; ctx.strokeStyle = CRNO;
+      ctx.strokeRect(IVICA, y, unutra, ov);
+      ctx.fillStyle = CRNO;
+      ctx.font = "800 20px " + KUCANI;
+      ctx.fillText("OCENA", IVICA + 20, y + 32);
+      ctx.font = "112px " + NASLOVNI;
+      ctx.fillText(String(o.ocena), IVICA + 18, y + 132);
+      var sirBroja = ctx.measureText(String(o.ocena)).width;
+      ctx.font = "800 22px " + KUCANI;
+      ctx.fillText("/100", IVICA + 26 + sirBroja, y + 130);
+      ctx.fillStyle = ZUTO;
+      ctx.font = "800 20px " + KUCANI;
+      ctx.fillText("TITULA", IVICA + ow + 22, y + 34);
+      ctx.fillStyle = "#ffffff";
+      var vt = 64;
+      ctx.font = vt + "px " + NASLOVNI;
+      var tit = (o.titula || "").toUpperCase();
+      while (vt > 34 && redovi(ctx, tit, unutra - ow - 44).length > 1) { vt -= 4; ctx.font = vt + "px " + NASLOVNI; }
+      ctx.fillText(redovi(ctx, tit, unutra - ow - 44)[0] || "", IVICA + ow + 22, y + 102);
+      y += ov + 20;
+      if (o.izazov) {
+        var siz = nalepnica(ctx, o.izazov, IVICA, y, CRVENO, "#ffffff", "800 22px " + KUCANI);
+        y += 34 + 18 + (siz ? 0 : 0);
+      }
+    }
+    y += 10;
 
     /* sastav: dve kolone */
     var kol = unutra / 2, visina = 126, pocetak = y;
@@ -160,7 +194,7 @@
     var racunV = 30 + 44 + mandat.length * 36 + 20;
     ctx.fillRect(IVICA, racunY, unutra, racunV);
     ctx.fillStyle = ZUTO;
-    ctx.fillText("PUNI POGOCI " + o.pogodaka + "/" + o.mesta + "  −  POSLEDICE " + o.posledica + "  =  " + o.zaTrajanje, IVICA + 24, racunY + 48);
+    ctx.fillText("POGOCI " + o.pogodaka + "/" + o.mesta + " + SAVEZI " + (o.saveza || 0) + " − POSLEDICE " + o.posledica + " = " + o.zaTrajanje, IVICA + 24, racunY + 48);
     ctx.fillStyle = "#ffffff";
     var my = racunY + 48 + 40;
     mandat.forEach(function (r) { ctx.fillText(r, IVICA + 24, my); my += 36; });
