@@ -445,6 +445,48 @@ window.PODACI = {
       osobine: { govornistvo: 10, snalazljivost: 10, strpljenje: 9 },
       tabor: "pitanja"
     },
+    {
+      id: "cico",
+      ime: "Ćićo",
+      grupa: "komsiluk",
+      opis: "Sreten „Ćićo“ Srećković iz Dnevnjaka: večiti student državnog fakulteta, deseta godina.",
+      cena: 10,
+      potez: "Posle deset godina konačno je položio ispit. Za autobus.",
+      posebno: {
+        prosveta: "Reforma je gotova: apsolventski staž traje deset godina, uz mogućnost produženja.",
+        infrastruktura: "Jedino što je položio jeste autobus, pa je preuzeo saobraćaj."
+      },
+      osobine: { govornistvo: 7, snalazljivost: 8, strpljenje: 10 },
+      tabor: "sledeći rok"
+    },
+    {
+      id: "stevo",
+      ime: "Stevo Đubre",
+      grupa: "komsiluk",
+      opis: "Prava alfa srbenda iz Dnevnjaka. O svemu ima stav, i to glasan.",
+      cena: 13,
+      potez: "Na sednici je objasnio kako se to nekad radilo. Niko nije pitao.",
+      posebno: {
+        odbrana: "Odbranu zemlje vodi iz dvorišta, u majici na bretele. Strategija: „nek probaju“.",
+        spoljni: "Stranim delegacijama je objasnio ko je ovde glavni. Delegacije su klimale glavom i otišle ranije."
+      },
+      osobine: { govornistvo: 8, snalazljivost: 5, strpljenje: 2 },
+      tabor: "znam ja kako je"
+    },
+    {
+      id: "naduvani",
+      ime: "Naduvani lik",
+      grupa: "komsiluk",
+      opis: "Lik iz Dnevnjaka. Sreće se na fakultetu, u samoposluzi, u autobusu i u liftu. Sve mu je smešno.",
+      cena: 8,
+      potez: "Sednicu je proveo gledajući u plafon. Kaže da je bila „baš duboka“.",
+      posebno: {
+        kultura: "Državni program sada traje šest sati i nema radnju. Kritika kaže da je hipnotišući.",
+        zdravlje: "Jedina mera: više grickalica u čekaonicama. Podrška javnosti je neočekivano visoka."
+      },
+      osobine: { govornistvo: 4, snalazljivost: 5, strpljenje: 10 },
+      tabor: "sutra"
+    },
     /* ---------- Državna služba ---------- */
     {
       id: "portparol",
@@ -1229,6 +1271,8 @@ window.PODACI = {
 
   /* Nesuglasice: kad su oba lika iz para u vladi. Svaka poništava jedan pun pogodak u trajanju mandata. */
   nesuglasice: [
+    { ko: ["naduvani", "kontrolor"], tekst: "Kontrolor je naduvanom liku tražio kartu. Ovaj mu je dao račun iz pekare i dugo se smejao." },
+    { ko: ["stevo", "lajfkouc"], tekst: "Lajf kouč je Stevi Đubretu predložio da „otpusti kontrolu“. Stevo mu je predložio da otpusti dvorište." },
     { ko: ["burek", "lajfkouc"], tekst: "Lajf kouč je predložio burek bez testa. Burek-majstor ga je ispratio oklagijom." },
     { ko: ["sava", "bakaajvar"], tekst: "Baka sa ajvarom je u ajvar stavila beli luk. Sava Savanović od tada doručkuje u vodenici." },
     { ko: ["vecitivd", "praktikant"], tekst: "Praktikant radi posao večitog v. d. Večiti v. d. prima platu praktikanta, i svoju." },
@@ -1268,6 +1312,8 @@ window.PODACI = {
 
   /* Savezi: kad su oba lika iz para u vladi, to je jedan pun pogodak više (i poeni za ocenu). */
   savezi: [
+    { ko: ["naduvani", "burek"], tekst: "Naduvani lik i burek-majstor: jedan je stalno gladan, drugi stalno peče. Idealna saradnja." },
+    { ko: ["cico", "student"], tekst: "Ćićo i večiti student: zajedno imaju dvadeset dve godine studija i nijednu diplomu. Razumeju se bez reči." },
     { ko: ["baba", "konobar"], tekst: "Baba sa pijace i konobar starog kova: on naručuje, ona meri. Računi se slažu bez kalkulatora." },
     { ko: ["bakaajvar", "smederevac"], tekst: "Baka sa ajvarom i šporet smederevac: paprike se peku, vlada miriše, niko ne žuri kući." },
     { ko: ["trubac", "slavski"], tekst: "Trubač i slavski gost: jedan svira, drugi ne odlazi. Raspoloženje u vladi je na vrhuncu." },
@@ -1293,22 +1339,22 @@ window.PODACI = {
       {
         "najmanje": 65,
         "naziv": "Majstor koalicije",
-        "tekst": "Sastavili ste nespojivo i to još radi."
+        "tekst": "Sastavili ste nespojivo, i to još radi."
       },
       {
         "najmanje": 45,
         "naziv": "Solidan mandatar",
-        "tekst": "Nije sjajno, ali struje ima i plate kasne samo malo."
+        "tekst": "Struje ima, plate kasne samo malo. Kod nas je to uspeh."
       },
       {
         "najmanje": 25,
-        "naziv": "Tehnički mandatar",
-        "tekst": "Vlada postoji, uglavnom na papiru."
+        "naziv": "Majstor privremenih rešenja",
+        "tekst": "Ništa nije trajno kao vaše privremeno rešenje."
       },
       {
         "najmanje": 0,
-        "naziv": "Mandatar do prve sednice",
-        "tekst": "Pokušali ste. Zapisnik će to potvrditi, ako ga neko nađe."
+        "naziv": "Rekorder u brzini",
+        "tekst": "Najkraći mandat u istoriji. Rekord je rekord."
       }
     ],
     "posebne": {
@@ -1317,8 +1363,8 @@ window.PODACI = {
         "tekst": "Kasa je puna, potpis je vaš, a sitna slova tek slede."
       },
       "bezVlade": {
-        "naziv": "Mandatar bez vlade",
-        "tekst": "Pola mesta je prazno. Tamo je, za sada, najmirnije."
+        "naziv": "Minimalista",
+        "tekst": "Pola vlade, upola manje svađe. Neki bi rekli vizionar."
       },
       "cist": {
         "naziv": "Čist kao suza",
@@ -1436,6 +1482,9 @@ window.PODACI = {
     trubac: { kapa: "kapa", bojaKape: "#5a6a3a", bojaKose: "crna", brkovi: "obicni", usta: "skupljena", dodaci: ["rumenilo"], odeca: "#fbfbf8" },
     kladionicar: { kapa: "kacket", bojaKape: "#2a2a2a", bojaKose: "smedja", brada: "neobrijan", oci: "umorne", usta: "mrgud", odeca: "#6a6a6a" },
     nasradin: { kapa: "turban", bojaKose: "bela", brada: "duga", oci: "srecne", usta: "osmeh", odeca: "#2f7a8a" },
+    cico: { kosa: "rascupana", bojaKose: "crna", oci: "umorne", brada: "neobrijan", usta: "osmeh", odeca: "#3a6a8a" },
+    stevo: { kosa: "kratka", bojaKose: "crna", brkovi: "veliki", oci: "ljute", usta: "mrgud", dodaci: ["potkosulja","lanac"] },
+    naduvani: { kosa: "rascupana", bojaKose: "smedja", oci: "srecne", usta: "zubi", kapa: "kapuljaca", odeca: "#5a8a4a" },
     portparol: { kosa: "zalizana", bojaKose: "smedja", usta: "ravna", dodaci: ["kravata"], odeca: "#2a3550" },
     analiticar: { kosa: "kratka", bojaKose: "seda", naocare: "obicne", usta: "otvorena", dodaci: ["kravata"], odeca: "#4a4a5a" },
     savetnik: { kosa: "kratka", bojaKose: "crna", naocare: "suncane", usta: "smesak", dodaci: ["kravata"], odeca: "#1f1f24" },
@@ -1552,14 +1601,18 @@ window.PODACI = {
     ],
     "vlast": {
       "g1_svadja": [
+        "Otkako su u istoj vladi, {svA} i {svB} sede na suprotnim krajevima stola. {pogIme|neko} ({pogMesto|vlada}) radi za oboje.",
         "{svA} i {svB} ne govore, pa poruke među njima prenosi {neko}. Poruke stižu izmenjene.",
         "Sednice traju duplo duže: {svA} i {svB} iz principa glasaju suprotno."
       ],
       "g1_slozno": [
+        "Prva godina je prošla mirno, najviše zato što {losIme|neko} ({losMesto|vlada}) još nije stigao ništa da pokvari.",
+        "Vladu drži {pogIme|neko} ({pogMesto|vlada}): jedini izbor koji je odmah legao na svoje mesto.",
         "Vlada radi složno. {prem} to pripisuje sebi, {pred} sebi, a {neko} je jedini koji stvarno radi.",
         "Prva godina je prošla bez afere. Niko ne zna kako, pa je osnovana komisija da to utvrdi."
       ],
       "g2_zli": [
+        "Zato što je {zli} dobio mesto ({zliMesto|vlada}), svaka odluka sada ima i sitna slova.",
         "{zli} je došao po svoje. Budžet se sada usvaja kod njega, a vlada dobija džeparac.",
         "Otkriveno je šta piše sitnim slovima. {zli} kaže da je sve bilo javno, samo sitno."
       ],
@@ -1572,24 +1625,30 @@ window.PODACI = {
         "Rebalans budžeta je prošao: {neko} je dobio novu stolicu, a ostali obećanje."
       ],
       "g4": [
+        "Mandat je izguran, najviše zahvaljujući izboru: {pogIme|neko} ({pogMesto|vlada}). Ostali su se trudili da ne smetaju.",
         "Pun mandat je odrađen. {pred} najavljuje još jedan, jer je taman naučio gde je kancelarija.",
         "Četiri godine kasnije svi su i dalje tu. Građani su se navikli, kao na rupu u ulici."
       ],
       "g10": [
+        "Deset godina kasnije {pogIme|pred} ({pogMesto|vlada}) i dalje radi isti posao. Niko ne sme da ga pomeri, jer jedino to funkcioniše.",
         "Vlada je ista već deset godina. Izbori se raspisuju redovno, ali se niko drugi ne javlja.",
         "{pred} slavi deceniju na vlasti. Tortu je isekao {prem}, a parče je dobio samo {zli|neko}."
       ]
     },
     "posle": {
       "g1": [
+        "Uzrok pada je zvanično utvrđen: {zli|losIme} ({zliMesto|losMesto}). Nezvanično, znalo se od prvog dana.",
+        "Vlada je pala čim se videlo šta radi {losIme|neko} ({losMesto|vlada}). Niko nije bio iznenađen.",
         "Vlada je pala još prve nedelje, ali {neko} i dalje dolazi na posao. Niko mu nije javio.",
         "Od vlade je ostao samo pečat na vratima i {pred}, koji tvrdi da je sve išlo po planu."
       ],
       "g2": [
+        "Istražna komisija je utvrdila uzrok pada: {losIme|neko} ({losMesto|vlada}). Komisija je zatim i sama pala.",
         "Vlade više nema. {prem} piše memoare od osamsto strana; prvih sedamsto je o tome ko je kriv.",
         "{svA|neko} i {svB|pred} su osnovali svako svoju stranku. Program im je isti, osim imena onog drugog."
       ],
       "g4": [
+        "Od cele vlade pamti se samo {pogIme|neko} ({pogMesto|vlada}). Ostale više niko ne ume da nabroji.",
         "Ovu vladu više niko ne pamti po imenu. U udžbenicima je „ona posle one prethodne“.",
         "{zli|neko} je sada u opoziciji i odatle kritikuje sve što je sam uveo."
       ],
@@ -1603,5 +1662,5 @@ window.PODACI = {
     }
   },
 
-  napomena: "Ovo je šala. Većina likova su izmišljeni tipovi; mračne sile su likovi iz priča, istorije i svetske politike, prikazani kroz ono po čemu su opštepoznati, a situacije su izmišljene."
+  napomena: "Ovo je šala. Većina likova su izmišljeni tipovi; mračne sile su likovi iz priča, istorije i svetske politike, prikazani kroz ono po čemu su opštepoznati, a situacije su izmišljene. Ćićo, Stevo Đubre i Naduvani lik su likovi iz Dnevnjaka (Tarzanija) i ovde su kao omaž; nismo povezani sa autorima."
 };
