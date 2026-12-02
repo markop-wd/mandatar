@@ -1043,3 +1043,68 @@ button:focus-visible { outline: 3px solid var(--crveno); outline-offset: 2px; }
   border-top: 4px solid var(--ivica);
 }
 .podnozje p { max-width: 80ch; margin: 0; }
+
+/* ---------- uredan početni ekran: malo zaglavlje, pa odmah izbor ---------- */
+.zaglavlje { padding: 10px 0 22px; }
+.zaglavlje .omot { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.zaglavlje h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); text-shadow: 3px 3px 0 #e3120b; }
+.podnaslov { display: none; }
+#ozbiljno { margin-top: 0; min-width: 0; }
+main.omot { padding-top: 18px; }
+.birate { margin-top: 0; }
+
+/* Vlada dana je sporedna dok se ne uključi: tanka traka ispod natpisa. */
+.dana { margin: -8px 0 22px; }
+.dana:not(.ukljucena) { padding: 6px 10px; gap: 6px 12px; border-width: 2px; }
+.dana:not(.ukljucena) .dana-tekst { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.dana:not(.ukljucena) .dana-naziv { font-size: 1.1rem; }
+.dana:not(.ukljucena) .dana-opis { font-size: 0.84rem; }
+.dana:not(.ukljucena) .dugme { min-height: 0; padding: 3px 10px 1px; font-size: 0.92rem; box-shadow: 2px 2px 0 var(--ivica); }
+
+@media (max-width: 560px) {
+  main.omot { padding-top: 12px; }
+  .zaglavlje { padding: 8px 0 20px; }
+  .zaglavlje h1 { font-size: 2.1rem; text-shadow: 2px 2px 0 #e3120b; }
+  .birate { margin-top: 0; }
+  .dana { margin: -6px 0 18px; }
+  .dana:not(.ukljucena) .dana-opis { display: none; }
+  .dana:not(.ukljucena) .dugme { flex: 0 0 auto; }
+  .dana.ukljucena .dugme { flex: 1 1 100%; }
+}
+
+/* Na telefonu sve što nije izbor zauzima što manje: kandidati treba da se vide na prvom ekranu. */
+@media (max-width: 560px) {
+  /* na početku je u kasi samo jedno dugme, pa staje u isti red sa iznosom */
+  .kasa.pocetak .kasa-traka { display: none; }
+  .kasa.pocetak .kasa-iznos { flex: 1 1 auto; }
+  .kasa.pocetak .kasa-dugmad { flex: 0 0 auto; display: flex; }
+  .kasa.pocetak .kasa-dugmad .dugme { min-height: 38px; padding: 4px 10px 2px; }
+
+  .birate { box-shadow: 5px 5px 0 #111111; margin-bottom: 18px; }
+  .birate-glava { padding: 8px 12px 10px; }
+  .birate-oznaka { font-size: 0.95rem; margin-bottom: 3px; padding: 2px 8px 0; }
+  .birate-mesto { font-size: clamp(2rem, 9.5vw, 2.6rem); }
+  .birate-opis { margin-top: 5px; font-size: 0.92rem; line-height: 1.25; }
+  .birate-meta { margin-top: 6px; font-size: 0.74rem; }
+  .birate-meta .birate-pare { display: none; }
+  .mesto { flex: 1 0 68px; padding: 5px 2px 4px; gap: 2px; }
+  .mesto .znak { width: 30px; height: 30px; }
+  .mesto .znak-prazan { font-size: 0.9rem; }
+  .mesto-ime { font-size: 0.6rem; }
+
+  .dana:not(.ukljucena) { flex-wrap: nowrap; padding: 4px 8px; }
+  .dana:not(.ukljucena) .dana-tekst { flex: 1 1 auto; flex-wrap: nowrap; overflow: hidden; }
+  .dana:not(.ukljucena) .dana-oznaka { font-size: 0; }
+  .dana:not(.ukljucena) .dana-oznaka::before { content: "Vlada dana:"; font-size: 0.7rem; white-space: nowrap; }
+  .dana:not(.ukljucena) .dana-naziv { font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dana:not(.ukljucena) .dana-rezultat { display: none; }
+
+  /* naslov "Kandidati" je na telefonu suvišan: grupe imaju svoje table */
+  #n-likovi { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; margin: 0; }
+  .filteri { margin-top: 0; }
+  .filter { font-size: 1.05rem; padding: 5px 10px 2px; min-height: 34px; }
+  .za-resor { margin-top: 6px; }
+  .grupa-naslov { padding: 6px 10px 3px; }
+  .grupa-ime { font-size: 1.6rem; }
+  .grupa-broj { font-size: 1.2rem; }
+}

@@ -432,20 +432,6 @@ window.PODACI = {
       tabor: "sledeći rok"
     },
     {
-      id: "nasradin",
-      ime: "Nasradin-hodža",
-      grupa: "komsiluk",
-      opis: "Na svako pitanje ima priču. Priča nema veze sa pitanjem, ali je bolja.",
-      cena: 14,
-      potez: "Na poslaničko pitanje odgovorio je pričom o magarcu. Svi su se složili, niko ne zna sa čim.",
-      posebno: {
-        pravda: "Obema stranama u sporu je rekao: „I ti si u pravu.“ Spor je rešen, zbunjenost ostaje.",
-        prosveta: "Nastava je zamenjena pričama sa poukom. Pouku svako nalazi sam."
-      },
-      osobine: { govornistvo: 10, snalazljivost: 10, strpljenje: 9 },
-      tabor: "pitanja"
-    },
-    {
       id: "cico",
       ime: "Ćićo",
       grupa: "komsiluk",
@@ -1323,7 +1309,6 @@ window.PODACI = {
     { ko: ["kafekuvarica", "salter"], tekst: "Kafe-kuvarica i šalterska službenica: pauza traje koliko treba, a posle nje se sve reši." },
     { ko: ["gastarbajter", "tetka"], tekst: "Gastarbajter i tetka iz Nemačke: porede sve sa „kod nas gore“. Vlada je dobila nove standarde, i lavove na ogradi." },
     { ko: ["burek", "burazer"], tekst: "Burek-majstor i burazer iz ministarstva: tender za doručak je dodeljen pre nego što je burek ohlađen." },
-    { ko: ["nasradin", "student"], tekst: "Nasradin-hodža i večiti student: jedan ima priču za svaki rok, drugi rok za svaku priču." },
     { ko: ["fikus", "milje"], tekst: "Fikus i heklani milje: stoje gde su stavljeni i ne prave probleme. Najstabilniji deo vlade." },
     { ko: ["kum", "burazer"], tekst: "Kum i burazer: svaki ima čoveka, a sada imaju i jedan drugog." }
   ],
@@ -1481,7 +1466,6 @@ window.PODACI = {
     slavski: { kosa: "kratka", bojaKose: "smedja", oci: "srecne", usta: "zubi", dodaci: ["nos","kravata"], odeca: "#3a4a6a" },
     trubac: { kapa: "kapa", bojaKape: "#5a6a3a", bojaKose: "crna", brkovi: "obicni", usta: "skupljena", dodaci: ["rumenilo"], odeca: "#fbfbf8" },
     kladionicar: { kapa: "kacket", bojaKape: "#2a2a2a", bojaKose: "smedja", brada: "neobrijan", oci: "umorne", usta: "mrgud", odeca: "#6a6a6a" },
-    nasradin: { kapa: "turban", bojaKose: "bela", brada: "duga", oci: "srecne", usta: "osmeh", odeca: "#2f7a8a" },
     cico: { kosa: "rascupana", bojaKose: "crna", oci: "umorne", brada: "neobrijan", usta: "osmeh", odeca: "#3a6a8a" },
     stevo: { kosa: "kratka", bojaKose: "crna", brkovi: "veliki", oci: "ljute", usta: "mrgud", dodaci: ["potkosulja","lanac"] },
     naduvani: { kosa: "rascupana", bojaKose: "smedja", oci: "srecne", usta: "zubi", kapa: "kapuljaca", odeca: "#5a8a4a" },

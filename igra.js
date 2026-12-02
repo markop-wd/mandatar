@@ -1027,7 +1027,12 @@
     document.getElementById("od-ukupno").textContent = "od " + iznos(budzet());
     document.getElementById("traka").style.width =
       Math.max(0, Math.min(100, (ost / budzet()) * 100)) + "%";
-    document.getElementById("proglasi").disabled = brojPopunjenih() === 0;
+    // Na početku nema šta da se proglasi ni poništi: ta dva dugmeta se pojavljuju posle prvog izbora.
+    var pocetak = brojPopunjenih() === 0;
+    document.getElementById("proglasi").disabled = pocetak;
+    document.getElementById("proglasi").hidden = pocetak;
+    document.getElementById("ispocetka").hidden = pocetak && !stanje.izazov;
+    document.getElementById("kasa").className = "kasa" + (pocetak && !stanje.izazov ? " pocetak" : "");
   }
 
   function crtajResore() {
@@ -1130,7 +1135,10 @@
       var sadasnji = ministar(aktivno.id);
       glava.appendChild(el("p", "birate-oznaka", sadasnji ? "Menjate" : "Birate"));
       glava.appendChild(el("h2", "birate-mesto", aktivno.naziv));
-      glava.appendChild(el("p", "birate-opis", aktivno.opis));
+      // Pre prvog izbora umesto opisa mesta stoji jedino uputstvo koje igraču treba.
+      glava.appendChild(el("p", "birate-opis", brojPopunjenih() === 0 && !stanje.proglaseno
+        ? "Dodirnite lika sa spiska ispod. Svako ima cenu, a u kasi je " + iznos(budzet()) + "."
+        : aktivno.opis));
       var meta = el("p", "birate-meta");
       meta.appendChild(el("span", "birate-broj", "Mesto " + redni + " od " + P.resori.length));
       meta.appendChild(el("span", "birate-pare", "Na raspolaganju: " + iznos(raspolozivo())));
