@@ -235,6 +235,93 @@ button:focus-visible { outline: 3px solid var(--crveno); outline-offset: 2px; }
 .birate-meta .birate-pare { background: #ffffff; color: #111111; border: 2px solid #111111; padding: 0 8px; }
 .birate-meta .birate-sad { background: #e3120b; color: #ffffff; }
 
+/* kad obične pare nestanu: natpis postaje ljubičast */
+.birate.mracno { background: #a100ff; color: #ffffff; box-shadow: 8px 8px 0 #ffe500; }
+.birate.mracno .birate-mesto { color: #ffffff; text-shadow: 3px 3px 0 #111111; }
+.birate.mracno .birate-oznaka { background: #111111; color: #ffe500; }
+
+/* ljubičasta vatra preko ekrana */
+.vatra {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+  animation: vatra-nestaje 1.9s ease-out forwards;
+}
+.vatra-sjaj {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(161, 0, 255, 0.85) 0%, rgba(161, 0, 255, 0.45) 35%, rgba(60, 0, 110, 0.15) 70%, rgba(0, 0, 0, 0) 100%);
+  animation: vatra-sjaj 1.6s ease-out forwards;
+}
+.plamen {
+  position: absolute;
+  bottom: -30%;
+  border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%;
+  background: radial-gradient(ellipse at 50% 78%, #ffffff 0%, #f6c8ff 14%, #d24dff 38%, #8f00e6 62%, rgba(90, 0, 160, 0) 78%);
+  mix-blend-mode: screen;
+  transform-origin: 50% 100%;
+  animation-name: plamen-gore;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  animation-fill-mode: both;
+}
+.vatra-natpis {
+  position: absolute;
+  left: 0; right: 0; top: 38%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  animation: vatra-natpis 1.7s ease-out forwards;
+}
+.vatra-mali {
+  font-family: var(--kucani);
+  font-size: clamp(0.95rem, 3.6vw, 1.4rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  background: #111111;
+  color: #ffe500;
+  padding: 3px 12px;
+}
+.vatra-veliki {
+  font-family: var(--naslovni);
+  font-size: clamp(3rem, 15vw, 8rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 5px 5px 0 #111111, 0 0 30px #d24dff;
+  transform: rotate(-3deg);
+}
+@keyframes plamen-gore {
+  0% { transform: translateY(40%) scale(0.5, 0.3); opacity: 0; }
+  25% { opacity: 1; }
+  60% { transform: translateY(-55vh) scale(1.1, 1.25); opacity: 0.95; }
+  100% { transform: translateY(-105vh) scale(0.7, 1.5); opacity: 0; }
+}
+@keyframes vatra-sjaj {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  70% { opacity: 0.8; }
+  100% { opacity: 0; }
+}
+@keyframes vatra-natpis {
+  0% { opacity: 0; transform: scale(0.6); }
+  18% { opacity: 1; transform: scale(1.08); }
+  30% { transform: scale(1); }
+  78% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.05); }
+}
+@keyframes vatra-nestaje {
+  0%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plamen { display: none; }
+  .vatra-sjaj, .vatra-natpis, .vatra { animation-duration: 1.2s; }
+}
+
 /* traka sa svim mestima */
 .mesta {
   display: flex;

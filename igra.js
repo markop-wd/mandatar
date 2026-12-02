@@ -256,7 +256,62 @@
   function izmenjeno() {
     stanje.proglaseno = false;
     upisiAdresu(false);
+    var upravoMracno = proveriKasu();
     crtaj();
+    if (upravoMracno) { vatra(); naKandidate(); }
+  }
+
+  /* ---------- kad obične pare nestanu ---------- */
+  // Tačno je kad za mesto koje se bira nema više nijednog običnog (plaćenog) kandidata koji staje u kasu.
+  function nemaObicnih() {
+    if (!stanje.aktivan) return false;
+    var para = raspolozivo();
+    return !P.likovi.some(function (l) { return l.cena >= 0 && !resorLika(l.id) && l.cena <= para; });
+  }
+
+  // Prebacuje spisak na mračne sile kad pare nestanu i vraća ga kad ih opet ima.
+  // Vraća true samo u trenutku prelaska na mračne sile (tada ide vatra).
+  function proveriKasu() {
+    var zli = (P.grupe || []).filter(function (g) { return g.id === "zli"; })[0];
+    if (!zli) return false;
+    if (nemaObicnih()) {
+      if (stanje.mracno) return false;
+      stanje.mracno = true;
+      stanje.filter = "zli";
+      stanje.vest = (stanje.vest || []).concat(["Obične pare su potrošene. Ostaju mračne sile."]);
+      return true;
+    }
+    if (stanje.mracno) {
+      stanje.mracno = false;
+      stanje.filter = "svi";
+    }
+    return false;
+  }
+
+  // Kratka ljubičasta vatra preko ekrana (oko sekund i po), pa nestaje sama.
+  function vatra() {
+    var stara = document.getElementById("vatra");
+    if (stara) stara.parentNode.removeChild(stara);
+    var v = el("div", "vatra");
+    v.id = "vatra";
+    v.setAttribute("aria-hidden", "true");
+    v.appendChild(el("div", "vatra-sjaj"));
+    for (var i = 0; i < 16; i++) {
+      var p = el("span", "plamen");
+      var sirina = 70 + Math.round(Math.random() * 110);
+      p.style.left = Math.round((i / 16) * 100 + Math.random() * 6 - 6) + "%";
+      p.style.width = sirina + "px";
+      p.style.height = Math.round(sirina * (1.7 + Math.random())) + "px";
+      p.style.animationDelay = Math.round(Math.random() * 260) + "ms";
+      p.style.animationDuration = (900 + Math.round(Math.random() * 500)) + "ms";
+      v.appendChild(p);
+    }
+    var natpis = el("div", "vatra-natpis");
+    natpis.appendChild(el("span", "vatra-mali", "Kasa je prazna"));
+    natpis.appendChild(el("span", "vatra-veliki", "Mračne sile"));
+    v.appendChild(natpis);
+    document.body.appendChild(v);
+    setTimeout(function () { if (v.parentNode) v.parentNode.removeChild(v); }, 1900);
   }
 
   /* ---------- deljenje ---------- */
@@ -744,6 +799,7 @@
     var redni = 0, aktivno = null;
     P.resori.forEach(function (r, i) { if (r.id === stanje.aktivan) { aktivno = r; redni = i + 1; } });
 
+    kutija.className = "birate" + (stanje.mracno ? " mracno" : "");
     var glava = el("div", "birate-glava");
     if (aktivno) {
       var sadasnji = ministar(aktivno.id);
