@@ -1,0 +1,637 @@
+/*
+  LOGIKA IGRE. Sve podatke čita iz window.PODACI (podaci.js).
+  Bez servera, bez spoljnih zahteva, bez čuvanja bilo čega.
+
+  Deljenje: sastav proglašene vlade se upisuje u adresu posle znaka # (ne šalje se
+  nikuda), pa ista vlada može da se otvori sa tuđeg uređaja kad igra bude na mreži.
+
+  Još NIJE urađeno (namerno, sledeći korak):
+    - osobine likova (govorništvo i sl.) ne utiču ni na šta;
+    - slika rezultata za deljenje (za sada tekst i veza).
+*/
+(function () {
+  "use strict";
+
+  var P = window.PODACI;
+  if (!P || !P.resori || !P.likovi) {
+    document.body.textContent = "Podaci nisu učitani (podaci.js).";
+    return;
+  }
+
+  /* ---------- stanje ---------- */
+  var stanje = {
+    dodela: {},        // idResora -> idLika
+    aktivan: null,     // idResora koji se trenutno popunjava
+    filter: "svi",
+    proglaseno: false
+  };
+
+  var likPoId = {};
+  P.likovi.forEach(function (l) { likPoId[l.id] = l; });
+
+  /* ---------- čista logika ---------- */
+  function ministar(resorId) {
+    var id = stanje.dodela[resorId];
+    return id ? likPoId[id] : null;
+  }
+
+  function potroseno() {
+    return P.resori.reduce(function (zbir, r) {
+      var l = ministar(r.id);
+      return zbir + (l ? l.cena : 0);
+    }, 0);
+  }
+
+  function ostatak() { return P.budzet - potroseno(); }
+
+  function resorLika(likId) {
+    for (var i = 0; i < P.resori.length; i++) {
+      if (stanje.dodela[P.resori[i].id] === likId) return P.resori[i];
+    }
+    return null;
+  }
+
+  function prviPrazan(posleId) {
+    var n = P.resori.length, start = 0, i;
+    if (posleId) {
+      for (i = 0; i < n; i++) if (P.resori[i].id === posleId) start = i + 1;
+    }
+    for (i = 0; i < n; i++) {
+      var r = P.resori[(start + i) % n];
+      if (!stanje.dodela[r.id]) return r.id;
+    }
+    return null;
+  }
+
+  // Koliko para ima na raspolaganju za aktivni resor (ako se menja ministar, njegova cena se vraća).
+  function raspolozivo() {
+    var sadasnji = stanje.aktivan ? ministar(stanje.aktivan) : null;
+    return ostatak() + (sadasnji ? sadasnji.cena : 0);
+  }
+
+  function mozeDaSeUzme(lik) {
+    if (!stanje.aktivan) return false;
+    if (resorLika(lik.id)) return false;
+    return lik.cena <= raspolozivo();
+  }
+
+  function brojPopunjenih() {
+    return P.resori.filter(function (r) { return !!stanje.dodela[r.id]; }).length;
+  }
+
+  function jePogodak(lik, resorId) {
+    return !!(lik.posebno && lik.posebno[resorId]);
+  }
+
+  function iznos(x) { return x + " " + P.jedinica; }
+
+  /* ---------- nesuglasice ---------- */
+  // Parovi iz P.nesuglasice kod kojih su oba lika trenutno u vladi.
+  function sukobi() {
+    return (P.nesuglasice || []).filter(function (n) {
+      return !!resorLika(n.ko[0]) && !!resorLika(n.ko[1]);
+    });
+  }
+
+  // Imena članova vlade sa kojima bi ovaj lik bio u nesuglasici. Ministar koji se
+  // upravo menja (aktivni resor) se ne računa, jer odlazi.
+  function uSvadjiSa(lik) {
+    var odlazi = stanje.aktivan ? ministar(stanje.aktivan) : null;
+    var imena = [];
+    (P.nesuglasice || []).forEach(function (n) {
+      var drugi = n.ko[0] === lik.id ? n.ko[1] : (n.ko[1] === lik.id ? n.ko[0] : null);
+      if (!drugi || !resorLika(drugi)) return;
+      if (odlazi && odlazi.id === drugi) return;
+      imena.push(likPoId[drugi].ime);
+    });
+    return imena;
+  }
+
+  // Ukupna ocena vlade: sastav, pogoci, nesuglasice i kasa (osobine se još ne koriste).
+  function presuda() {
+    var popunjeno = 0, pogodaka = 0, poGrupi = {};
+    var stavke = P.resori.map(function (r) {
+      var l = ministar(r.id);
+      if (!l) return { resor: r, lik: null, tekst: r.prazno, pogodak: false };
+      popunjeno++;
+      poGrupi[l.grupa] = (poGrupi[l.grupa] || 0) + 1;
+      var pun = jePogodak(l, r.id);
+      if (pun) pogodaka++;
+      return { resor: r, lik: l, tekst: pun ? l.posebno[r.id] : l.potez, pogodak: pun };
+    });
+
+    // Naziv vlade: tehnička kad je popunjeno najviše pola mesta; po grupi kad jedna
+    // grupa drži bar 60% popunjenih mesta (i ima svoj tekst u P.ishodi); inače mešovita.
+    var kljuc = "mesovita";
+    if (popunjeno * 2 <= P.resori.length) kljuc = "tehnicka";
+    else {
+      Object.keys(poGrupi).forEach(function (g) {
+        if (poGrupi[g] * 5 >= popunjeno * 3 && P.ishodi[g]) kljuc = g;
+      });
+    }
+
+    // Svaka nesuglasica poništava jedan pun pogodak pri računanju trajanja mandata.
+    var svadje = sukobi();
+    var zaTrajanje = Math.max(0, pogodaka - svadje.length);
+    var trajanje = "";
+    for (var i = 0; i < P.trajanje.length; i++) {
+      if (zaTrajanje >= P.trajanje[i].najmanje) { trajanje = P.trajanje[i].tekst; break; }
+    }
+
+    var ost = ostatak(), kasa;
+    if (ost === 0) kasa = P.kasa.prazna;
+    else if (ost * 10 >= P.budzet * 3) kasa = P.kasa.puna.replace("{x}", iznos(ost));
+    else kasa = P.kasa.srednja.replace("{x}", iznos(ost));
+
+    return {
+      ishod: P.ishodi[kljuc],
+      stavke: stavke,
+      popunjeno: popunjeno,
+      pogodaka: pogodaka,
+      svadje: svadje,
+      trajanje: trajanje,
+      kasa: kasa
+    };
+  }
+
+  function tekstZaDeljenje(p) {
+    var redovi = [P.naslov + ": " + p.ishod.naslov, p.ishod.tekst, ""];
+    p.stavke.forEach(function (s) {
+      redovi.push(s.resor.naziv + " – " + (s.lik ? s.lik.ime : "upražnjeno"));
+      redovi.push("  " + s.tekst);
+    });
+    redovi.push("");
+    if (p.svadje.length) {
+      redovi.push("Nesuglasice u kabinetu:");
+      p.svadje.forEach(function (n) { redovi.push("  " + n.tekst); });
+      redovi.push("");
+    }
+    redovi.push("Puni pogoci: " + p.pogodaka + " od " + P.resori.length + ".");
+    redovi.push("Nesuglasice: " + p.svadje.length + ".");
+    redovi.push("Trajanje mandata: " + p.trajanje);
+    redovi.push(p.kasa);
+    return redovi.join("\n");
+  }
+
+  /* ---------- potezi ---------- */
+  function izmenjeno() {
+    stanje.proglaseno = false;
+    upisiAdresu(false);
+    crtaj();
+  }
+
+  /* ---------- deljenje ---------- */
+  // Sastav kao niz oznaka likova po redosledu mesta; "-" je prazno mesto.
+  function sastavKaoTekst() {
+    return P.resori.map(function (r) { return stanje.dodela[r.id] || "-"; }).join(".");
+  }
+
+  function upisiAdresu(proglaseno) {
+    if (!window.history || !history.replaceState) return;
+    try {
+      var osnova = location.pathname + location.search;
+      history.replaceState(null, "", proglaseno ? osnova + "#v=" + sastavKaoTekst() : osnova);
+    } catch (e) { /* neki pregledači to ne daju na file://, igra radi i bez toga */ }
+  }
+
+  // Čita sastav iz adrese. Vraća true samo ako je ispravan: poznati likovi, bez
+  // ponavljanja i u okviru budžeta.
+  function procitajAdresu() {
+    var m = /^#v=([a-z0-9.\-]+)$/.exec(location.hash || "");
+    if (!m) return false;
+    var delovi = m[1].split(".");
+    if (delovi.length !== P.resori.length) return false;
+    var dodela = {}, vidjeni = {}, zbir = 0, ima = 0;
+    for (var i = 0; i < delovi.length; i++) {
+      var id = delovi[i];
+      if (id === "-") continue;
+      if (!likPoId[id] || vidjeni[id]) return false;
+      vidjeni[id] = true;
+      dodela[P.resori[i].id] = id;
+      zbir += likPoId[id].cena;
+      ima++;
+    }
+    if (!ima || zbir > P.budzet) return false;
+    stanje.dodela = dodela;
+    stanje.aktivan = prviPrazan(null);
+    stanje.proglaseno = true;
+    return true;
+  }
+
+  // Adresa za deljenje postoji samo kad je igra na mreži (ne za fajl otvoren sa diska).
+  function adresaZaDeljenje() {
+    return /^https?:$/.test(location.protocol) ? location.href : "";
+  }
+
+  function podeli(p, dugme) {
+    var tekst = tekstZaDeljenje(p);
+    var adresa = adresaZaDeljenje();
+    if (navigator.share) {
+      var sta = { title: P.naslov + ": " + p.ishod.naslov, text: tekst };
+      if (adresa) sta.url = adresa;
+      navigator.share(sta).catch(function (e) {
+        // Odustajanje nije greška; sve drugo pada na kopiranje.
+        if (!e || e.name !== "AbortError") kopiraj(adresa ? tekst + "\n\n" + adresa : tekst, dugme, "Podeli");
+      });
+    } else {
+      kopiraj(adresa ? tekst + "\n\n" + adresa : tekst, dugme, "Podeli");
+    }
+  }
+
+  function izaberiResor(resorId) {
+    stanje.aktivan = resorId;
+    izmenjeno();
+  }
+
+  function dodeli(likId) {
+    var lik = likPoId[likId];
+    if (!lik || !mozeDaSeUzme(lik)) return;
+    var resorId = stanje.aktivan;
+    stanje.dodela[resorId] = likId;
+    stanje.aktivan = prviPrazan(resorId);
+    // Kad je poslednje mesto popunjeno, vlada se proglašava sama.
+    if (!stanje.aktivan) { proglasi(); return; }
+    izmenjeno();
+  }
+
+  function ukloni(resorId) {
+    delete stanje.dodela[resorId];
+    stanje.aktivan = resorId;
+    izmenjeno();
+  }
+
+  function ispocetka() {
+    stanje.dodela = {};
+    stanje.aktivan = P.resori[0].id;
+    izmenjeno();
+  }
+
+  function promesaj(niz) {
+    var a = niz.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  // Popunjava sve resore nasumično, čuvajući dovoljno para da i preostali resori dobiju nekoga.
+  function nasumicno() {
+    stanje.dodela = {};
+    var slobodni = P.likovi.slice();
+    var para = P.budzet;
+    var redosled = promesaj(P.resori);
+
+    redosled.forEach(function (r, k) {
+      var preostalo = redosled.length - k - 1;
+      var kandidati = promesaj(slobodni).filter(function (l) {
+        var ostali = slobodni
+          .filter(function (o) { return o !== l; })
+          .map(function (o) { return o.cena; })
+          .sort(function (a, b) { return a - b; })
+          .slice(0, preostalo);
+        if (ostali.length < preostalo) return false;
+        var rezerva = ostali.reduce(function (z, c) { return z + c; }, 0);
+        return l.cena + rezerva <= para;
+      });
+      if (!kandidati.length) return;
+      var izbor = kandidati[0];
+      stanje.dodela[r.id] = izbor.id;
+      para -= izbor.cena;
+      slobodni = slobodni.filter(function (o) { return o !== izbor; });
+    });
+
+    stanje.aktivan = prviPrazan(null);
+    if (!stanje.aktivan) { proglasi(); return; }
+    izmenjeno();
+  }
+
+  function proglasi() {
+    if (!brojPopunjenih()) return;
+    stanje.proglaseno = true;
+    upisiAdresu(true);
+    crtaj();
+    var ishod = document.getElementById("ishod");
+    ishod.focus();
+    if (ishod.scrollIntoView) ishod.scrollIntoView({ block: "start" });
+  }
+
+  function kopiraj(tekst, dugme, natpis) {
+    function gotovo(uspelo) {
+      dugme.textContent = uspelo ? "Kopirano" : "Kopiranje nije uspelo";
+      setTimeout(function () { dugme.textContent = natpis || "Kopiraj tekst"; }, 1800);
+    }
+    function rucno() {
+      var polje = document.createElement("textarea");
+      polje.value = tekst;
+      polje.setAttribute("readonly", "");
+      polje.style.position = "fixed";
+      polje.style.opacity = "0";
+      document.body.appendChild(polje);
+      polje.select();
+      var uspelo = false;
+      try { uspelo = document.execCommand("copy"); } catch (e) { uspelo = false; }
+      document.body.removeChild(polje);
+      gotovo(uspelo);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(tekst).then(function () { gotovo(true); }, rucno);
+    } else {
+      rucno();
+    }
+  }
+
+  /* ---------- crtanje ---------- */
+  function el(oznaka, klasa, tekst) {
+    var e = document.createElement(oznaka);
+    if (klasa) e.className = klasa;
+    if (tekst !== undefined && tekst !== null) e.textContent = tekst;
+    return e;
+  }
+
+  function isprazni(cvor) {
+    while (cvor.firstChild) cvor.removeChild(cvor.firstChild);
+  }
+
+  function inicijali(ime) {
+    var reci = ime.split(/\s+/).filter(Boolean);
+    var prva = reci[0] ? reci[0].charAt(0) : "";
+    var druga = reci.length > 1 ? reci[reci.length - 1].charAt(0) : "";
+    return (prva + druga).toUpperCase();
+  }
+
+  // Umesto fotografije: krug sa inicijalima; boja se računa iz id-ja da bude stalna.
+  function znak(lik) {
+    var h = 0;
+    for (var i = 0; i < lik.id.length; i++) h = (h * 31 + lik.id.charCodeAt(i)) % 360;
+    // Karikatura iz crtezi.js; ako je nema, ostaju inicijali.
+    var crtez = window.CRTEZ && P.crtezi ? window.CRTEZ(P.crtezi[lik.id], h) : null;
+    var z = el("span", "znak" + (crtez ? " znak-crtez" : ""), crtez ? null : inicijali(lik.ime));
+    if (crtez) z.appendChild(crtez);
+    z.style.setProperty("--nijansa", String(h));
+    z.setAttribute("aria-hidden", "true");
+    return z;
+  }
+
+  function crtajKasu() {
+    var ost = ostatak();
+    document.getElementById("ostatak").textContent = iznos(ost);
+    document.getElementById("od-ukupno").textContent = "od " + iznos(P.budzet);
+    document.getElementById("traka").style.width =
+      Math.max(0, Math.min(100, (ost / P.budzet) * 100)) + "%";
+    document.getElementById("proglasi").disabled = brojPopunjenih() === 0;
+  }
+
+  function crtajResore() {
+    var lista = document.getElementById("resori");
+    isprazni(lista);
+    P.resori.forEach(function (r) {
+      var l = ministar(r.id);
+      var li = el("li", "resor" + (stanje.aktivan === r.id ? " aktivan" : "") + (l ? " popunjen" : ""));
+
+      var izbor = el("button", "resor-izbor");
+      izbor.type = "button";
+      izbor.setAttribute("aria-pressed", stanje.aktivan === r.id ? "true" : "false");
+      izbor.appendChild(el("span", "resor-naziv", r.naziv));
+      izbor.appendChild(el("span", "resor-opis", r.opis));
+      if (l) {
+        var red = el("span", "resor-ministar");
+        red.appendChild(znak(l));
+        red.appendChild(el("span", "resor-ime", l.ime));
+        red.appendChild(el("span", "cena", iznos(l.cena)));
+        izbor.appendChild(red);
+      } else {
+        izbor.appendChild(el("span", "resor-prazan",
+          stanje.aktivan === r.id ? "Izaberite kandidata sa spiska" : "Upražnjeno"));
+      }
+      izbor.addEventListener("click", function () { izaberiResor(r.id); naKandidate(); });
+      li.appendChild(izbor);
+
+      if (l) {
+        var x = el("button", "resor-ukloni", "Razreši");
+        x.type = "button";
+        x.setAttribute("aria-label", "Razreši: " + l.ime + " (" + r.naziv + ")");
+        x.addEventListener("click", function () { ukloni(r.id); naKandidate(); });
+        li.appendChild(x);
+      }
+      lista.appendChild(li);
+    });
+  }
+
+  function crtajFiltere() {
+    var kutija = document.getElementById("filteri");
+    isprazni(kutija);
+    if (!P.grupe || !P.grupe.length) { kutija.hidden = true; return; }
+    kutija.hidden = false;
+    var opcije = [{ id: "svi", kratko: "Svi", boja: "" }].concat(P.grupe);
+    opcije.forEach(function (g) {
+      var d = el("button", "filter" + (stanje.filter === g.id ? " ukljucen" : ""), g.kratko || g.naziv);
+      d.type = "button";
+      if (g.boja) d.style.setProperty("--boja-grupe", g.boja);
+      d.setAttribute("aria-pressed", stanje.filter === g.id ? "true" : "false");
+      d.addEventListener("click", function () { stanje.filter = g.id; crtaj(); });
+      kutija.appendChild(d);
+    });
+  }
+
+  var grupaPoId = {};
+  (P.grupe || []).forEach(function (g) { grupaPoId[g.id] = g; });
+
+  /* ---------- telefon ---------- */
+  /* Na uskom ekranu resori i kandidati stoje jedni ispod drugih. */
+  function uzak() {
+    return !!(window.matchMedia && window.matchMedia("(max-width: 800px)").matches);
+  }
+
+  /* Visina lepljive trake sa kasom, da se ostalo lepi i zaustavlja ispod nje. */
+  function meriKasu() {
+    var k = document.getElementById("kasa");
+    document.documentElement.style.setProperty("--kasa-v", k.offsetHeight + "px");
+  }
+
+  /* Posle izbora resora na telefonu spisak kandidata dolazi pod prst. */
+  function naKandidate() {
+    if (!uzak()) return;
+    var n = document.getElementById("n-likovi");
+    if (n.scrollIntoView) n.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
+  function crtajLikove() {
+    var poruka = document.getElementById("za-resor");
+    if (stanje.aktivan) {
+      var r = P.resori.filter(function (x) { return x.id === stanje.aktivan; })[0];
+      poruka.textContent = "Birate za: " + r.naziv + ". Na raspolaganju: " + iznos(raspolozivo()) + ".";
+    } else {
+      poruka.textContent = "Sva mesta su popunjena. Izaberite mesto ako želite zamenu.";
+    }
+
+    var lista = document.getElementById("likovi");
+    isprazni(lista);
+    // Likovi idu po grupama, redom iz P.grupe; unutar grupe po redosledu iz podataka.
+    var redosled = [];
+    (P.grupe || []).forEach(function (g) {
+      P.likovi.forEach(function (l) { if (l.grupa === g.id) redosled.push(l); });
+    });
+    P.likovi.forEach(function (l) { if (!grupaPoId[l.grupa]) redosled.push(l); });
+
+    var prethodna = null;
+    redosled.forEach(function (l) {
+      if (stanje.filter !== "svi" && l.grupa !== stanje.filter) return;
+      var grupa = grupaPoId[l.grupa];
+      if (grupa && grupa.id !== prethodna) {
+        prethodna = grupa.id;
+        var naslov = el("li", "grupa-naslov");
+        naslov.style.setProperty("--boja-grupe", grupa.boja || "");
+        naslov.appendChild(el("span", "grupa-ime", grupa.naziv));
+        lista.appendChild(naslov);
+      }
+      var gde = resorLika(l.id);
+      var moze = mozeDaSeUzme(l);
+
+      var li = el("li", "lik-stavka");
+      if (grupa && grupa.boja) li.style.setProperty("--boja-grupe", grupa.boja);
+      var d = el("button", "lik" + (gde ? " zauzet" : "") + (!gde && !moze ? " nedostupan" : ""));
+      d.type = "button";
+      d.disabled = !moze;
+
+      d.appendChild(znak(l));
+      var telo = el("span", "lik-telo");
+      var glava = el("span", "lik-glava");
+      glava.appendChild(el("span", "lik-ime", l.ime));
+      glava.appendChild(el("span", "cena", iznos(l.cena)));
+      telo.appendChild(glava);
+      if (l.doba) telo.appendChild(el("span", "lik-vrsta", l.doba));
+      telo.appendChild(el("span", "lik-opis", l.opis));
+      if (gde) telo.appendChild(el("span", "lik-stanje", "Već u vladi: " + gde.naziv));
+      else if (!moze && stanje.aktivan) telo.appendChild(el("span", "lik-stanje", "Nema dovoljno u kasi"));
+      if (!gde) {
+        var svadja = uSvadjiSa(l);
+        if (svadja.length) telo.appendChild(el("span", "lik-svadja", "Ne podnosi se sa: " + svadja.join(", ")));
+      }
+      d.appendChild(telo);
+
+      d.addEventListener("click", function () { dodeli(l.id); });
+      li.appendChild(d);
+      lista.appendChild(li);
+    });
+  }
+
+  function crtajIshod() {
+    var kutija = document.getElementById("ishod");
+    isprazni(kutija);
+    if (!stanje.proglaseno) { kutija.hidden = true; return; }
+    kutija.hidden = false;
+
+    var p = presuda();
+    kutija.appendChild(el("p", "ishod-nadnaslov", "Vlada je proglašena"));
+    kutija.appendChild(el("h2", "ishod-naslov", p.ishod.naslov));
+    kutija.appendChild(el("p", "ishod-tekst", p.ishod.tekst));
+
+    var lista = el("ul", "ishod-lista");
+    p.stavke.forEach(function (s) {
+      var li = el("li", "ishod-stavka" + (s.lik ? "" : " prazna") + (s.pogodak ? " pogodak" : ""));
+      if (s.lik) li.appendChild(znak(s.lik));
+      else li.appendChild(el("span", "znak znak-prazan", "?"));
+      li.appendChild(el("span", "ishod-resor", s.resor.naziv));
+      var ime = el("span", "ishod-ime", s.lik ? s.lik.ime : "Upražnjeno");
+      li.appendChild(ime);
+      if (s.pogodak) li.appendChild(el("span", "ishod-znacka", "pun pogodak"));
+      li.appendChild(el("span", "ishod-opis", s.tekst));
+      lista.appendChild(li);
+    });
+    kutija.appendChild(lista);
+
+    if (p.svadje.length) {
+      var blok = el("div", "ishod-svadje");
+      blok.appendChild(el("h3", "ishod-svadje-naslov", "Nesuglasice u kabinetu"));
+      var sl = el("ul", "ishod-svadje-lista");
+      p.svadje.forEach(function (n) { sl.appendChild(el("li", null, n.tekst)); });
+      blok.appendChild(sl);
+      kutija.appendChild(blok);
+    }
+
+    var zbir = el("dl", "ishod-zbir");
+    [
+      ["Puni pogoci", p.pogodaka + " od " + P.resori.length],
+      ["Nesuglasice", p.svadje.length === 0 ? "nema, za sada" : String(p.svadje.length)],
+      ["Trajanje mandata", p.trajanje],
+      ["Kasa", p.kasa]
+    ].forEach(function (par) {
+      zbir.appendChild(el("dt", null, par[0]));
+      zbir.appendChild(el("dd", null, par[1]));
+    });
+    kutija.appendChild(zbir);
+
+    var dugmad = el("div", "ishod-dugmad");
+    var deli = el("button", "dugme glavno", "Podeli");
+    deli.type = "button";
+    deli.addEventListener("click", function () { podeli(p, deli); });
+    dugmad.appendChild(deli);
+    var kop = el("button", "dugme sporedno", "Kopiraj tekst");
+    kop.type = "button";
+    kop.addEventListener("click", function () { kopiraj(tekstZaDeljenje(p), kop); });
+    var menjaj = el("button", "dugme sporedno", "Menjaj sastav");
+    menjaj.type = "button";
+    menjaj.addEventListener("click", function () { izmenjeno(); });
+    var nova = el("button", "dugme sporedno", "Nova vlada");
+    nova.type = "button";
+    nova.addEventListener("click", ispocetka);
+    dugmad.appendChild(kop);
+    dugmad.appendChild(menjaj);
+    dugmad.appendChild(nova);
+    kutija.appendChild(dugmad);
+
+    var veza = vezaOzbiljno("ishod-ozbiljno");
+    if (veza) kutija.appendChild(veza);
+  }
+
+  // Red "Za ozbiljniju vladu pogledajte ..." sa vezom iz podataka.
+  function vezaOzbiljno(klasa) {
+    var o = P.ozbiljno;
+    if (!o || !/^https:\/\//.test(o.adresa || "")) return null;
+    var a = el("a", klasa + " ozbiljno-veza");
+    a.href = o.adresa;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    var znacka = el("span", "ozbiljno-znacka");
+    znacka.setAttribute("aria-hidden", "true");
+    znacka.appendChild(el("span", "ozbiljno-za", "ZA"));
+    znacka.appendChild(el("span", "ozbiljno-protiv", "PROTIV"));
+    a.appendChild(znacka);
+    var tekst = el("span", "ozbiljno-tekst");
+    tekst.appendChild(el("span", "ozbiljno-mali", o.tekst));
+    tekst.appendChild(el("strong", "ozbiljno-naziv", o.naziv));
+    a.appendChild(tekst);
+    var strelica = el("span", "ozbiljno-strelica", "→");
+    strelica.setAttribute("aria-hidden", "true");
+    a.appendChild(strelica);
+    return a;
+  }
+
+  function crtaj() {
+    crtajKasu();
+    crtajIshod();
+    crtajResore();
+    crtajFiltere();
+    crtajLikove();
+    meriKasu();
+  }
+
+  /* ---------- pokretanje ---------- */
+  document.title = P.naslov;
+  document.getElementById("naslov").textContent = P.naslov;
+  document.getElementById("podnaslov").textContent = P.podnaslov;
+  document.getElementById("napomena").textContent = P.napomena;
+  document.getElementById("nasumicno").addEventListener("click", nasumicno);
+  document.getElementById("ispocetka").addEventListener("click", ispocetka);
+  document.getElementById("proglasi").addEventListener("click", proglasi);
+
+  window.addEventListener("resize", meriKasu);
+
+  var gore = vezaOzbiljno("ozbiljno");
+  if (gore) document.getElementById("ozbiljno").appendChild(gore);
+
+  // Vlada podeljena vezom se otvara odmah kao proglašena.
+  if (!procitajAdresu()) stanje.aktivan = P.resori[0].id;
+  crtaj();
+})();

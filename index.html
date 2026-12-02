@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>Mandatar</title>
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <header class="zaglavlje">
+    <div class="omot">
+      <h1 id="naslov">Mandatar</h1>
+      <p id="podnaslov" class="podnaslov"></p>
+      <div id="ozbiljno"></div>
+    </div>
+  </header>
+
+  <div class="kasa" id="kasa" aria-live="polite">
+    <div class="omot kasa-red">
+      <div class="kasa-iznos">
+        <span class="kasa-oznaka">U kasi</span>
+        <strong id="ostatak"></strong>
+        <span class="kasa-od" id="od-ukupno"></span>
+      </div>
+      <div class="kasa-traka" aria-hidden="true"><div id="traka"></div></div>
+      <div class="kasa-dugmad">
+        <button type="button" id="nasumicno" class="dugme sporedno">Nasumična vlada</button>
+        <button type="button" id="ispocetka" class="dugme sporedno">Ispočetka</button>
+        <button type="button" id="proglasi" class="dugme glavno">Proglasi vladu</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="omot">
+    <p class="uputstvo">
+      Izaberite mesto, od predsednika do ministara, pa lika koji će ga zauzeti. Svako ima cenu, a kasa je jedna.
+      Kad završite, proglasite vladu.
+    </p>
+
+    <section id="ishod" class="ishod" hidden tabindex="-1" aria-label="Ishod"></section>
+
+    <div class="tabla">
+      <section class="stub" aria-labelledby="n-resori">
+        <h2 id="n-resori">Sastav</h2>
+        <ol id="resori" class="resori"></ol>
+      </section>
+
+      <section class="stub" aria-labelledby="n-likovi">
+        <div class="stub-glava">
+          <h2 id="n-likovi">Kandidati</h2>
+          <div class="filteri" id="filteri" role="group" aria-label="Prikaži"></div>
+        </div>
+        <p class="za-resor" id="za-resor"></p>
+        <ul id="likovi" class="likovi"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="omot podnozje">
+    <p id="napomena"></p>
+  </footer>
+
+  <noscript><p class="omot">Za igru je potreban JavaScript.</p></noscript>
+  <script src="podaci.js"></script>
+  <script src="crtezi.js"></script>
+  <script src="igra.js"></script>
+</body>
+</html>
