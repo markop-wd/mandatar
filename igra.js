@@ -131,8 +131,10 @@
     }
 
     // Svaka nesuglasica poništava jedan pun pogodak pri računanju trajanja mandata.
+    // Isto važi i za svaku mračnu silu u vladi (lik sa poljem "posledica").
     var svadje = sukobi();
-    var zaTrajanje = Math.max(0, pogodaka - svadje.length);
+    var zli = stavke.filter(function (s) { return s.lik && s.lik.posledica; }).map(function (s) { return s.lik; });
+    var zaTrajanje = Math.max(0, pogodaka - svadje.length - zli.length);
     var trajanje = "";
     for (var i = 0; i < P.trajanje.length; i++) {
       if (zaTrajanje >= P.trajanje[i].najmanje) { trajanje = P.trajanje[i].tekst; break; }
@@ -149,6 +151,8 @@
       popunjeno: popunjeno,
       pogodaka: pogodaka,
       svadje: svadje,
+      zli: zli,
+      zaTrajanje: zaTrajanje,
       trajanje: trajanje,
       kasa: kasa
     };
@@ -161,13 +165,14 @@
       redovi.push("  " + s.tekst);
     });
     redovi.push("");
-    if (p.svadje.length) {
-      redovi.push("Nesuglasice u kabinetu:");
-      p.svadje.forEach(function (n) { redovi.push("  " + n.tekst); });
+    if (p.svadje.length || p.zli.length) {
+      redovi.push("Nesuglasice i posledice:");
+      p.svadje.forEach(function (n) { redovi.push("  " + n.tekst + " (posledica: pogodak manje)"); });
+      p.zli.forEach(function (l) { redovi.push("  " + l.posledica + " (posledica: pogodak manje)"); });
       redovi.push("");
     }
-    redovi.push("Puni pogoci: " + p.pogodaka + " od " + P.resori.length + ".");
-    redovi.push("Nesuglasice: " + p.svadje.length + ".");
+    redovi.push("Puni pogoci: " + p.pogodaka + " od " + P.resori.length + ", posle posledica " + p.zaTrajanje + ".");
+    redovi.push("Nesuglasice: " + p.svadje.length + ". Mračne sile: " + p.zli.length + ".");
     redovi.push("Trajanje mandata: " + p.trajanje);
     redovi.push(p.kasa);
     return redovi.join("\n");
@@ -254,7 +259,20 @@
     izmenjeno();
   }
 
+  // Mračne sile pune kasu. Razrešenje je moguće samo ako kasa posle toga ne ode u minus.
+  function mozeDaSeRazresi(lik) {
+    return ostatak() + lik.cena >= 0;
+  }
+
+  // Nalepnica sa cenom; za lik koji puni kasu piše koliko donosi.
+  function nalepnica(lik) {
+    if (lik.cena < 0) return el("span", "cena cena-plus", "+" + iznos(-lik.cena) + " u kasu");
+    return el("span", "cena", iznos(lik.cena));
+  }
+
   function ukloni(resorId) {
+    var sadasnji = ministar(resorId);
+    if (sadasnji && !mozeDaSeRazresi(sadasnji)) return;
     delete stanje.dodela[resorId];
     stanje.aktivan = resorId;
     izmenjeno();
@@ -398,8 +416,9 @@
         var red = el("span", "resor-ministar");
         red.appendChild(znak(l));
         red.appendChild(el("span", "resor-ime", l.ime));
-        red.appendChild(el("span", "cena", iznos(l.cena)));
+        red.appendChild(nalepnica(l));
         izbor.appendChild(red);
+        if (!mozeDaSeRazresi(l)) izbor.appendChild(el("span", "resor-duzan", "Ne može se razrešiti: bez njega je kasa u minusu"));
       } else {
         izbor.appendChild(el("span", "resor-prazan",
           stanje.aktivan === r.id ? "Izaberite kandidata sa spiska" : "Upražnjeno"));
@@ -411,6 +430,7 @@
         var x = el("button", "resor-ukloni", "Razreši");
         x.type = "button";
         x.setAttribute("aria-label", "Razreši: " + l.ime + " (" + r.naziv + ")");
+        x.disabled = !mozeDaSeRazresi(l);
         x.addEventListener("click", function () { ukloni(r.id); naKandidate(); });
         li.appendChild(x);
       }
@@ -498,7 +518,7 @@
       var telo = el("span", "lik-telo");
       var glava = el("span", "lik-glava");
       glava.appendChild(el("span", "lik-ime", l.ime));
-      glava.appendChild(el("span", "cena", iznos(l.cena)));
+      glava.appendChild(nalepnica(l));
       telo.appendChild(glava);
       if (l.doba) telo.appendChild(el("span", "lik-vrsta", l.doba));
       telo.appendChild(el("span", "lik-opis", l.opis));
@@ -507,6 +527,7 @@
       if (!gde) {
         var svadja = uSvadjiSa(l);
         if (svadja.length) telo.appendChild(el("span", "lik-svadja", "Ne podnosi se sa: " + svadja.join(", ")));
+        if (l.posledica) telo.appendChild(el("span", "lik-svadja lik-posledica", "Ima posledice: kraći mandat"));
       }
       d.appendChild(telo);
 
@@ -541,19 +562,32 @@
     });
     kutija.appendChild(lista);
 
-    if (p.svadje.length) {
+    // Nesuglasice i cena mračnih sila na jednom mestu, svaka sa svojom posledicom.
+    if (p.svadje.length || p.zli.length) {
       var blok = el("div", "ishod-svadje");
-      blok.appendChild(el("h3", "ishod-svadje-naslov", "Nesuglasice u kabinetu"));
+      blok.appendChild(el("h3", "ishod-svadje-naslov", "Nesuglasice i posledice"));
       var sl = el("ul", "ishod-svadje-lista");
-      p.svadje.forEach(function (n) { sl.appendChild(el("li", null, n.tekst)); });
+      var stavka = function (vrsta, tekst) {
+        var li = el("li", null);
+        li.appendChild(el("span", "svadja-vrsta", vrsta));
+        li.appendChild(el("span", "svadja-tekst", tekst));
+        li.appendChild(el("span", "svadja-posledica", "Posledica: jedan pun pogodak manje"));
+        sl.appendChild(li);
+      };
+      p.svadje.forEach(function (n) { stavka("Nesuglasica", n.tekst); });
+      p.zli.forEach(function (l) { stavka("Cena mračnih sila", l.posledica); });
       blok.appendChild(sl);
+      var ukupno = p.svadje.length + p.zli.length;
+      blok.appendChild(el("p", "svadje-zbir", "Ukupno: " + p.pogodaka + " punih pogodaka − " + ukupno +
+        " = " + p.zaTrajanje + " za trajanje mandata."));
       kutija.appendChild(blok);
     }
 
     var zbir = el("dl", "ishod-zbir");
     [
-      ["Puni pogoci", p.pogodaka + " od " + P.resori.length],
+      ["Puni pogoci", p.pogodaka + " od " + P.resori.length + (p.zaTrajanje !== p.pogodaka ? ", posle posledica " + p.zaTrajanje : "")],
       ["Nesuglasice", p.svadje.length === 0 ? "nema, za sada" : String(p.svadje.length)],
+      ["Mračne sile", p.zli.length === 0 ? "nijedna" : String(p.zli.length)],
       ["Trajanje mandata", p.trajanje],
       ["Kasa", p.kasa]
     ].forEach(function (par) {

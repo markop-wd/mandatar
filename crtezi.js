@@ -29,7 +29,7 @@
   var brojac = 0;
 
   var KOSA = { crna: "#2a2422", smedja: "#5b3b24", plava: "#d8b354", seda: "#b9b9b6", bela: "#f1f1ee", ridja: "#a4532b", roze: "#f06fae", platinasta: "#efe3bd" };
-  var KOZA = { svetla: "#f3cfae", srednja: "#e6b98f", tamnija: "#cf9c70", bleda: "#f7dcc6" };
+  var KOZA = { svetla: "#f3cfae", srednja: "#e6b98f", tamnija: "#cf9c70", bleda: "#f7dcc6", samrtna: "#e4e6ec", crvena: "#d9483a", zelena: "#93c26b" };
   var TAMNO = "#23262d", ZLATO = "#e7c14a", CRVENO = "#b3261e", USNE = "#7a2e22";
 
   function linija(d, boja, deb) {
@@ -83,6 +83,20 @@
         '<rect x="17" y="30" width="14" height="11" rx="1.5" fill="#2a1c12"/>' +
         oblik("M20.5 41 L21.5 34.5 L26.5 34.5 L27.5 41 Z", "#fff") +
         linija("M22.5 33 Q23.5 31.5 22.5 30.6 M25.5 33 Q26.5 31.5 25.5 30.6", "#cfc7bb", 0.7);
+    }
+    if (tip === "zmaj") {
+      return oblik("M6 48 C6 38 14 34 24 34 C34 34 42 38 42 48 Z", "#2f8f4a") +
+        oblik("M13 14 L9 3 L18 10 Z", "#e7c14a") + oblik("M35 14 L39 3 L30 10 Z", "#e7c14a") +
+        oblik("M20 9 L24 3 L28 9 Z", "#1f6b35") +
+        '<ellipse cx="24" cy="20" rx="13" ry="11" fill="#3aa85a"/>' +
+        '<ellipse cx="24" cy="29" rx="9.5" ry="7" fill="#4fbf70"/>' +
+        '<ellipse cx="18.5" cy="18" rx="3" ry="3.4" fill="#ffe500"/><ellipse cx="29.5" cy="18" rx="3" ry="3.4" fill="#ffe500"/>' +
+        '<ellipse cx="18.5" cy="18" rx="0.9" ry="2.8" fill="' + TAMNO + '"/><ellipse cx="29.5" cy="18" rx="0.9" ry="2.8" fill="' + TAMNO + '"/>' +
+        linija("M14.5 13.2 L21.5 15.4 M33.5 13.2 L26.5 15.4", "#1f6b35", 1.4) +
+        krug(21.4, 27.6, 1, "#1f6b35") + krug(26.6, 27.6, 1, "#1f6b35") +
+        linija("M17 32 Q24 35.6 31 32", "#1f6b35", 1.1) +
+        oblik("M19 32.6 L20.4 35.4 L21.8 33.2 Z", "#fff") + oblik("M26.2 33.2 L27.6 35.4 L29 32.6 Z", "#fff") +
+        oblik("M31.5 30 C37 28 39 31 43 27 C42 33 38 35 33.5 33.5 Z", "#ff7a00") + oblik("M33 31 C36 30.4 38 31.4 40 29.8 C39 32.4 36.6 33 34 32.4 Z", "#ffe500");
     }
     if (tip === "robot") {
       return oblik("M7 48 C7 39 14 36.5 24 36.5 C34 36.5 41 39 41 48 Z", "#5d6f80") +
@@ -184,6 +198,10 @@
     if (u === "otvorena") s += '<ellipse cx="24" cy="30.8" rx="2.3" ry="1.8" fill="' + USNE + '"/>';
     if (u === "zubi") s += oblik("M19.6 29 Q24 34.8 28.4 29 Z", "#fff", ' stroke="' + USNE + '" stroke-width="0.7"');
     if (u === "skupljena") s += '<ellipse cx="24" cy="30.6" rx="1.4" ry="1" fill="#b5524a"/>';
+    if (u === "ocnjaci") {
+      s += oblik("M19.8 29.4 Q24 33.4 28.2 29.4 Z", "#5a0f14") +
+        oblik("M20.8 29.6 L21.8 32.6 L22.8 29.8 Z", "#fff") + oblik("M25.2 29.8 L26.2 32.6 L27.2 29.6 Z", "#fff");
+    }
 
     /* brkovi */
     if (c.brkovi === "obicni") s += oblik("M18.5 28 Q21.5 25.6 24 27.3 Q26.5 25.6 29.5 28 Q26.5 29.4 24 28.3 Q21.5 29.4 18.5 28 Z", bojaBrade);
@@ -262,6 +280,20 @@
         oblik("M13.2 17.4 C11.6 4.8 36.4 4.8 34.8 17.4 C31 14 17 14 13.2 17.4 Z", "#d9b24a", ' stroke="#a9852a" stroke-width="0.6"') +
         linija("M24 6.6 L24 14.6", "#a9852a", 0.8);
     }
+    if (kp === "carobnjak") {
+      s += oblik("M15.5 13.4 L25 -3 L32.5 13.4 Z", bojaKape) +
+        '<ellipse cx="24" cy="13.8" rx="14.5" ry="3.3" fill="' + bojaKape + '" stroke="rgba(0,0,0,0.35)" stroke-width="0.6"/>' +
+        oblik("M23.4 4.6 L24.1 6.4 L26 6.5 L24.5 7.7 L25 9.6 L23.4 8.5 L21.8 9.6 L22.3 7.7 L20.8 6.5 L22.7 6.4 Z", ZLATO) +
+        krug(28, 11, 0.8, ZLATO) + krug(19.4, 11.4, 0.7, ZLATO);
+    }
+    if (kp === "rogovi") {
+      s += oblik("M15.5 13.5 C11 11 10.5 5 13 1.5 C13.6 6 16 9 19.5 10.6 Z", "#3a1d1d") +
+        oblik("M32.5 13.5 C37 11 37.5 5 35 1.5 C34.4 6 32 9 28.5 10.6 Z", "#3a1d1d");
+    }
+    if (kp === "cilindar") {
+      s += '<rect x="16" y="-2" width="16" height="14.5" fill="#15161a"/>' + '<rect x="16" y="8.6" width="16" height="2.6" fill="' + CRVENO + '"/>' +
+        '<ellipse cx="24" cy="12.6" rx="13.5" ry="2.6" fill="#15161a"/>';
+    }
     if (kp === "folija") {
       s += oblik("M12.6 16 L24 0.4 L35.4 16 C30 13.2 18 13.2 12.6 16 Z", "#d5dce2", ' stroke="#98a4ad" stroke-width="0.6"') +
         linija("M24 0.4 L20.6 13.8 M24 0.4 L28.4 14 M17.4 9.4 L22 10.6", "#98a4ad", 0.6);
@@ -286,6 +318,10 @@
       s += linija("M12.6 22 C11.4 4.6 36.6 4.6 35.4 22", TAMNO, 2.3) +
         '<rect x="10.2" y="18.8" width="4.8" height="8.6" rx="2.2" fill="' + TAMNO + '"/><rect x="33" y="18.8" width="4.8" height="8.6" rx="2.2" fill="' + TAMNO + '"/>' +
         linija("M12.6 27.4 Q12.8 33.4 19.6 32.8", TAMNO, 1) + krug(20.4, 32.7, 1.3, TAMNO);
+    }
+    if (ima("kragna")) {
+      s += oblik("M9 40 L12 26 L20 36 Z", "#15161a") + oblik("M39 40 L36 26 L28 36 Z", "#15161a") +
+        oblik("M11.4 38 L13 29.4 L18 35.6 Z", CRVENO) + oblik("M36.6 38 L35 29.4 L30 35.6 Z", CRVENO);
     }
     if (ima("olovka")) s += linija("M32.6 12.6 L36.4 22.6", "#e7b93a", 1.8) + linija("M36.4 22.6 L36.9 24", TAMNO, 1.2);
     return s;
