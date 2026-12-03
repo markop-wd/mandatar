@@ -28,7 +28,7 @@
 */
 window.PODACI = {
   naslov: "Mandatar",
-  podnaslov: "Dobili ste mandat i praznu kasu. Sastavite vladu, makar i sa đavolom.",
+  podnaslov: "Dobili ste mandat i praznu kasu. Sastavite vladu, makar i sa nečastivim.",
   budzet: 50,
   jedinica: "mil. RSD",
 
@@ -216,7 +216,7 @@ window.PODACI = {
         pravda: "Rokovi više ne postoje, jer za sve „ima čovek“. Čovek se, doduše, ne javlja na telefon.",
         zdravlje: "Lista čekanja skraćena je na jedan telefonski poziv. Pod uslovom da ste kumu čestitali slavu."
       },
-      povlaci: [{ ko: "lobista", mesto: "pravda" }],
+      povlaci: [{ ko: "koverta", mesto: "zdravlje" }],
       dovodi: { kad: ["predsednik","premijer"], grupa: "komsiluk", koliko: 3 },
       osobine: { govornistvo: 8, snalazljivost: 10, strpljenje: 6 },
       tabor: "preko veze"
@@ -527,6 +527,7 @@ window.PODACI = {
         finansije: "Tender je dobila firma osnovana prošlog utorka. Vlasnik je, sasvim slučajno, burazer.",
         infrastruktura: "Put je asfaltiran do njegove kuće. Dalje je, kaže, u drugoj fazi."
       },
+      povlaci: [{ ko: "knjizica", mesto: "prosveta" }],
       dovodi: { kad: ["predsednik","premijer"], grupa: "kancelarija", koliko: 3 },
       osobine: { govornistvo: 7, snalazljivost: 9, strpljenje: 6 },
       tabor: "preko veze"
@@ -571,6 +572,7 @@ window.PODACI = {
         predsednik: "Novogodišnje obraćanje traje petnaest sekundi i ima kod za popust. Najgledanije u istoriji.",
         kultura: "Državna saopštenja sada traju petnaest sekundi i imaju muziku. Gledanost nikad veća, sadržaj nikad kraći."
       },
+      povlaci: [{ ko: "bot", mesto: "kultura" }],
       dovodi: { kad: ["predsednik","premijer"], grupa: "internet", koliko: 2 },
       osobine: { govornistvo: 8, snalazljivost: 8, strpljenje: 3 },
       tabor: "mreže"
@@ -629,7 +631,7 @@ window.PODACI = {
       posebno: {
         finansije: "Budžet je prebacio u novčić sa psom na logou. Od jutros smo ili bogati ili nismo."
       },
-      povlaci: [{ ko: "zelenas", mesto: "finansije" }],
+      povlaci: [{ ko: "piramida", mesto: "finansije" }],
       osobine: { govornistvo: 8, snalazljivost: 6, strpljenje: 2 },
       tabor: "mreže"
     },
@@ -644,7 +646,7 @@ window.PODACI = {
         odbrana: "Neprijatelj je, kaže, već među nama. Sumnja na fikus iz kancelarije.",
         spoljni: "Nijednoj stranoj delegaciji ne veruje. Ni svojoj."
       },
-      povlaci: [{ ko: "ktulu", mesto: "spoljni" }],
+      povlaci: [{ ko: "bauk", mesto: "spoljni" }],
       osobine: { govornistvo: 7, snalazljivost: 4, strpljenje: 3 },
       tabor: "znam ja kako je"
     },
@@ -658,7 +660,7 @@ window.PODACI = {
       posebno: {
         kultura: "Saopštenja za javnost sada traju tri sata i imaju sponzora. Preslušava ih se na duplu brzinu."
       },
-      povlaci: [{ ko: "djavo", mesto: "kultura" }],
+      povlaci: [{ ko: "tabloid", mesto: "kultura" }],
       osobine: { govornistvo: 9, snalazljivost: 6, strpljenje: 8 },
       tabor: "mreže"
     },
@@ -672,7 +674,7 @@ window.PODACI = {
       posebno: {
         odbrana: "Manevre vodi sa slušalicama na glavi. Za poraz su, kaže, krivi saigrači i loša veza."
       },
-      povlaci: [{ ko: "vampir", mesto: "odbrana" }],
+      povlaci: [{ ko: "karakondzula", mesto: "odbrana" }],
       osobine: { govornistvo: 5, snalazljivost: 8, strpljenje: 2 },
       tabor: "mreže"
     },
@@ -687,7 +689,6 @@ window.PODACI = {
         zdravlje: "Sve tegobe leči promenom načina razmišljanja i vebinarom. Vebinar se plaća unapred.",
         finansije: "Suficit je vizualizovao svakog jutra pred ogledalom. Ogledalo je stiglo na reprezentaciju."
       },
-      povlaci: [{ ko: "vestica", mesto: "zdravlje" }],
       osobine: { govornistvo: 9, snalazljivost: 7, strpljenje: 6 },
       tabor: "mreže"
     },
@@ -900,184 +901,6 @@ window.PODACI = {
     },
     /* ---------- Mračne sile: pune kasu ---------- */
     {
-      id: "djavo",
-      ime: "Đavo sa ugovorom",
-      grupa: "zli",
-      opis: "Ugovor je standardan. Sitna slova su samo vrlo sitna.",
-      cena: -30,
-      potez: "Svakom ministru je ponudio ugovor. Svi su potpisali, niko nije pročitao.",
-      posebno: {
-        pravda: "Sve ugovore piše lično. Sitna slova se čitaju lupom, a lupa se plaća posebno.",
-        premijer: "Vladu vodi po ugovoru. Raskid nije predviđen."
-      },
-      posledica: "Đavo je došao po svoje: duša ministarstva je pod hipotekom, sa promenljivom kamatom.",
-      osobine: { govornistvo: 10, snalazljivost: 10, strpljenje: 10 },
-      tabor: "sitna slova"
-    },
-    {
-      id: "zmaj",
-      ime: "Zmaj sa zlatom",
-      grupa: "zli",
-      opis: "Sedi na gomili zlata i daje na zajam. Ne voli kad mu se prilazi s leđa.",
-      cena: -22,
-      potez: "Kancelariju je pretvorio u pećinu. Stranke odlaze sa opekotinama prvog stepena.",
-      posebno: {
-        odbrana: "Vazdušni prostor je bezbedan. Kopneni je malo nagoreo.",
-        finansije: "Zlatne rezerve su udvostručene. Niko ne sme da ih prebroji."
-      },
-      posledica: "Zmaj je kinuo na sednici: arhiva je izgorela, zajedno sa svim dokazima.",
-      osobine: { govornistvo: 4, snalazljivost: 6, strpljenje: 2 },
-      tabor: "pećina"
-    },
-    {
-      id: "zelenas",
-      ime: "Zelenaš",
-      grupa: "zli",
-      opis: "Daje odmah, uzima zauvek. Kamatu računa napamet.",
-      cena: -20,
-      potez: "Svakom ministarstvu je pozajmio do prvog. Do kog prvog, nije rekao.",
-      posebno: {
-        finansije: "Rupu u budžetu zatrpao je kreditom. Rupa je sada dublja, ali se ne vidi."
-      },
-      posledica: "Zelenašu je dospela kamata: zgrada vlade je sada njegova, a vlada je podstanar.",
-      osobine: { govornistvo: 6, snalazljivost: 9, strpljenje: 10 },
-      tabor: "sitna slova"
-    },
-    {
-      id: "lobista",
-      ime: "Lobista sa koferom",
-      grupa: "zli",
-      opis: "Kofer ostavi ispod stola i ništa ne pita. Pitanja stižu kasnije.",
-      cena: -18,
-      potez: "Bio je na svakoj sednici, iako nije član. Zakoni su mu se dopali, naročito oni koje je sam doneo.",
-      posebno: {
-        infrastruktura: "Auto-put sada vodi pravo do njegove vikendice. Ostali pravci su u planu.",
-        pravda: "Zakon je usvojen pre nego što je napisan. Tekst stiže u koferu."
-      },
-      posledica: "Lobista je otvorio kofer: sledeća tri zakona su već napisana, i to ne ovde.",
-      osobine: { govornistvo: 8, snalazljivost: 10, strpljenje: 8 },
-      tabor: "preko veze"
-    },
-    {
-      id: "carobnjak",
-      ime: "Zli čarobnjak",
-      grupa: "zli",
-      opis: "Plaća zlatom sumnjivog porekla. Zauzvrat traži samo jednu sitnicu.",
-      cena: -15,
-      potez: "Sve probleme rešava čarolijom. Svaki rešeni problem stvori dva nova, ali lepša.",
-      posebno: {
-        finansije: "Budžet je uravnotežio jednim zamahom štapića. Ne pitajte gde su nestali brojevi.",
-        prosveta: "Škola je preuređena u školu magije. Roditeljski sastanci su u ponoć."
-      },
-      posledica: "Zli čarobnjak je naplatio sitnicu: prvi zakon sa svake sednice pripada njemu.",
-      osobine: { govornistvo: 8, snalazljivost: 9, strpljenje: 4 },
-      tabor: "čarolije"
-    },
-    {
-      id: "vampir",
-      ime: "Grof Drakula",
-      grupa: "zli",
-      opis: "Grof iz Transilvanije. Radi isključivo noćnu smenu, a na dnevne sastanke šalje izvinjenje.",
-      cena: -12,
-      potez: "Uveo je noćni rad za sve. Produktivnost je porasla, boja u licu opala.",
-      posebno: {
-        zdravlje: "Dobrovoljno davanje krvi je sada obavezno. Zalihe su nikad veće, a niko ne zna gde su.",
-        finansije: "Budžetu pije krv, ali polako i sa stilom."
-      },
-      posledica: "Grof Drakula se poslužio: zaposleni su bledi, a menza više ne služi beli luk.",
-      osobine: { govornistvo: 8, snalazljivost: 7, strpljenje: 9 },
-      tabor: "noćna smena"
-    },
-    {
-      id: "vestica",
-      ime: "Veštica iz komšiluka",
-      grupa: "zli",
-      opis: "Gleda u šolju i u tuđe dvorište. Predviđanja naplaćuje unapred.",
-      cena: -10,
-      potez: "Svima je gledala u šolju. Videla je put, pare i jednu crnu osobu iz ministarstva.",
-      posebno: {
-        zdravlje: "Recepte piše u stihu, a lekove kuva u kotliću. Neželjeno dejstvo: rep."
-      },
-      posledica: "Veštica je bacila čini na zapisnik: svaka odluka sada znači suprotno.",
-      osobine: { govornistvo: 7, snalazljivost: 8, strpljenje: 5 },
-      tabor: "čarolije"
-    },
-    {
-      id: "ktulu",
-      ime: "Ktulu",
-      grupa: "zli",
-      opis: "Drevno biće iz dubina. Spava eonima, budi se samo za sednice.",
-      cena: -28,
-      potez: "Na sednici je otvorio samo jedno oko. Tri ministra su podnela ostavku, četvrti je progovorio unazad.",
-      posebno: {
-        spoljni: "Strane delegacije potpisuju sve, samo da ne moraju da gledaju u njega.",
-        predsednik: "Obraćanje naciji je trajalo jednu sekundu. Od tada niko ne spava."
-      },
-      posledica: "Ktulu se probudio: pola kabineta je izgubilo razum, a druga polovina tvrdi da ga nikad nije ni imala.",
-      osobine: { govornistvo: 1, snalazljivost: 10, strpljenje: 10 },
-      tabor: "dubine"
-    },
-    {
-      id: "kim",
-      ime: "Kim Džong Un",
-      grupa: "zli",
-      opis: "Vrhovni vođa. Aplauz traje dok on ne kaže da je dosta.",
-      cena: -24,
-      potez: "Svaki njegov predlog usvojen je jednoglasno, uz ovacije od četrdeset minuta. Ko je prvi prestao da tapše, premešten je na drugu dužnost.",
-      posebno: {
-        odbrana: "Rakete se probaju po rasporedu, obično uoči praznika. Komšije se obaveštavaju praskom.",
-        predsednik: "Izbori su održani: izlaznost sto odsto, sto odsto za njega. Brojanje je završeno pre glasanja.",
-        kultura: "Na svim kanalima je isti program. Gledanost je obavezna."
-      },
-      posledica: "Vrhovni vođa je uveo red: frizura je propisana, a aplauz se više ne prekida.",
-      dovodi: { kad: ["predsednik","premijer"], koga: ["krivac","pecat"] },
-      osobine: { govornistvo: 7, snalazljivost: 7, strpljenje: 2 },
-      tabor: "veliki vođa"
-    },
-    {
-      id: "neron",
-      ime: "Neron",
-      grupa: "zli",
-      opis: "Rimski car i umetnik. Svira dok gori, tako bar kažu.",
-      cena: -17,
-      potez: "Na vanrednoj sednici je odsvirao novu kompoziciju. Vatrogasci su čekali kraj numere.",
-      posebno: {
-        kultura: "Koncert traje, požar takođe. Publika ne sme da izađe pre bisa."
-      },
-      posledica: "Neron je svirao dok je gorelo: grad je obnovljen po njegovom ukusu, sa više pozornica.",
-      osobine: { govornistvo: 8, snalazljivost: 5, strpljenje: 2 },
-      tabor: "dvor"
-    },
-    {
-      id: "kaligula",
-      ime: "Kaligula",
-      grupa: "zli",
-      opis: "Rimski car sa kadrovskim rešenjima. Konja je, kažu, hteo za konzula.",
-      cena: -16,
-      potez: "Na upražnjeno mesto pomoćnika postavio je konja. Konj je, pošteno govoreći, najredovniji na poslu.",
-      posebno: {
-        premijer: "Kadrovska politika je jasna: konj je dobio resor, a senat seno."
-      },
-      posledica: "Kaligulin konj je glasao protiv: predlog je pao, a konj traži veći kabinet.",
-      dovodi: { kad: ["predsednik","premijer"], koga: ["golub","macka"] },
-      osobine: { govornistvo: 7, snalazljivost: 6, strpljenje: 1 },
-      tabor: "dvor"
-    },
-    {
-      id: "rasputin",
-      ime: "Raspućin",
-      grupa: "zli",
-      opis: "Dvorski mistik. Savetuje iz senke i ne da se lako otpustiti.",
-      cena: -14,
-      potez: "Zvanično nema nikakvu funkciju, a nijedna odluka ne prolazi bez njega.",
-      posebno: {
-        zdravlje: "Leči pogledom. Lekarska komora još traži diplomu."
-      },
-      posledica: "Raspućina su tri puta razrešili. I dalje dolazi na posao.",
-      osobine: { govornistvo: 9, snalazljivost: 9, strpljenje: 9 },
-      tabor: "dvor"
-    },
-    {
       id: "bascelik",
       ime: "Baš Čelik",
       grupa: "zli",
@@ -1245,6 +1068,247 @@ window.PODACI = {
       neRazresiv: true,
       osobine: { govornistvo: 5, snalazljivost: 9, strpljenje: 10 },
       tabor: "sutra"
+    },
+    {
+      id: "hiperinflacija",
+      ime: "Hiperinflacija",
+      grupa: "zli",
+      opis: "Devedeset treća. Plata stigne ujutru, do podne vredi kao kutija šibica.",
+      cena: -28,
+      potez: "Budžet je usvojen u devet. Do podne je trebalo dopisati još šest nula.",
+      posebno: {
+        finansije: "Štampa novčanice sa sve više nula. Na najvećoj ih je jedanaest, a za nju se dobija hleb, ako požurite."
+      },
+      posledica: "Hiperinflacija je odradila svoje: kasa je puna novčanica, a novčanice su pune nula.",
+      osobine: { govornistvo: 2, snalazljivost: 9, strpljenje: 1 },
+      tabor: "devedesete"
+    },
+    {
+      id: "tajkun",
+      ime: "Tajkun",
+      grupa: "zli",
+      opis: "Počeo je sa jednom trafikom i dobrim vezama. Sada ima sve, uključujući i ovu vladu.",
+      cena: -26,
+      potez: "Ništa ne traži za sebe. Samo jedan zakon, jedan tender i jedan komad obale.",
+      posebno: {
+        finansije: "Budžet popunjava iz svog džepa. Zauzvrat mu država duguje, i pare i poslušnost."
+      },
+      posledica: "Tajkun je naplatio: zakoni se sada pišu u njegovoj kancelariji, a vlada ih samo prekuca.",
+      osobine: { govornistvo: 7, snalazljivost: 10, strpljenje: 8 },
+      tabor: "preko veze"
+    },
+    {
+      id: "piramida",
+      ime: "Piramidalna štedionica",
+      grupa: "zli",
+      opis: "Kamata petnaest odsto mesečno. Red pred šalterom je dug, sve do dana kad šalter nestane.",
+      cena: -24,
+      potez: "Svim ministrima je obećala kamatu od petnaest odsto mesečno. Prva trojica su je i dobila.",
+      posebno: {
+        finansije: "Budžet je oročen na neverovatnu kamatu. Šalter je od jutros zatvoren, „zbog popisa“."
+      },
+      posledica: "Piramidalna štedionica se srušila: ušteđevina je otišla, vlasnik takođe, a red pred šalterom još stoji.",
+      osobine: { govornistvo: 9, snalazljivost: 9, strpljenje: 2 },
+      tabor: "devedesete"
+    },
+    {
+      id: "privatizacija",
+      ime: "Pljačkaška privatizacija",
+      grupa: "zli",
+      opis: "Fabrika za jedan evro. Zemljište ispod nje za mnogo više.",
+      cena: -22,
+      potez: "Prodala je zgradu ministarstva za simboličnu cenu. Kupac je već srušio pola, zbog placa.",
+      posebno: {
+        infrastruktura: "Fabrike su prodate za sitniš. Mašine su otišle u staro gvožđe, a radnici na biro."
+      },
+      posledica: "Privatizacija je završena: fabrike nema, radnika nema, a na placu niče tržni centar.",
+      osobine: { govornistvo: 7, snalazljivost: 9, strpljenje: 6 },
+      tabor: "tranzicija"
+    },
+    {
+      id: "profiter",
+      ime: "Ratni profiter",
+      grupa: "zli",
+      opis: "Dok su drugi gubili sve, on je stekao sve. Odakle, to se ne pita.",
+      cena: -21,
+      potez: "Na sednicu je došao džipom i sa pratnjom. Poreklo imovine je, kaže, „snalažljivost“.",
+      posebno: {
+        odbrana: "Nabavke za vojsku vodi lično. Čizme stižu u jednom broju, a račun u tri primerka."
+      },
+      posledica: "Ratni profiter je postao ugledan biznismen: istražuje se samo ko je to dozvolio, a to se zna.",
+      osobine: { govornistvo: 6, snalazljivost: 10, strpljenje: 6 },
+      tabor: "devedesete"
+    },
+    {
+      id: "sankcije",
+      ime: "Sankcije",
+      grupa: "zli",
+      opis: "Sve je zabranjeno, pa se sve nabavlja. Benzin se toči iz flaša, na trotoaru.",
+      cena: -20,
+      potez: "Uvoz je stao, snalaženje je krenulo. Gorivo se prodaje u plastičnim flašama ispred ministarstva.",
+      posebno: {
+        spoljni: "Odnosi sa svetom su jednostavni: nema ih.",
+        infrastruktura: "Benzinske pumpe ne rade, ali trotoari rade punom parom."
+      },
+      posledica: "Sankcije su ostale: police su prazne, a šverc je jedina grana privrede koja raste.",
+      osobine: { govornistvo: 1, snalazljivost: 5, strpljenje: 10 },
+      tabor: "devedesete"
+    },
+    {
+      id: "svajcarac",
+      ime: "Kredit u švajcarcima",
+      grupa: "zli",
+      opis: "Rata je bila mala. Onda je franak skočio.",
+      cena: -18,
+      potez: "Potpisali ste povoljno. Rata se od tada udvostručila, a stan je i dalje bankin.",
+      posebno: {
+        finansije: "Država se zadužila u francima, jer je kamata bila niža. Franak je skočio čim se osušilo mastilo."
+      },
+      posledica: "Kredit u švajcarcima je dospeo: dug je veći nego kad je uzet, iako se otplaćuje deset godina.",
+      osobine: { govornistvo: 6, snalazljivost: 8, strpljenje: 10 },
+      tabor: "sitna slova"
+    },
+    {
+      id: "knjizica",
+      ime: "Partijska knjižica",
+      grupa: "zli",
+      opis: "Jedina kvalifikacija koja se priznaje na svakom konkursu.",
+      cena: -14,
+      potez: "Konkurs je raspisan. Traže se fakultet, iskustvo i knjižica. Prva dva nisu obavezna.",
+      posebno: {
+        prosveta: "Diplome se više ne gledaju. Gleda se ko vas je doveo."
+      },
+      posledica: "Partijska knjižica je popunila sva mesta: stručni su otišli, podobni su ostali.",
+      osobine: { govornistvo: 3, snalazljivost: 9, strpljenje: 10 },
+      tabor: "preko veze"
+    },
+    {
+      id: "tabloid",
+      ime: "Tabloid",
+      grupa: "zli",
+      opis: "Naslovna strana zna sve pre nego što se desi. Demanti izlazi na dvadesetoj strani, sitnim slovima.",
+      cena: -13,
+      potez: "Svaki ministar je osvanuo na naslovnoj strani. Dvojica zasluženo.",
+      posebno: {
+        kultura: "Vesti se pišu velikim slovima i sa tri uzvičnika. Istina je u prilogu, ko ga nađe."
+      },
+      posledica: "Tabloid je presudio pre suda: ko je kriv zna se sa naslovne strane, a ispravka ne stiže nikad.",
+      osobine: { govornistvo: 10, snalazljivost: 8, strpljenje: 1 },
+      tabor: "saopštenja"
+    },
+    {
+      id: "koverta",
+      ime: "Plava koverta",
+      grupa: "zli",
+      opis: "Nije mito, to je „znak pažnje“. Bez nje se samo čeka malo duže.",
+      cena: -12,
+      potez: "Sve ide brže otkad kruži hodnicima. Niko je nije video, a svi znaju koliko je u njoj.",
+      posebno: {
+        zdravlje: "Lista čekanja postoji samo za one bez koverte.",
+        pravda: "Predmeti se rešavaju po redu prispeća. Koverte, ne predmeta."
+      },
+      posledica: "Plava koverta je postala pravilo: bez nje se ništa ne završava, a sa njom se završava sve.",
+      osobine: { govornistvo: 1, snalazljivost: 10, strpljenje: 9 },
+      tabor: "preko veze"
+    },
+    {
+      id: "odliv",
+      ime: "Odliv mozgova",
+      grupa: "zli",
+      opis: "Najbolji odu prvi. Javljaju se za praznike, iz Minhena.",
+      cena: -10,
+      potez: "Polovina savetnika je dala otkaz i otišla preko. Ostali uče nemački.",
+      posebno: {
+        zdravlje: "Lekari i sestre su otišli u Nemačku. Čekaonice su pune, ordinacije prazne.",
+        prosveta: "Najbolji đaci dobijaju stipendiju i kartu u jednom pravcu."
+      },
+      posledica: "Odliv mozgova je odneo najbolje: ko je mogao, otišao je, a ko je ostao, pakuje se.",
+      osobine: { govornistvo: 4, snalazljivost: 9, strpljenje: 3 },
+      tabor: "dijaspora"
+    },
+    {
+      id: "bot",
+      ime: "Stranački bot",
+      grupa: "zli",
+      opis: "Pedeset profila, jedno mišljenje. Plata stiže uz sendvič.",
+      cena: -9,
+      potez: "Ispod svake odluke vlade stoji trista pohvala, sve sa istom slovnom greškom.",
+      posebno: {
+        kultura: "Javno mnjenje je jednoglasno. Čine ga pedeset profila i jedan računar."
+      },
+      posledica: "Stranački botovi su preplavili sve: više niko ne zna šta narod misli, pa ni narod.",
+      osobine: { govornistvo: 8, snalazljivost: 2, strpljenje: 10 },
+      tabor: "mreže"
+    },
+    {
+      id: "azdaja",
+      ime: "Aždaja",
+      grupa: "zli",
+      opis: "Tri glave, nijedna nadležna. Svaka upućuje na onu drugu.",
+      cena: -20,
+      potez: "Na sednicu je došla sa tri glave i tri mišljenja. Glasala je protiv sebe, dva prema jedan.",
+      posebno: {
+        premijer: "Vladu vode tri glave. Svaka tvrdi da odlučuje ona treća."
+      },
+      posledica: "Aždaja je progutala budžet: tri glave su jele, a nijedna nije potpisala račun.",
+      osobine: { govornistvo: 6, snalazljivost: 5, strpljenje: 3 },
+      tabor: "pećina"
+    },
+    {
+      id: "psoglav",
+      ime: "Psoglav",
+      grupa: "zli",
+      opis: "Pseća glava, jedno oko, gvozdeni zubi. Živi u pećini i ne voli goste.",
+      cena: -15,
+      potez: "Zaposlene gleda jednim okom, ali svakog. Posle sastanka nedostaje jedan referent.",
+      posebno: {
+        pravda: "Sudi brzo i po mraku. Žalbe se podnose u pećini, lično."
+      },
+      posledica: "Psoglav je zagrizao: ko je ušao u kabinet, nije izašao isti.",
+      osobine: { govornistvo: 3, snalazljivost: 6, strpljenje: 4 },
+      tabor: "pećina"
+    },
+    {
+      id: "ala",
+      ime: "Ala",
+      grupa: "zli",
+      opis: "Vodi gradonosne oblake i proždire letinu. Dolazi baš pred berbu.",
+      cena: -13,
+      potez: "Nad zgradom vlade stoji crn oblak već treći dan. Meteorolozi kažu da nije njihov.",
+      posebno: {
+        infrastruktura: "Protivgradne zaštite nema, jer je ala u ministarstvu. Letina je, za sada, njena."
+      },
+      posledica: "Ala je navela oblake: grad je potukao sve, a šteta će biti nadoknađena, kažu, dogodine.",
+      osobine: { govornistvo: 2, snalazljivost: 7, strpljenje: 3 },
+      tabor: "pećina"
+    },
+    {
+      id: "bauk",
+      ime: "Bauk",
+      grupa: "zli",
+      opis: "Niko ne zna kako izgleda, ali je sigurno ispod kreveta.",
+      cena: -8,
+      potez: "Niko ga nije video na sednici, ali su svi glasali kako je hteo.",
+      posebno: {
+        odbrana: "Neprijatelj ne napada, jer ne zna šta ga čeka. Ne znamo ni mi."
+      },
+      posledica: "Bauk se uselio u hodnike: niko ga nije video, ali posle pet niko ne ostaje na poslu.",
+      osobine: { govornistvo: 1, snalazljivost: 8, strpljenje: 10 },
+      tabor: "noćna smena"
+    },
+    {
+      id: "babaroga",
+      ime: "Baba Roga",
+      grupa: "zli",
+      opis: "Njome plaše decu koja neće da jedu. Deluje i na odrasle.",
+      cena: -7,
+      potez: "Ko ne preda izveštaj na vreme, dolazi ona. Izveštaji stižu dan ranije.",
+      posebno: {
+        prosveta: "Disciplina je savršena: ko ne uradi domaći, zna ko dolazi."
+      },
+      posledica: "Baba Roga je zaplašila sve: niko ništa ne pita, pa niko ništa i ne zna.",
+      osobine: { govornistvo: 6, snalazljivost: 7, strpljenje: 5 },
+      tabor: "noćna smena"
     }
   ],
 
@@ -1257,6 +1321,18 @@ window.PODACI = {
 
   /* Nesuglasice: kad su oba lika iz para u vladi. Svaka poništava jedan pun pogodak u trajanju mandata. */
   nesuglasice: [
+    { ko: ["psoglav", "portir"], tekst: "Portir je Psoglavu tražio ličnu kartu. Psoglav ima samo jedno oko i nijedan dokument." },
+    { ko: ["babaroga", "naduvani"], tekst: "Baba Roga je došla da uplaši naduvanog lika. On joj je ponudio grickalice i pitao da li je prava." },
+    { ko: ["svajcarac", "student"], tekst: "Večiti student je uzeo kredit u švajcarcima za školarinu. Otplatiće ga kad diplomira." },
+    { ko: ["piramida", "regal"], tekst: "Ušteđevina iz regala prebačena je u piramidalnu štedionicu. Regal je sada prazan, a i štedionica." },
+    { ko: ["odliv", "tetka"], tekst: "Tetka iz Nemačke je dočekala odliv mozgova na stanici. Kaže da ih je sve više i da svi traže stan." },
+    { ko: ["azdaja", "analiticar"], tekst: "Dežurni analitičar je objasnio koja glava aždaje odlučuje. Sve tri su ga demantovale." },
+    { ko: ["privatizacija", "majstor"], tekst: "Privatizacija je prodala radionicu. Majstor koji dolazi sutra sada nema gde da ne dođe." },
+    { ko: ["sankcije", "gastarbajter"], tekst: "Gastarbajter je doneo punu prtljažnik robe. Sankcije su mu naplatile carinu, dva puta." },
+    { ko: ["koverta", "salter"], tekst: "Šalterska službenica ne prima plavu kovertu. Prima samo belu, overenu, u dva primerka." },
+    { ko: ["bot", "strucnjak"], tekst: "Stručnjak iz komentara se svađa sa pedeset profila. Ne zna da su svi isti čovek." },
+    { ko: ["tabloid", "portparol"], tekst: "Tabloid je objavio vest pre nego što se desila. Portparol ju je demantovao pre nego što je izašla." },
+    { ko: ["hiperinflacija", "baba"], tekst: "Baba sa pijace ne prima novčanice sa jedanaest nula. Kaže da joj je vaga tačnija od narodne banke." },
     { ko: ["naduvani", "kontrolor"], tekst: "Kontrolor je naduvanom liku tražio kartu. Ovaj mu je dao račun iz pekare i dugo se smejao." },
     { ko: ["stevo", "lajfkouc"], tekst: "Lajf kouč je Stevi Đubretu predložio da „otpusti kontrolu“. Stevo mu je predložio da otpusti dvorište." },
     { ko: ["burek", "lajfkouc"], tekst: "Lajf kouč je predložio burek bez testa. Burek-majstor ga je ispratio oklagijom." },
@@ -1273,17 +1349,6 @@ window.PODACI = {
     { ko: ["izvrsitelj", "regal"], tekst: "Izvršitelj je popisao regal. Kristal je ostao na podu, servis za goste takođe." },
     { ko: ["promaja", "svekrva"], tekst: "Svekrva je zatvorila sve prozore. Promaja je ušla kroz ključaonicu, iz inata." },
     { ko: ["jerina", "majstor"], tekst: "Prokleta Jerina traži da bude gotovo juče. Majstor dolazi sutra. Tvrđava čeka." },
-    { ko: ["rasputin", "krivac"], tekst: "Raspućin je za sve okrivio dežurnog krivca. Dežurni krivac je, prvi put, imao alibi." },
-    { ko: ["neron", "automat"], tekst: "Neron je svirao, automat za kafu je zagoreo. Publika tvrdi da se razlika ne čuje." },
-    { ko: ["kaligula", "portir"], tekst: "Portir nije pustio Kaligulinog konja bez propusnice. Konj je sada nadležan za portirnicu." },
-    { ko: ["kim", "redditmoderator"], tekst: "Moderator Reddita je zaključao temu o vrhovnom vođi. Vrhovni vođa je zaključao moderatora." },
-    { ko: ["ktulu", "lajfkouc"], tekst: "Lajf kouč je Ktuluu predložio vežbu disanja. Ktulu ne diše. Kouč više ne predlaže." },
-    { ko: ["vestica", "svekrva"], tekst: "Veštica je svekrvi gledala u šolju. Svekrva nije ništa zamerila, samo je rekla da ona to bolje vidi." },
-    { ko: ["zmaj", "fikus"], tekst: "Zmaj je uzdahnuo pored fikusa. Fikus iz kancelarije je sada ugalj iz kancelarije." },
-    { ko: ["lobista", "kontrolor"], tekst: "Kontrolor je lobisti zatražio kartu. Lobista je ponudio kofer. Kontrolor je zatražio kartu i za kofer." },
-    { ko: ["carobnjak", "cetbot"], tekst: "Zli čarobnjak i četbot se spore ko bolje izmišlja. Četbot vodi, jer ne mora da maše štapićem." },
-    { ko: ["vampir", "baba"], tekst: "Baba sa pijace je grofu Drakuli uz kusur dala i venac belog luka. Grof od tada pazari na drugoj tezgi." },
-    { ko: ["djavo", "salter"], tekst: "Đavo je doneo ugovor na overu. Šalterska službenica traži overenu kopiju duše, u dva primerka." },
     { ko: ["kripto", "baba"], tekst: "Kripto entuzijasta je hteo da plati peršun novčićem sa psom. Baba sa pijace prima samo ono što zvecka." },
     { ko: ["lajfkouc", "svekrva"], tekst: "Lajf kouč je svekrvi predložio da otpusti negativnu energiju. Svekrva nije ništa zamerila, samo je rekla." },
     { ko: ["kontrolor", "student"], tekst: "Kontrolor je večitom studentu zatražio kartu. Student je obećao da će je pokazati u sledećem roku." },
@@ -1499,18 +1564,6 @@ window.PODACI = {
     smederevac: { tip: "smederevac" },
     bojler: { tip: "bojler" },
     fjaka: { kosa: "rascupana", bojaKose: "smedja", oci: "srecne", usta: "ravna", odeca: "#8fb4e0" },
-    djavo: { koza: "crvena", kapa: "rogovi", kosa: "zalizana", bojaKose: "crna", brada: "kozja", brkovi: "tanki", oci: "ljute", usta: "smesak", dodaci: ["kravata"], odeca: "#15161a" },
-    zmaj: { tip: "zmaj" },
-    zelenas: { kapa: "cilindar", bojaKose: "seda", brkovi: "tanki", naocare: "cviker", usta: "smesak", dodaci: ["leptir"], odeca: "#1f3a2a", koza: "bleda" },
-    lobista: { kosa: "zalizana", bojaKose: "crna", naocare: "suncane", usta: "zubi", dodaci: ["kravata"], odeca: "#2a2f3f" },
-    carobnjak: { kapa: "carobnjak", bojaKape: "#5a1fa8", kosa: "duga", bojaKose: "bela", brada: "duga", oci: "ljute", usta: "mrgud", odeca: "#5a1fa8" },
-    vampir: { koza: "samrtna", kosa: "zalizana", bojaKose: "crna", oci: "sminka", usta: "ocnjaci", dodaci: ["kragna"], odeca: "#15161a" },
-    vestica: { koza: "zelena", kapa: "carobnjak", bojaKape: "#15161a", kosa: "duga", bojaKose: "seda", oci: "ljute", usta: "zubi", dodaci: ["nos"], odeca: "#2a1f3a" },
-    ktulu: { tip: "ktulu" },
-    kim: { kosa: "kratka", bojaKose: "crna", usta: "osmeh", odeca: "#23262d", dodaci: ["rumenilo"] },
-    neron: { kosa: "kovrdzava", bojaKose: "ridja", kapa: "lovor", usta: "zubi", odeca: "#7a1fa8" },
-    kaligula: { kosa: "kratka", bojaKose: "smedja", kapa: "lovor", oci: "ljute", usta: "smesak", odeca: "#f1eee6" },
-    rasputin: { kosa: "duga", bojaKose: "crna", brada: "duga", oci: "ljute", usta: "ravna", odeca: "#15161a", koza: "bleda" },
     bascelik: { kapa: "slem", bojaKose: "crna", brada: "puna", oci: "ljute", usta: "mrgud", dodaci: ["lanac"], odeca: "#5a5f66" },
     dahija: { kapa: "turban", bojaKose: "crna", brada: "puna", brkovi: "veliki", oci: "ljute", usta: "smesak", odeca: "#7a1f1f" },
     investitor: { kapa: "kacket", bojaKape: "#ffe500", bojaKose: "crna", naocare: "suncane", usta: "zubi", dodaci: ["kravata"], odeca: "#23262d" },
@@ -1522,7 +1575,24 @@ window.PODACI = {
     karakondzula: { koza: "zelena", kapa: "rogovi", kosa: "rascupana", bojaKose: "crna", oci: "ljute", usta: "ocnjaci", odeca: "#2a1f1a" },
     drekavac: { koza: "samrtna", kosa: "rascupana", bojaKose: "seda", oci: "ljute", usta: "otvorena", odeca: "#4a4a4a" },
     promaja: { tip: "promaja" },
-    vecitivd: { kosa: "kratka", bojaKose: "seda", oci: "umorne", usta: "ravna", dodaci: ["kravata"], odeca: "#6a6a7a" }
+    vecitivd: { kosa: "kratka", bojaKose: "seda", oci: "umorne", usta: "ravna", dodaci: ["kravata"], odeca: "#6a6a7a" },
+    hiperinflacija: { tip: "novcanica" },
+    tajkun: { kosa: "bokovi", bojaKose: "seda", naocare: "suncane", usta: "smesak", dodaci: ["kravata","lanac"], odeca: "#15161a" },
+    piramida: { tip: "piramida" },
+    privatizacija: { kosa: "zalizana", bojaKose: "crna", usta: "zubi", dodaci: ["kravata"], odeca: "#2a2f3f", naocare: "cviker" },
+    profiter: { kapa: "kacket", bojaKape: "#1f1f24", bojaKose: "crna", naocare: "suncane", brada: "neobrijan", usta: "smesak", dodaci: ["lanac"], odeca: "#3a3a3a" },
+    sankcije: { tip: "flasa" },
+    svajcarac: { kosa: "zalizana", bojaKose: "seda", naocare: "obicne", usta: "smesak", dodaci: ["leptir"], odeca: "#1f3a2a", koza: "bleda" },
+    knjizica: { tip: "knjizica" },
+    tabloid: { tip: "novine" },
+    koverta: { tip: "koverta" },
+    odliv: { tip: "kofer" },
+    bot: { tip: "robot" },
+    azdaja: { tip: "zmaj" },
+    psoglav: { tip: "psoglav" },
+    ala: { tip: "oblak" },
+    bauk: { tip: "bauk" },
+    babaroga: { koza: "zelena", kapa: "rogovi", kosa: "duga", bojaKose: "seda", oci: "ljute", usta: "ocnjaci", dodaci: ["nos"], odeca: "#2a1f3a" }
   },
 
   /*
@@ -1646,5 +1716,5 @@ window.PODACI = {
     }
   },
 
-  napomena: "Ovo je šala. Većina likova su izmišljeni tipovi; mračne sile su likovi iz priča, istorije i svetske politike, prikazani kroz ono po čemu su opštepoznati, a situacije su izmišljene. Ćićo, Stevo Đubre i Naduvani lik su likovi iz Dnevnjaka (Tarzanija) i ovde su kao omaž; nismo povezani sa autorima."
+  napomena: "Ovo je šala. Likovi su izmišljeni tipovi. Mračne sile su bića iz narodnih verovanja i pojave iz naše novije istorije; nijedna ne predstavlja stvarnu osobu ni stranku, a situacije su izmišljene. Ćićo, Stevo Đubre i Naduvani lik su likovi iz Dnevnjaka (Tarzanija) i ovde su kao omaž; nismo povezani sa autorima."
 };

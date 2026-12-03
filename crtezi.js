@@ -84,6 +84,79 @@
         oblik("M20.5 41 L21.5 34.5 L26.5 34.5 L27.5 41 Z", "#fff") +
         linija("M22.5 33 Q23.5 31.5 22.5 30.6 M25.5 33 Q26.5 31.5 25.5 30.6", "#cfc7bb", 0.7);
     }
+    if (tip === "novcanica") {
+      return '<rect x="0" y="0" width="48" height="48" fill="#d9e8c8"/>' +
+        '<rect x="3" y="12" width="42" height="24" fill="#b9d48f" stroke="#4f6b2a" stroke-width="1.4"/>' +
+        '<rect x="6" y="15" width="36" height="18" fill="none" stroke="#4f6b2a" stroke-width="0.7"/>' + krug(13, 24, 4.4, "#8fb35a", ' stroke="#4f6b2a" stroke-width="0.7"') +
+        '<text x="30" y="23.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="6.2" fill="#2f4418">500</text>' +
+        '<text x="30" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="3.6" fill="#2f4418">000000000</text>' +
+        '<rect x="5" y="38" width="42" height="6" fill="#b9d48f" stroke="#4f6b2a" stroke-width="0.8" opacity="0.7"/><rect x="1" y="6" width="42" height="5" fill="#b9d48f" stroke="#4f6b2a" stroke-width="0.8" opacity="0.7"/>';
+    }
+    if (tip === "piramida") {
+      return '<rect x="0" y="0" width="48" height="48" fill="#f4d9a0"/>' + oblik("M24 6 L44 42 L4 42 Z", "#e2a81f", ' stroke="#8a5a00" stroke-width="1.4"') +
+        oblik("M24 6 L44 42 L24 42 Z", "#c98f10") + linija("M14.5 23 L33.5 23 M9.6 32 L38.4 32", "#8a5a00", 1) +
+        krug(24, 17, 3.2, "#fff") + krug(24, 17, 1.4, TAMNO) +
+        '<text x="24" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="6" fill="#5a3a00">15%</text>';
+    }
+    if (tip === "flasa") {
+      return '<rect x="0" y="0" width="48" height="48" fill="#cfd6dc"/><rect x="0" y="40" width="48" height="8" fill="#8a8a8a"/>' +
+        oblik("M19 14 L29 14 L33 22 L33 42 L15 42 L15 22 Z", "#e9f3f7", ' stroke="#6a7a84" stroke-width="1.2" opacity="0.95"') +
+        oblik("M15.6 27 L32.4 27 L32.4 41.4 L15.6 41.4 Z", "#e2a81f", ' opacity="0.85"') +
+        '<rect x="20" y="8" width="8" height="6" fill="#e9f3f7" stroke="#6a7a84" stroke-width="1"/><rect x="19.4" y="5" width="9.2" height="3.6" fill="#e3120b"/>' +
+        linija("M15 23 L33 23 M15 30 L33 30 M15 36 L33 36", "#6a7a84", 0.6) +
+        '<rect x="36" y="27" width="9" height="15" fill="#e9f3f7" stroke="#6a7a84" stroke-width="0.9"/><rect x="36.4" y="33" width="8.2" height="8.6" fill="#e2a81f" opacity="0.85"/><rect x="38.4" y="24" width="4.2" height="3" fill="#e3120b"/>';
+    }
+    if (tip === "knjizica") {
+      return '<rect x="0" y="0" width="48" height="48" fill="#dfe3ea"/>' +
+        '<rect x="11" y="5" width="27" height="38" rx="2" fill="#3a4a6a" stroke="#1f2a40" stroke-width="1.4" transform="rotate(-6 24 24)"/>' +
+        '<g transform="rotate(-6 24 24)">' + krug(24.5, 18, 6, "none", ' stroke="' + ZLATO + '" stroke-width="1.4"') + krug(24.5, 18, 2.4, ZLATO) +
+        linija("M16 30 L33 30 M16 34 L33 34 M19 38 L30 38", ZLATO, 1.2) + "</g>";
+    }
+    if (tip === "novine") {
+      return '<rect x="0" y="0" width="48" height="48" fill="#d9d9d9"/>' +
+        '<rect x="6" y="5" width="36" height="40" fill="#fffdf5" stroke="#3a3a3a" stroke-width="1.2" transform="rotate(4 24 24)"/>' +
+        '<g transform="rotate(4 24 24)"><rect x="9" y="8" width="30" height="6" fill="#e3120b"/>' +
+        '<text x="24" y="13" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="5.4" fill="#fff">ŠOK!!!</text>' +
+        '<rect x="9" y="17" width="14" height="12" fill="#8a8a8a"/>' + linija("M26 18 L39 18 M26 22 L39 22 M26 26 L36 26", TAMNO, 2.2) +
+        linija("M9 33 L39 33 M9 36.6 L39 36.6 M9 40.2 L30 40.2", "#8a8a8a", 1) + "</g>";
+    }
+    if (tip === "koverta") {
+      return '<rect x="0" y="0" width="48" height="48" fill="#dfe9f5"/>' +
+        '<rect x="5" y="13" width="38" height="25" fill="#2f6fb5" stroke="#173f6e" stroke-width="1.4" transform="rotate(-8 24 24)"/>' +
+        '<g transform="rotate(-8 24 24)">' + linija("M5 13 L24 28 L43 13", "#173f6e", 1.4) +
+        oblik("M17 9 L31 9 L31 17 L24 22.4 L17 17 Z", "#b9d48f", ' stroke="#4f6b2a" stroke-width="0.8"') + linija("M20 12.4 L28 12.4 M20 15 L28 15", "#4f6b2a", 0.8) + "</g>";
+    }
+    if (tip === "kofer") {
+      return '<rect x="0" y="0" width="48" height="48" fill="#cfe3ee"/><rect x="0" y="41" width="48" height="7" fill="#9aa6ad"/>' +
+        '<rect x="18" y="8" width="12" height="8" rx="2" fill="none" stroke="#3a2e28" stroke-width="2.2"/>' +
+        '<rect x="7" y="15" width="34" height="26" rx="3" fill="#8a5a34" stroke="#3a2e28" stroke-width="1.4"/>' +
+        linija("M14 15 L14 41 M34 15 L34 41", "#3a2e28", 2) + '<rect x="21" y="25" width="6" height="5" fill="' + ZLATO + '"/>' +
+        '<rect x="26" y="31" width="12" height="7" fill="#fbfbf8" stroke="#3a2e28" stroke-width="0.6" transform="rotate(-10 32 34)"/>' +
+        '<text x="32" y="36.4" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="4" fill="#3a2e28" transform="rotate(-10 32 34)">MUC</text>';
+    }
+    if (tip === "oblak") {
+      return '<rect x="0" y="0" width="48" height="48" fill="#8a97a8"/>' +
+        krug(15, 20, 9, "#3a3f4a") + krug(26, 15, 11, "#3a3f4a") + krug(36, 21, 8, "#3a3f4a") + '<rect x="9" y="20" width="33" height="9" rx="4" fill="#3a3f4a"/>' +
+        '<ellipse cx="20" cy="19" rx="3" ry="2.2" fill="#ffe500"/><ellipse cx="31" cy="19" rx="3" ry="2.2" fill="#ffe500"/>' + krug(20, 19, 1, TAMNO) + krug(31, 19, 1, TAMNO) +
+        linija("M16 15.4 L23 17 M35 15.4 L28 17", TAMNO, 1.4) + oblik("M19 24 L32 24 L29.6 27 L27.4 24.6 L25.4 27 L23.4 24.6 L21.4 27 Z", "#fff") +
+        krug(13, 36, 2, "#eaf6fb") + krug(22, 41, 2.2, "#eaf6fb") + krug(30, 35, 1.8, "#eaf6fb") + krug(38, 40, 2.1, "#eaf6fb") + krug(18, 45, 1.6, "#eaf6fb") + krug(34, 46, 1.6, "#eaf6fb");
+    }
+    if (tip === "psoglav") {
+      return oblik("M6 48 C6 38 14 35 24 35 C34 35 42 38 42 48 Z", "#3a2e28") +
+        oblik("M11 16 L8 2 L19 10 Z", "#6b4a34") + oblik("M37 16 L40 2 L29 10 Z", "#6b4a34") +
+        '<ellipse cx="24" cy="19" rx="13" ry="12" fill="#7a573e"/>' + '<ellipse cx="24" cy="29" rx="8.6" ry="7.4" fill="#8d6a50"/>' +
+        '<ellipse cx="24" cy="15.6" rx="5" ry="4.2" fill="#fff"/>' + krug(24, 15.8, 2.6, "#e3120b") + krug(24, 15.8, 1.1, TAMNO) +
+        linija("M17.6 9.6 L30.4 9.6", "#3a2e28", 1.8) + oblik("M21 24.4 L27 24.4 L24 27.4 Z", TAMNO) +
+        oblik("M17.4 30 L30.6 30 L30.6 33.4 L17.4 33.4 Z", "#2a1a14") +
+        oblik("M18 30 L19.6 33 L21.2 30 L22.8 33 L24.4 30 L26 33 L27.6 30 L29.2 33 L30.6 30 Z", "#c9ced4");
+    }
+    if (tip === "bauk") {
+      return '<rect x="0" y="0" width="48" height="48" fill="#111111"/>' + oblik("M0 34 L48 30 L48 48 L0 48 Z", "#2a2a2a") +
+        '<ellipse cx="16.5" cy="22" rx="5" ry="3.4" fill="#ffe500"/><ellipse cx="31.5" cy="22" rx="5" ry="3.4" fill="#ffe500"/>' +
+        '<ellipse cx="16.5" cy="22" rx="1.3" ry="3" fill="#111111"/><ellipse cx="31.5" cy="22" rx="1.3" ry="3" fill="#111111"/>' +
+        linija("M10.4 17 L22 19.6 M37.6 17 L26 19.6", "#111111", 3) +
+        linija("M5 39 L12 37 M5 42.4 L12 41 M43 38 L36 36.6 M43 41.6 L36 40.6", "#5a5a5a", 1.2);
+    }
     if (tip === "promaja") {
       return '<rect x="0" y="0" width="48" height="48" fill="#bfe3f2"/>' +
         '<rect x="9" y="7" width="30" height="34" fill="#eaf7fd" stroke="#6b4a2e" stroke-width="3"/>' +
