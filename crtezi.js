@@ -84,6 +84,41 @@
         oblik("M20.5 41 L21.5 34.5 L26.5 34.5 L27.5 41 Z", "#fff") +
         linija("M22.5 33 Q23.5 31.5 22.5 30.6 M25.5 33 Q26.5 31.5 25.5 30.6", "#cfc7bb", 0.7);
     }
+    // List papira sa naslovom i pečatom: tender, studija, diploma, akcija.
+    var PAPIRI = { tender: ["TENDER", "1 PONUDA", "#dfe6ee", -5], studija: ["STUDIJA", "400 STR.", "#e6e0d2", 5], diploma: ["DIPLOMA", "ZA VIKEND", "#f1e3b8", -3], akcija: ["AKCIJA", "0,00 DIN", "#dcecd6", 6] };
+    if (PAPIRI[tip]) {
+      var pp = PAPIRI[tip];
+      return '<rect x="0" y="0" width="48" height="48" fill="' + pp[2] + '"/>' +
+        '<g transform="rotate(' + pp[3] + ' 24 24)"><rect x="8" y="5" width="32" height="40" fill="#fffdf5" stroke="#3a3a3a" stroke-width="1.2"/>' +
+        '<text x="24" y="14" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="6.4" fill="' + TAMNO + '">' + pp[0] + "</text>" +
+        linija("M12 19 L36 19 M12 23 L36 23 M12 27 L30 27", "#8a8a8a", 1) +
+        krug(32, 38, 5, "none", ' stroke="#e3120b" stroke-width="1.3"') + krug(32, 38, 3.6, "none", ' stroke="#e3120b" stroke-width="0.6"') +
+        '<text x="19" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="3" fill="#e3120b" transform="rotate(-10 19 34)">' + pp[1] + "</text></g>";
+    }
+    if (tip === "stednja") {
+      return '<rect x="0" y="0" width="48" height="48" fill="#e6dccb"/>' +
+        '<rect x="9" y="7" width="30" height="36" rx="2" fill="#a3262a" stroke="#5c1214" stroke-width="1.4" transform="rotate(5 24 24)"/>' +
+        '<g transform="rotate(5 24 24)"><text x="24" y="19" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="4.2" fill="' + ZLATO + '">DEVIZNA</text>' +
+        '<text x="24" y="24.4" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="4.2" fill="' + ZLATO + '">ŠTEDNJA</text>' +
+        '<text x="24" y="36" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="8" fill="' + ZLATO + '">DM</text></g>' +
+        linija("M30 4 L37 4 L37 11 M33.5 7.5 a3.5 3.5 0 0 1 7 0", "#3a3a3a", 1.6);
+    }
+    if (tip === "sprat") {
+      return '<rect x="0" y="0" width="48" height="48" fill="#bfe0f2"/><rect x="0" y="42" width="48" height="6" fill="#7d8a5a"/>' +
+        '<rect x="12" y="26" width="24" height="16" fill="#f1ead8" stroke="#3a3a3a" stroke-width="1.2"/>' + oblik("M10 26 L24 18 L38 26 Z", "#b3472e", ' stroke="#3a3a3a" stroke-width="1"') +
+        '<rect x="15" y="30" width="6" height="6" fill="#6fa8c9"/><rect x="27" y="30" width="6" height="12" fill="#7a5230"/>' +
+        '<g transform="rotate(-7 24 14)"><rect x="9" y="8" width="30" height="11" fill="#d8703c" stroke="#3a3a3a" stroke-width="1.2"/>' +
+        linija("M9 13.5 L39 13.5 M16 8 L16 13.5 M26 8 L26 13.5 M34 8 L34 13.5 M12 13.5 L12 19 M21 13.5 L21 19 M30 13.5 L30 19", "#8a3f1c", 0.7) +
+        '<rect x="20" y="10" width="7" height="7" fill="#2b2f36"/></g>' + linija("M40 4 L40 12 M38 4 L42 4 M36.5 1.5 L40 4 L43.5 1.5", "#3a3a3a", 1);
+    }
+    if (tip === "tezga") {
+      return '<rect x="0" y="0" width="48" height="48" fill="#d6d0c4"/><rect x="0" y="40" width="48" height="8" fill="#8a8a8a"/>' +
+        oblik("M6 24 L42 24 L39 41 L9 41 Z", "#b98a55", ' stroke="#5c3d1e" stroke-width="1.3"') + linija("M24 24 L24 41", "#5c3d1e", 0.8) +
+        '<rect x="9" y="15" width="9" height="9" fill="#fbfbf8" stroke="#3a3a3a" stroke-width="0.8"/><rect x="9" y="15" width="9" height="3.4" fill="#e3120b"/>' +
+        '<rect x="19.5" y="15" width="9" height="9" fill="#fbfbf8" stroke="#3a3a3a" stroke-width="0.8"/><rect x="19.5" y="15" width="9" height="3.4" fill="#2f6fb5"/>' +
+        '<rect x="30" y="13" width="9" height="11" fill="#2f5fa0" stroke="#173f6e" stroke-width="0.8"/>' + linija("M32 16 L37 16", ZLATO, 1) +
+        '<text x="24" y="35.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="4.6" fill="#3a2410">IZ TRSTA</text>';
+    }
     if (tip === "novcanica") {
       return '<rect x="0" y="0" width="48" height="48" fill="#d9e8c8"/>' +
         '<rect x="3" y="12" width="42" height="24" fill="#b9d48f" stroke="#4f6b2a" stroke-width="1.4"/>' +

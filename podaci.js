@@ -1106,49 +1106,6 @@ window.PODACI = {
       tabor: "devedesete"
     },
     {
-      id: "privatizacija",
-      ime: "Pljačkaška privatizacija",
-      grupa: "zli",
-      opis: "Fabrika za jedan evro. Zemljište ispod nje za mnogo više.",
-      cena: -22,
-      potez: "Prodala je zgradu ministarstva za simboličnu cenu. Kupac je već srušio pola, zbog placa.",
-      posebno: {
-        infrastruktura: "Fabrike su prodate za sitniš. Mašine su otišle u staro gvožđe, a radnici na biro."
-      },
-      posledica: "Privatizacija je završena: fabrike nema, radnika nema, a na placu niče tržni centar.",
-      osobine: { govornistvo: 7, snalazljivost: 9, strpljenje: 6 },
-      tabor: "tranzicija"
-    },
-    {
-      id: "profiter",
-      ime: "Ratni profiter",
-      grupa: "zli",
-      opis: "Dok su drugi gubili sve, on je stekao sve. Odakle, to se ne pita.",
-      cena: -21,
-      potez: "Na sednicu je došao džipom i sa pratnjom. Poreklo imovine je, kaže, „snalažljivost“.",
-      posebno: {
-        odbrana: "Nabavke za vojsku vodi lično. Čizme stižu u jednom broju, a račun u tri primerka."
-      },
-      posledica: "Ratni profiter je postao ugledan biznismen: istražuje se samo ko je to dozvolio, a to se zna.",
-      osobine: { govornistvo: 6, snalazljivost: 10, strpljenje: 6 },
-      tabor: "devedesete"
-    },
-    {
-      id: "sankcije",
-      ime: "Sankcije",
-      grupa: "zli",
-      opis: "Sve je zabranjeno, pa se sve nabavlja. Benzin se toči iz flaša, na trotoaru.",
-      cena: -20,
-      potez: "Uvoz je stao, snalaženje je krenulo. Gorivo se prodaje u plastičnim flašama ispred ministarstva.",
-      posebno: {
-        spoljni: "Odnosi sa svetom su jednostavni: nema ih.",
-        infrastruktura: "Benzinske pumpe ne rade, ali trotoari rade punom parom."
-      },
-      posledica: "Sankcije su ostale: police su prazne, a šverc je jedina grana privrede koja raste.",
-      osobine: { govornistvo: 1, snalazljivost: 5, strpljenje: 10 },
-      tabor: "devedesete"
-    },
-    {
       id: "svajcarac",
       ime: "Kredit u švajcarcima",
       grupa: "zli",
@@ -1204,21 +1161,6 @@ window.PODACI = {
       posledica: "Plava koverta je postala pravilo: bez nje se ništa ne završava, a sa njom se završava sve.",
       osobine: { govornistvo: 1, snalazljivost: 10, strpljenje: 9 },
       tabor: "preko veze"
-    },
-    {
-      id: "odliv",
-      ime: "Odliv mozgova",
-      grupa: "zli",
-      opis: "Najbolji odu prvi. Javljaju se za praznike, iz Minhena.",
-      cena: -10,
-      potez: "Polovina savetnika je dala otkaz i otišla preko. Ostali uče nemački.",
-      posebno: {
-        zdravlje: "Lekari i sestre su otišli u Nemačku. Čekaonice su pune, ordinacije prazne.",
-        prosveta: "Najbolji đaci dobijaju stipendiju i kartu u jednom pravcu."
-      },
-      posledica: "Odliv mozgova je odneo najbolje: ko je mogao, otišao je, a ko je ostao, pakuje se.",
-      osobine: { govornistvo: 4, snalazljivost: 9, strpljenje: 3 },
-      tabor: "dijaspora"
     },
     {
       id: "bot",
@@ -1303,6 +1245,150 @@ window.PODACI = {
       posledica: "Baba Roga je zaplašila sve: niko ništa ne pita, pa niko ništa i ne zna.",
       osobine: { govornistvo: 6, snalazljivost: 7, strpljenje: 5 },
       tabor: "noćna smena"
+    },
+    {
+      id: "stednja",
+      ime: "Stara devizna štednja",
+      grupa: "zli",
+      opis: "Vaše marke su na sigurnom. Toliko sigurnom da ni vi ne možete do njih.",
+      cena: -22,
+      potez: "Sve pare su tu, kaže, samo su zamrznute. Odmrzavanje je planirano u ratama, do unuka.",
+      posebno: {
+        finansije: "Budžet je položen na deviznu knjižicu. Isplata počinje čim se nađe ključ od trezora."
+      },
+      posledica: "Stara devizna štednja je zamrzla kasu: pare postoje na papiru, a papir je kod njih.",
+      osobine: { govornistvo: 4, snalazljivost: 8, strpljenje: 10 },
+      tabor: "devedesete"
+    },
+    {
+      id: "benzin",
+      ime: "Benzin iz flaše",
+      grupa: "zli",
+      opis: "Pumpa je na trotoaru, točionik je levak. Oktani nepoznati, kusur u markama.",
+      cena: -20,
+      potez: "Službena vozila toče gorivo ispred ministarstva, iz flaše od kisele vode. Račun se ne izdaje.",
+      posebno: {
+        infrastruktura: "Mreža pumpi pokriva svaki ćošak: stolica, levak i tri flaše. Radno vreme: dok ima.",
+        finansije: "Akciza se naplaćuje na licu mesta, u kešu, čoveku na stolici."
+      },
+      posledica: "Benzin iz flaše je odradio svoje: motori kašlju, a jedina stabilna valuta je kanister.",
+      osobine: { govornistvo: 3, snalazljivost: 10, strpljenje: 6 },
+      tabor: "devedesete"
+    },
+    {
+      id: "tender",
+      ime: "Tender sa jednim ponuđačem",
+      grupa: "zli",
+      opis: "Konkurencija je bila žestoka. Javio se jedan, i taj je znao uslove unapred.",
+      cena: -19,
+      potez: "Raspisao je nabavku u petak u ponoć, sa rokom do subote ujutru. Stigla je jedna ponuda, već potpisana.",
+      posebno: {
+        infrastruktura: "Autoput gradi jedini ponuđač. Cena je porasla tri puta, a dužina se smanjila.",
+        odbrana: "Čizme su nabavljene na tenderu: sve leve, sve broj 46, od firme osnovane prošle nedelje."
+      },
+      posledica: "Tender sa jednim ponuđačem je zaključen: posao je dobio jedini koji se javio, pa aneks, pa još jedan aneks.",
+      osobine: { govornistvo: 5, snalazljivost: 10, strpljenje: 7 },
+      tabor: "preko veze"
+    },
+    {
+      id: "firma",
+      ime: "Firma na tašti",
+      grupa: "zli",
+      opis: "Vlasnica ima 78 godina, penziju i četrnaest građevinskih mašina.",
+      cena: -16,
+      potez: "Ništa se ne vodi na njega. Sve je na tašti, a tašta je na selu i ne javlja se na telefon.",
+      posebno: {
+        finansije: "Imovinska karta je čista: jedan bicikl. Ostalo je taštino, uključujući i jahtu.",
+        pravda: "Istraga je stigla do tašte. Tašta je ponudila kafu i slatko, i tu je istraga stala."
+      },
+      posledica: "Firma na tašti je naplatila sve državne poslove. Tašta i dalje misli da ima samo kokoške.",
+      osobine: { govornistvo: 2, snalazljivost: 10, strpljenje: 9 },
+      tabor: "preko veze"
+    },
+    {
+      id: "sverc",
+      ime: "Šverc-komerc",
+      grupa: "zli",
+      opis: "Farmerke iz Trsta, cigarete na kartonskoj kutiji, čokolada „iz inostranstva“.",
+      cena: -15,
+      potez: "Otvorio je tezgu u holu vlade. Roba je originalna, samo je etiketa malo drugačija.",
+      posebno: {
+        spoljni: "Sa svim susedima ima odlične odnose, naročito sa carinicima.",
+        finansije: "Uveo je jedinstvenu poresku stopu: „Koliko daš, burazeru?“"
+      },
+      posledica: "Šverc-komerc se raširio: državna privreda sada staje na jednu kartonsku kutiju.",
+      osobine: { govornistvo: 9, snalazljivost: 10, strpljenje: 4 },
+      tabor: "devedesete"
+    },
+    {
+      id: "studija",
+      ime: "Studija izvodljivosti",
+      grupa: "zli",
+      opis: "Četiristo strana, dva miliona evra. Zaključak: potrebna je nova studija.",
+      cena: -14,
+      potez: "Pre svake odluke naručuje studiju. Pre studije, studiju o tome ko će raditi studiju.",
+      posebno: {
+        infrastruktura: "Metro je u fazi studije od 1970. Studija je, za razliku od metroa, stigla do trećeg toma."
+      },
+      posledica: "Studija izvodljivosti je isporučena: ništa nije izvedeno, ali je sve dokazano kao izvodljivo.",
+      osobine: { govornistvo: 8, snalazljivost: 6, strpljenje: 10 },
+      tabor: "sitna slova"
+    },
+    {
+      id: "diler",
+      ime: "Diler deviza",
+      grupa: "zli",
+      opis: "Stoji na uglu i šapuće: „Devize, devize...“ Kurs zna pre narodne banke.",
+      cena: -12,
+      potez: "Sednicu je proveo kod ulaza, s rukama u džepovima. Svima koji uđu tiho ponudi marke.",
+      posebno: {
+        finansije: "Zvanični kurs se sada određuje na uglu, šapatom. Menja se dok brojite novčanice."
+      },
+      posledica: "Diler deviza je preuzeo monetarnu politiku: kurs zavisi od toga da li je u blizini patrola.",
+      osobine: { govornistvo: 6, snalazljivost: 10, strpljenje: 5 },
+      tabor: "devedesete"
+    },
+    {
+      id: "sprat",
+      ime: "Nadzidani sprat",
+      grupa: "zli",
+      opis: "Dozvola je bila za prizemlje. Sprat je „privremen“, već dvadeset godina.",
+      cena: -11,
+      potez: "Preko noći je vladi dozidao još jedan sprat. Papiri su, kaže, u proceduri.",
+      posebno: {
+        infrastruktura: "Legalizovao je sve što stoji duže od tri dana. Statičar je rekao „valjda će izdržati“."
+      },
+      posledica: "Nadzidani sprat je legalizovan: zgrada vlade ima četiri nova sprata i nijednu upotrebnu dozvolu.",
+      osobine: { govornistvo: 2, snalazljivost: 9, strpljenje: 9 },
+      tabor: "snađi se"
+    },
+    {
+      id: "diploma",
+      ime: "Diploma za vikend",
+      grupa: "zli",
+      opis: "Upis u petak, odbrana u nedelju. Mentor nije stigao da pročita ni naslov.",
+      cena: -10,
+      potez: "Preko vikenda je doktorirao. U ponedeljak je tražio da ga svi oslovljavaju sa „doktore“.",
+      posebno: {
+        prosveta: "Studije su skraćene na jedan vikend. Ko dođe i u subotu i u nedelju, dobija i master."
+      },
+      posledica: "Diploma za vikend se umnožila: sada su svi doktori nauka, a niko ne zna da promeni osigurač.",
+      osobine: { govornistvo: 7, snalazljivost: 9, strpljenje: 1 },
+      tabor: "preko veze"
+    },
+    {
+      id: "akcije",
+      ime: "Besplatne akcije",
+      grupa: "zli",
+      opis: "Svaki građanin je postao akcionar. Dividenda: dovoljno za kafu, bez kisele.",
+      cena: -8,
+      potez: "Svakom ministru je podelio po pet akcija. Zajedno vrede koliko i fascikla u kojoj su stigle.",
+      posebno: {
+        finansije: "Narodu je podelio državnu imovinu, u akcijama. Narod ih je prodao iste nedelje, za jedan ručak."
+      },
+      posledica: "Besplatne akcije su podeljene: svi su suvlasnici, a niko ne zna čega.",
+      osobine: { govornistvo: 5, snalazljivost: 4, strpljenje: 8 },
+      tabor: "tranzicija"
     }
   ],
 
@@ -1315,14 +1401,24 @@ window.PODACI = {
 
   /* Nesuglasice: kad su oba lika iz para u vladi. Svaka poništava jedan pun pogodak u trajanju mandata. */
   nesuglasice: [
+    { ko: ["akcije", "kladionicar"], tekst: "Kladioničar je besplatne akcije stavio na tiket. Bio je to jedini par koji je pao." },
+    { ko: ["sprat", "upravnik"], tekst: "Predsednik kućnog saveta traži da se nadzidani sprat prijavi skupštini stanara. Sprat se pravi da nije tu." },
+    { ko: ["diploma", "student"], tekst: "Večiti student studira dvanaestu godinu. Diploma za vikend je završila pre nego što je on našao indeks." },
+    { ko: ["studija", "student"], tekst: "Večiti student je pročitao studiju izvodljivosti. Kaže da je i njegov diplomski u toj fazi." },
+    { ko: ["diler", "baba"], tekst: "Baba sa pijace je menjala marke kod dilera. Prebrojala je tri puta i fali joj pet." },
+    { ko: ["diler", "kripto"], tekst: "Diler deviza i kripto entuzijasta se nadmeću čiji je kurs tačniji. Oba se menjaju dok se svađaju." },
+    { ko: ["sverc", "kontrolor"], tekst: "Kontrolor je šverc-komercu tražio fiskalni račun. Dobio je kutiju cigareta i savet da ćuti." },
+    { ko: ["tender", "majstor"], tekst: "Majstor koji dolazi sutra hteo je da se javi na tender. Rok je istekao juče." },
+    { ko: ["firma", "kum"], tekst: "Kum koji zna čoveka zna i taštu. Tašta kaže da nikad nije čula ni za kuma ni za firmu." },
+    { ko: ["firma", "svekrva"], tekst: "Svekrva je otkrila da se na taštu vodi četrnaest bagera, a na nju nijedan." },
+    { ko: ["benzin", "taksista"], tekst: "Taksista je natočio benzin iz flaše. Taksimetar radi, motor ne." },
+    { ko: ["benzin", "jugo"], tekst: "Jugo 45 je natočen iz flaše. Sada radi na dva cilindra i jedno „samo polako“." },
+    { ko: ["stednja", "regal"], tekst: "Regal ne veruje staroj deviznoj štednji. Njegova fioka bar ima ključ." },
     { ko: ["psoglav", "portir"], tekst: "Portir je Psoglavu tražio ličnu kartu. Psoglav ima samo jedno oko i nijedan dokument." },
     { ko: ["babaroga", "naduvani"], tekst: "Baba Roga je došla da uplaši naduvanog lika. On joj je ponudio grickalice i pitao da li je prava." },
     { ko: ["svajcarac", "student"], tekst: "Večiti student je uzeo kredit u švajcarcima za školarinu. Otplatiće ga kad diplomira." },
     { ko: ["piramida", "regal"], tekst: "Ušteđevina iz regala prebačena je u piramidalnu štedionicu. Regal je sada prazan, a i štedionica." },
-    { ko: ["odliv", "tetka"], tekst: "Tetka iz Nemačke je dočekala odliv mozgova na stanici. Kaže da ih je sve više i da svi traže stan." },
     { ko: ["azdaja", "analiticar"], tekst: "Dežurni analitičar je objasnio koja glava aždaje odlučuje. Sve tri su ga demantovale." },
-    { ko: ["privatizacija", "majstor"], tekst: "Privatizacija je prodala radionicu. Majstor koji dolazi sutra sada nema gde da ne dođe." },
-    { ko: ["sankcije", "gastarbajter"], tekst: "Gastarbajter je doneo punu prtljažnik robe. Sankcije su mu naplatile carinu, dva puta." },
     { ko: ["koverta", "salter"], tekst: "Šalterska službenica ne prima plavu kovertu. Prima samo belu, overenu, u dva primerka." },
     { ko: ["bot", "strucnjak"], tekst: "Stručnjak iz komentara se svađa sa pedeset profila. Ne zna da su svi isti čovek." },
     { ko: ["tabloid", "portparol"], tekst: "Tabloid je objavio vest pre nego što se desila. Portparol ju je demantovao pre nego što je izašla." },
@@ -1573,20 +1669,26 @@ window.PODACI = {
     hiperinflacija: { tip: "novcanica" },
     tajkun: { kosa: "bokovi", bojaKose: "seda", naocare: "suncane", usta: "smesak", dodaci: ["kravata","lanac"], odeca: "#15161a" },
     piramida: { tip: "piramida" },
-    privatizacija: { kosa: "zalizana", bojaKose: "crna", usta: "zubi", dodaci: ["kravata"], odeca: "#2a2f3f", naocare: "cviker" },
-    profiter: { kapa: "kacket", bojaKape: "#1f1f24", bojaKose: "crna", naocare: "suncane", brada: "neobrijan", usta: "smesak", dodaci: ["lanac"], odeca: "#3a3a3a" },
-    sankcije: { tip: "flasa" },
     svajcarac: { kosa: "zalizana", bojaKose: "seda", naocare: "obicne", usta: "smesak", dodaci: ["leptir"], odeca: "#1f3a2a", koza: "bleda" },
     knjizica: { tip: "knjizica" },
     tabloid: { tip: "novine" },
     koverta: { tip: "koverta" },
-    odliv: { tip: "kofer" },
     bot: { tip: "robot" },
     azdaja: { tip: "zmaj" },
     psoglav: { tip: "psoglav" },
     ala: { tip: "oblak" },
     bauk: { tip: "bauk" },
-    babaroga: { koza: "zelena", kapa: "rogovi", kosa: "duga", bojaKose: "seda", oci: "ljute", usta: "ocnjaci", dodaci: ["nos"], odeca: "#2a1f3a" }
+    babaroga: { koza: "zelena", kapa: "rogovi", kosa: "duga", bojaKose: "seda", oci: "ljute", usta: "ocnjaci", dodaci: ["nos"], odeca: "#2a1f3a" },
+    stednja: { tip: "stednja" },
+    benzin: { tip: "flasa" },
+    tender: { tip: "tender" },
+    firma: { kosa: "kovrdzava", bojaKose: "seda", kapa: "marama", bojaKape: "#3d6b4a", naocare: "suncane", usta: "osmeh", dodaci: ["lanac"], odeca: "#5a4a3a" },
+    sverc: { tip: "tezga" },
+    studija: { tip: "studija" },
+    diler: { kapa: "kacket", bojaKape: "#23262d", bojaKose: "crna", brada: "neobrijan", usta: "skupljena", dodaci: ["lanac"], odeca: "#3a2e28" },
+    sprat: { tip: "sprat" },
+    diploma: { tip: "diploma" },
+    akcije: { tip: "akcija" }
   },
 
   /*
