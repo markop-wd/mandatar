@@ -16,8 +16,7 @@
     doba      neobavezan sitan red ispod imena (npr. godine)
     opis      kratka crta na kartici
     cena      cena u jedinicama budžeta; NEGATIVNA cena znači da lik puni kasu (mračne sile)
-    povlaci   [{ ko, mesto, kad? }] kad se ovaj lik izabere, lik "ko" MORA na mesto "mesto" (po svojoj ceni)
-    dovodi    { koga:[...] ili grupa+koliko, kad? } lik dovodi svoje na prazna mesta, besplatno; "kad" = samo sa tih mesta
+    dovodi    { ko } lik sa sobom dovodi JEDNOG običnog lika na prvo prazno mesto; dovedeni se plaća po svojoj ceni, nikad nije mračna sila
     posledica rečenica koja ide u ishod kad je lik u vladi; svaka posledica skraćuje mandat za jedan pogodak
     potez     rečenica u ishodu, važi za bilo koje mesto
     posebno   { idMesta: rečenica } - "pun pogodak" kad lik sedne na to mesto
@@ -128,7 +127,7 @@ window.PODACI = {
         predsednik: "S terase predsedništva prati celu državu. Zna ko je kad došao, ali „nije njegovo da se meša“.",
         infrastruktura: "Svako gradilište nadgleda sa ograde, s rukama na leđima. Radovi kasne, ali su iskomentarisani do detalja."
       },
-      dovodi: { kad: ["predsednik","premijer"], grupa: "komsiluk", koliko: 3 },
+      dovodi: { ko: "majstor" },
       osobine: { govornistvo: 8, snalazljivost: 4, strpljenje: 2 },
       tabor: "terasa"
     },
@@ -173,6 +172,7 @@ window.PODACI = {
         spoljni: "Zna „kako to stvarno funkcioniše“ i ko iza čega stoji. Strane delegacije vozi lično, dužim putem.",
         infrastruktura: "Svaku rupu na putu zna napamet i nijednu ne bi krpio: „Po njima se orijentišem.“"
       },
+      dovodi: { ko: "jugo" },
       osobine: { govornistvo: 10, snalazljivost: 7, strpljenje: 3 },
       tabor: "znam ja kako je"
     },
@@ -216,8 +216,7 @@ window.PODACI = {
         pravda: "Rokovi više ne postoje, jer za sve „ima čovek“. Čovek se, doduše, ne javlja na telefon.",
         zdravlje: "Lista čekanja skraćena je na jedan telefonski poziv. Pod uslovom da ste kumu čestitali slavu."
       },
-      povlaci: [{ ko: "koverta", mesto: "zdravlje" }],
-      dovodi: { kad: ["predsednik","premijer"], grupa: "komsiluk", koliko: 3 },
+      dovodi: { ko: "burazer" },
       osobine: { govornistvo: 8, snalazljivost: 10, strpljenje: 6 },
       tabor: "preko veze"
     },
@@ -247,7 +246,7 @@ window.PODACI = {
         odbrana: "Uveo je stražu na ulazu i svesku ko je kad došao. Interfon je proglašen strateškim sistemom.",
         pravda: "Kućni red je podignut na nivo ustava. Tišina od tri do pet, bez izuzetka."
       },
-      dovodi: { kad: ["predsednik","premijer"], koga: ["portir","pecat","fikus"] },
+      dovodi: { ko: "portir" },
       osobine: { govornistvo: 6, snalazljivost: 6, strpljenje: 4 },
       tabor: "red i zakon"
     },
@@ -357,6 +356,7 @@ window.PODACI = {
         zdravlje: "Jedan lek za sve: spolja se maže, iznutra se pije. Apoteke traže zaštitu od konkurencije.",
         finansije: "Akciza je uvedena na sve, osim na kazan. Kazan je, kaže, za kućne potrebe."
       },
+      dovodi: { ko: "sahista" },
       osobine: { govornistvo: 7, snalazljivost: 8, strpljenje: 9 },
       tabor: "domaće"
     },
@@ -399,7 +399,7 @@ window.PODACI = {
         spoljni: "U posetu je otišao na dva sata. Domaćin i dalje iznosi kafu.",
         predsednik: "Mandat mu je istekao, ali on „još samo malo, pa ide“."
       },
-      dovodi: { kad: ["predsednik","premijer"], koga: ["trubac","deda","bakaajvar"] },
+      dovodi: { ko: "trubac" },
       osobine: { govornistvo: 8, snalazljivost: 7, strpljenje: 10 },
       tabor: "domaće"
     },
@@ -427,7 +427,6 @@ window.PODACI = {
       posebno: {
         finansije: "Budžet je uplaćen na tiket od dvanaest parova. Jedanaest je prošlo."
       },
-      povlaci: [{ ko: "izvrsitelj", mesto: "pravda" }],
       osobine: { govornistvo: 6, snalazljivost: 6, strpljenje: 3 },
       tabor: "sledeći rok"
     },
@@ -498,7 +497,6 @@ window.PODACI = {
         spoljni: "Geopolitičku situaciju je ocenio kao „složenu“. To je rekao i prošle godine.",
         odbrana: "Strategiju objašnjava na mapi koju drži naopako."
       },
-      povlaci: [{ ko: "drekavac", mesto: "kultura" }],
       osobine: { govornistvo: 9, snalazljivost: 5, strpljenje: 6 },
       tabor: "znam ja kako je"
     },
@@ -512,7 +510,7 @@ window.PODACI = {
       posebno: {
         premijer: "Vladom upravlja tim savetnika. Vlada ih je, na njihov savet, sama imenovala."
       },
-      povlaci: [{ ko: "investitor", mesto: "infrastruktura" }],
+      dovodi: { ko: "kafekuvarica" },
       osobine: { govornistvo: 8, snalazljivost: 7, strpljenje: 8 },
       tabor: "preko veze"
     },
@@ -527,8 +525,7 @@ window.PODACI = {
         finansije: "Tender je dobila firma osnovana prošlog utorka. Vlasnik je, sasvim slučajno, burazer.",
         infrastruktura: "Put je asfaltiran do njegove kuće. Dalje je, kaže, u drugoj fazi."
       },
-      povlaci: [{ ko: "knjizica", mesto: "prosveta" }],
-      dovodi: { kad: ["predsednik","premijer"], grupa: "kancelarija", koliko: 3 },
+      dovodi: { ko: "praktikant" },
       osobine: { govornistvo: 7, snalazljivost: 9, strpljenje: 6 },
       tabor: "preko veze"
     },
@@ -572,8 +569,7 @@ window.PODACI = {
         predsednik: "Novogodišnje obraćanje traje petnaest sekundi i ima kod za popust. Najgledanije u istoriji.",
         kultura: "Državna saopštenja sada traju petnaest sekundi i imaju muziku. Gledanost nikad veća, sadržaj nikad kraći."
       },
-      povlaci: [{ ko: "bot", mesto: "kultura" }],
-      dovodi: { kad: ["predsednik","premijer"], grupa: "internet", koliko: 2 },
+      dovodi: { ko: "podkaster" },
       osobine: { govornistvo: 8, snalazljivost: 8, strpljenje: 3 },
       tabor: "mreže"
     },
@@ -617,7 +613,7 @@ window.PODACI = {
         pravda: "Žalbe se podnose isključivo porukom moderatorima. Odgovor je isti za sve: tema je zaključana.",
         kultura: "Sva saopštenja su zakačena na vrh, a komentari isključeni. Javna rasprava je protekla u savršenom redu."
       },
-      dovodi: { kad: ["predsednik","premijer"], grupa: "internet", koliko: 3 },
+      dovodi: { ko: "redditposetilac" },
       osobine: { govornistvo: 4, snalazljivost: 6, strpljenje: 3 },
       tabor: "red i zakon"
     },
@@ -631,7 +627,7 @@ window.PODACI = {
       posebno: {
         finansije: "Budžet je prebacio u novčić sa psom na logou. Od jutros smo ili bogati ili nismo."
       },
-      povlaci: [{ ko: "piramida", mesto: "finansije" }],
+      dovodi: { ko: "strucnjak" },
       osobine: { govornistvo: 8, snalazljivost: 6, strpljenje: 2 },
       tabor: "mreže"
     },
@@ -646,7 +642,7 @@ window.PODACI = {
         odbrana: "Neprijatelj je, kaže, već među nama. Sumnja na fikus iz kancelarije.",
         spoljni: "Nijednoj stranoj delegaciji ne veruje. Ni svojoj."
       },
-      povlaci: [{ ko: "bauk", mesto: "spoljni" }],
+      dovodi: { ko: "golub" },
       osobine: { govornistvo: 7, snalazljivost: 4, strpljenje: 3 },
       tabor: "znam ja kako je"
     },
@@ -660,7 +656,6 @@ window.PODACI = {
       posebno: {
         kultura: "Saopštenja za javnost sada traju tri sata i imaju sponzora. Preslušava ih se na duplu brzinu."
       },
-      povlaci: [{ ko: "tabloid", mesto: "kultura" }],
       osobine: { govornistvo: 9, snalazljivost: 6, strpljenje: 8 },
       tabor: "mreže"
     },
@@ -674,7 +669,6 @@ window.PODACI = {
       posebno: {
         odbrana: "Manevre vodi sa slušalicama na glavi. Za poraz su, kaže, krivi saigrači i loša veza."
       },
-      povlaci: [{ ko: "karakondzula", mesto: "odbrana" }],
       osobine: { govornistvo: 5, snalazljivost: 8, strpljenje: 2 },
       tabor: "mreže"
     },

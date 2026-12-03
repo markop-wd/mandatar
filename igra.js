@@ -24,8 +24,8 @@
     aktivan: null,     // idResora koji se trenutno popunjava
     filter: "svi",
     proglaseno: false,
-    doveo: {},         // idResora -> idLika koji je tog člana doveo ili povukao (takav član se ne plaća ako je doveden)
-    besplatno: {},     // idResora -> true: član je doveden i ne košta ništa
+    doveo: {},         // idResora -> idLika koji je tog člana doveo sa sobom
+    besplatno: {},     // idResora -> true: samo iz starih podeljenih adresa (oznaka ~), kad su dovedeni bili besplatni
     vest: [],          // šta se upravo desilo samo od sebe (prikazuje se u natpisu "Birate")
     izazov: null       // Vlada dana: izazov koji se trenutno igra (ili null)
   };
@@ -745,12 +745,7 @@
     izmenjeno();
   }
 
-  /* ---------- ko koga dovodi i povlači ---------- */
-  function vaziZa(pravilo, resorId) {
-    if (!pravilo.kad) return true;
-    return [].concat(pravilo.kad).indexOf(resorId) !== -1;
-  }
-
+  /* ---------- ko koga dovodi ---------- */
   function ocistiMesto(resorId) {
     delete stanje.dodela[resorId];
     delete stanje.besplatno[resorId];
@@ -758,58 +753,23 @@
   }
 
   /*
-    Posle izbora lika na mesto resorId:
-      povlaci  [{ ko, mesto, kad? }]  određeni lik MORA na određeno mesto. Ako je tamo neko običan,
-               biva razrešen; mračna sila se ne pomera, pa povučeni tada ide na prvo prazno mesto.
-               Povučeni se računa po svojoj ceni (mračna sila puni kasu i nosi svoju posledicu).
-      dovodi   { koga:[...] | grupa, koliko, kad? }  lik dovodi svoje na prazna mesta, besplatno.
-    Dovedeni i povučeni ne pokreću dalje svoja pravila.
+    Posle izbora lika na mesto resorId: ako ima pravilo dovodi { ko }, sa sobom dovodi JEDNOG
+    običnog lika na prvo prazno mesto. Dovedeni se plaća po svojoj ceni; ako para nema, ne dolazi.
+    Mračna sila se nikad ne dovodi, a dovedeni ne pokreće dalje svoje pravilo.
   */
   function primeniPravila(lik, resorId) {
     var vesti = [];
-    (lik.povlaci || []).forEach(function (p) {
-      var ko = likPoId[p.ko];
-      if (!ko || ko.id === lik.id || !vaziZa(p, resorId) || zabranjen(ko)) return;
-      var sada = resorLika(ko.id);
-      var cilj = p.mesto;
-      var tamo = cilj && cilj !== resorId ? ministar(cilj) : null;
-      if (!cilj || cilj === resorId || (tamo && tamo.id !== ko.id && (tamo.cena < 0 || tamo.neRazresiv))) {
-        if (sada) return;              // već je u vladi, a traženo mesto ne može da dobije
-        cilj = prviPrazan(resorId);
-        if (!cilj) return;
-        tamo = null;
-      }
-      if (sada && sada.id === cilj) return;
-      if (sada) ocistiMesto(sada.id);
-      var imeMesta = P.resori.filter(function (r) { return r.id === cilj; })[0].naziv;
-      if (tamo && tamo.id !== ko.id) {
-        ocistiMesto(cilj);
-        vesti.push(tamo.ime + " je razrešen da napravi mesto.");
-      }
-      stanje.dodela[cilj] = ko.id;
-      stanje.doveo[cilj] = lik.id;
-      delete stanje.besplatno[cilj];
-      vesti.push(lik.ime + " povlači: " + ko.ime + " → " + imeMesta + ".");
-    });
-
-    var d = lik.dovodi;
-    if (d && vaziZa(d, resorId)) {
-      var kandidati = d.koga
-        ? d.koga.map(function (id) { return likPoId[id]; }).filter(Boolean)
-        : promesaj(P.likovi.filter(function (l) { return l.grupa === d.grupa; }));
-      var koliko = d.koga ? kandidati.length : (d.koliko || 1);
-      var dosli = [];
-      kandidati.forEach(function (k) {
-        if (dosli.length >= koliko || k.id === lik.id || resorLika(k.id) || zabranjen(k)) return;
-        var mesto = prviPrazan(resorId);
-        if (!mesto) return;
-        stanje.dodela[mesto] = k.id;
-        stanje.besplatno[mesto] = true;
-        stanje.doveo[mesto] = lik.id;
-        dosli.push(k.ime);
-      });
-      if (dosli.length) vesti.push(lik.ime + " dovodi svoje, besplatno: " + dosli.join(", ") + ".");
+    var ko = lik.dovodi && likPoId[lik.dovodi.ko];
+    if (!ko || ko.cena < 0 || ko.id === lik.id || resorLika(ko.id) || zabranjen(ko)) return vesti;
+    var mesto = prviPrazan(resorId);
+    if (!mesto) return vesti;
+    if (ko.cena > ostatak()) {
+      vesti.push(lik.ime + " bi doveo i svog čoveka (" + ko.ime + "), ali za njega nema para.");
+      return vesti;
     }
+    stanje.dodela[mesto] = ko.id;
+    stanje.doveo[mesto] = lik.id;
+    vesti.push(lik.ime + " dovodi i svog čoveka: " + ko.ime + " → " + imeMestaKratko(mesto) + ", iz kase još " + iznos(ko.cena) + ".");
     return vesti;
   }
 
@@ -834,26 +794,14 @@
     return ostatak() + lik.cena >= 0;
   }
 
-  // Kratak opis pravila lika, za karticu: koga dovodi i koga povlači.
+  // Kratak opis pravila lika, za karticu: koga dovodi.
   function imeMestaKratko(id) {
     var r = P.resori.filter(function (x) { return x.id === id; })[0];
     return r ? (r.kratko || r.naziv) : id;
   }
   function pravilaLika(lik) {
-    var redovi = [];
-    (lik.povlaci || []).forEach(function (p) {
-      if (!likPoId[p.ko]) return;
-      redovi.push("Povlači: " + likPoId[p.ko].ime + (p.mesto ? " → " + imeMestaKratko(p.mesto) : ""));
-    });
-    var d = lik.dovodi;
-    if (d) {
-      var gde = d.kad ? "Kao " + [].concat(d.kad).map(imeMestaKratko).join(" ili ").toLowerCase() + " " : "";
-      var koga = d.koga
-        ? d.koga.map(function (id) { return likPoId[id] ? likPoId[id].ime : id; }).join(", ")
-        : (d.koliko || 1) + " iz grupe " + ((grupaPoId[d.grupa] || {}).kratko || d.grupa);
-      redovi.push((gde ? gde + "dovodi besplatno: " : "Dovodi besplatno: ") + koga);
-    }
-    return redovi;
+    var ko = lik.dovodi && likPoId[lik.dovodi.ko];
+    return ko ? ["Dovodi i: " + ko.ime + " (+" + iznos(ko.cena) + ")"] : [];
   }
 
   // Nalepnica sa cenom; za lik koji puni kasu piše koliko donosi.
@@ -1053,7 +1001,7 @@
         red.appendChild(el("span", "resor-ime", l.ime));
         red.appendChild(stanje.besplatno[r.id] ? el("span", "cena cena-dzabe", "besplatno") : nalepnica(l));
         if (stanje.doveo[r.id] && likPoId[stanje.doveo[r.id]]) {
-          red.appendChild(el("span", "resor-doveo", (stanje.besplatno[r.id] ? "doveo: " : "povukao: ") + likPoId[stanje.doveo[r.id]].ime));
+          red.appendChild(el("span", "resor-doveo", "doveo: " + likPoId[stanje.doveo[r.id]].ime));
         }
         izbor.appendChild(red);
         if (!mozeDaSeRazresi(l)) izbor.appendChild(el("span", "resor-duzan", l.neRazresiv
@@ -1306,7 +1254,7 @@
       li.appendChild(ime);
       if (s.pogodak) li.appendChild(el("span", "ishod-znacka", "pun pogodak"));
       if (s.lik && stanje.doveo[s.resor.id] && likPoId[stanje.doveo[s.resor.id]]) {
-        li.appendChild(el("span", "ishod-doveo", (stanje.besplatno[s.resor.id] ? "doveo ga: " : "povukao ga: ") + likPoId[stanje.doveo[s.resor.id]].ime));
+        li.appendChild(el("span", "ishod-doveo", "doveo ga: " + likPoId[stanje.doveo[s.resor.id]].ime));
       }
       li.appendChild(el("span", "ishod-opis", s.tekst));
       lista.appendChild(li);
