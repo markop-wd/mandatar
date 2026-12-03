@@ -221,20 +221,6 @@ window.PODACI = {
       tabor: "preko veze"
     },
     {
-      id: "filozof",
-      ime: "Kafanski filozof",
-      grupa: "komsiluk",
-      opis: "Sto do prozora, treća tura. Rešenje za državu ima, samo da ga se seti ujutru.",
-      cena: 10,
-      potez: "Strategiju je izložio oko ponoći i svi su se složili da je genijalna. Do jutra je niko nije zapisao.",
-      posebno: {
-        kultura: "Kafana je proglašena ustanovom kulture od nacionalnog značaja. Posećenost ustanova kulture skočila je preko noći.",
-        finansije: "Ceo budžet stao je na jednu salvetu. Salveta je ostala na stolu."
-      },
-      osobine: { govornistvo: 9, snalazljivost: 4, strpljenje: 7 },
-      tabor: "kafana"
-    },
-    {
       id: "upravnik",
       ime: "Predsednik kućnog saveta",
       grupa: "komsiluk",
@@ -264,74 +250,6 @@ window.PODACI = {
       tabor: "sutra"
     },
     {
-      id: "selektor",
-      ime: "Selektor iz fotelje",
-      grupa: "komsiluk",
-      opis: "S kauča vodi svaki tim bolje od trenera. Daljinski ne ispušta.",
-      cena: 10,
-      potez: "Sve vreme viče šta je trebalo uraditi, ali tek kad se završi. Izmene bi, kaže, pravio ranije.",
-      posebno: {
-        odbrana: "Taktiku crta po stolnjaku i traži agresivniju igru po bokovima. S kauča se, za sada, ne pomera."
-      },
-      osobine: { govornistvo: 7, snalazljivost: 3, strpljenje: 2 },
-      tabor: "kauč"
-    },
-    {
-      id: "svekrva",
-      ime: "Svekrva",
-      grupa: "komsiluk",
-      opis: "Ništa ne zamera, samo kaže. Supu bi, doduše, drugačije.",
-      cena: 14,
-      potez: "Ništa nije zamerila, samo je rekla. Tri puta, pred svima.",
-      posebno: {
-        premijer: "Vladu vodi bez ijedne primedbe. Samo primećuje, naglas i redom.",
-        zdravlje: "Svakom je rekla da je smršao i da se ne oblači kako treba. Promaja je zabranjena zakonom."
-      },
-      osobine: { govornistvo: 9, snalazljivost: 8, strpljenje: 7 },
-      tabor: "domaće"
-    },
-    {
-      id: "sahista",
-      ime: "Šahista iz parka",
-      grupa: "komsiluk",
-      opis: "Klupa kod fontane, sat sa dva dugmeta. Vidi tri poteza unapred, i to tuđa.",
-      cena: 11,
-      potez: "Svaki potez vlade prokomentarisao je sa klupe, pre nego što je odigran.",
-      posebno: {
-        odbrana: "Strategiju vuče na klupi, uz savete šestorice posmatrača. Remi je ponuđen u desetom potezu."
-      },
-      osobine: { govornistvo: 6, snalazljivost: 7, strpljenje: 9 },
-      tabor: "terasa"
-    },
-    {
-      id: "konobar",
-      ime: "Konobar starog kova",
-      grupa: "komsiluk",
-      opis: "Pamti svaku porudžbinu i svaki dug. „Šefe, za vas uvek ima sto.“",
-      cena: 13,
-      potez: "Sve je zapamtio bez zapisivanja i svakome doneo tačno ono što nije naručio, ali mu više prija.",
-      posebno: {
-        finansije: "Budžet vodi na cedulji i nikad ne pogreši. Bakšiš se podrazumeva.",
-        spoljni: "Svaku delegaciju dočeka sa „Šefe, za vas uvek ima sto“. Odnosi su odlični, račun stiže kasnije."
-      },
-      osobine: { govornistvo: 7, snalazljivost: 9, strpljenje: 8 },
-      tabor: "kafana"
-    },
-    {
-      id: "kontrolor",
-      ime: "Kontrolor u prevozu",
-      grupa: "komsiluk",
-      opis: "Pojavi se tačno onda kad nemate kartu. Izgovore je čuo sve.",
-      cena: 10,
-      potez: "Ušao je na srednja vrata i zatražio svima kartu na uvid. Pola vlade je izašlo na sledećoj stanici.",
-      posebno: {
-        pravda: "Kazne piše na licu mesta, bez rasprave. Žalba se podnosi na poslednjoj stanici.",
-        finansije: "Prihodi su porasli čim se pojavio na vratima. Poreznici ga zovu na obuku."
-      },
-      osobine: { govornistvo: 4, snalazljivost: 6, strpljenje: 7 },
-      tabor: "red i zakon"
-    },
-    {
       id: "gastarbajter",
       ime: "Gastarbajter sa mercedesom",
       grupa: "komsiluk",
@@ -356,22 +274,8 @@ window.PODACI = {
         zdravlje: "Jedan lek za sve: spolja se maže, iznutra se pije. Apoteke traže zaštitu od konkurencije.",
         finansije: "Akciza je uvedena na sve, osim na kazan. Kazan je, kaže, za kućne potrebe."
       },
-      dovodi: { ko: "sahista" },
+      dovodi: { ko: "slavski" },
       osobine: { govornistvo: 7, snalazljivost: 8, strpljenje: 9 },
-      tabor: "domaće"
-    },
-    {
-      id: "bakaajvar",
-      ime: "Baka sa ajvarom",
-      grupa: "komsiluk",
-      opis: "Tri dana meša, četvrti deli tegle i savete.",
-      cena: 13,
-      potez: "Svima je podelila po teglu. Ko nije pohvalio, sledeće godine dobija manju.",
-      posebno: {
-        finansije: "Zimnica je uknjižena kao robna rezerva. Podrum je zvanično trezor.",
-        premijer: "Vladu drži kao šerpu: meša bez prestanka, da ne zagori."
-      },
-      osobine: { govornistvo: 7, snalazljivost: 9, strpljenje: 10 },
       tabor: "domaće"
     },
     {
@@ -1407,10 +1311,8 @@ window.PODACI = {
     { ko: ["studija", "student"], tekst: "Večiti student je pročitao studiju izvodljivosti. Kaže da je i njegov diplomski u toj fazi." },
     { ko: ["diler", "baba"], tekst: "Baba sa pijace je menjala marke kod dilera. Prebrojala je tri puta i fali joj pet." },
     { ko: ["diler", "kripto"], tekst: "Diler deviza i kripto entuzijasta se nadmeću čiji je kurs tačniji. Oba se menjaju dok se svađaju." },
-    { ko: ["sverc", "kontrolor"], tekst: "Kontrolor je šverc-komercu tražio fiskalni račun. Dobio je kutiju cigareta i savet da ćuti." },
     { ko: ["tender", "majstor"], tekst: "Majstor koji dolazi sutra hteo je da se javi na tender. Rok je istekao juče." },
     { ko: ["firma", "kum"], tekst: "Kum koji zna čoveka zna i taštu. Tašta kaže da nikad nije čula ni za kuma ni za firmu." },
-    { ko: ["firma", "svekrva"], tekst: "Svekrva je otkrila da se na taštu vodi četrnaest bagera, a na nju nijedan." },
     { ko: ["benzin", "taksista"], tekst: "Taksista je natočio benzin iz flaše. Taksimetar radi, motor ne." },
     { ko: ["benzin", "jugo"], tekst: "Jugo 45 je natočen iz flaše. Sada radi na dva cilindra i jedno „samo polako“." },
     { ko: ["stednja", "regal"], tekst: "Regal ne veruje staroj deviznoj štednji. Njegova fioka bar ima ključ." },
@@ -1423,12 +1325,9 @@ window.PODACI = {
     { ko: ["bot", "strucnjak"], tekst: "Stručnjak iz komentara se svađa sa pedeset profila. Ne zna da su svi isti čovek." },
     { ko: ["tabloid", "portparol"], tekst: "Tabloid je objavio vest pre nego što se desila. Portparol ju je demantovao pre nego što je izašla." },
     { ko: ["hiperinflacija", "baba"], tekst: "Baba sa pijace ne prima novčanice sa jedanaest nula. Kaže da joj je vaga tačnija od narodne banke." },
-    { ko: ["naduvani", "kontrolor"], tekst: "Kontrolor je naduvanom liku tražio kartu. Ovaj mu je dao račun iz pekare i dugo se smejao." },
     { ko: ["stevo", "lajfkouc"], tekst: "Lajf kouč je Stevi Đubretu predložio da „otpusti kontrolu“. Stevo mu je predložio da otpusti dvorište." },
     { ko: ["burek", "lajfkouc"], tekst: "Lajf kouč je predložio burek bez testa. Burek-majstor ga je ispratio oklagijom." },
-    { ko: ["sava", "bakaajvar"], tekst: "Baka sa ajvarom je u ajvar stavila beli luk. Sava Savanović od tada doručkuje u vodenici." },
     { ko: ["vecitivd", "praktikant"], tekst: "Praktikant radi posao večitog v. d. Večiti v. d. prima platu praktikanta, i svoju." },
-    { ko: ["dahija", "kontrolor"], tekst: "Dahija je ubrao harač. Kontrolor mu je ipak tražio kartu, i dobio je." },
     { ko: ["portparol", "podkaster"], tekst: "Podkaster je tri sata pričao o vladi. Portparol je sve demantovao u jednoj rečenici." },
     { ko: ["analiticar", "strucnjak"], tekst: "Dežurni analitičar i stručnjak iz komentara tvrde suprotno, sa istom sigurnošću. Obojica su pogrešili." },
     { ko: ["cuma", "strucnjak"], tekst: "Stručnjak iz komentara je Čumi objasnio da ne postoji. Čuma ga je upisala na vrh spiska." },
@@ -1437,29 +1336,21 @@ window.PODACI = {
     { ko: ["musa", "taksista"], tekst: "Musa Kesedžija naplaćuje prolaz drumom. Taksista geopolitičar zna prečicu, ali je i ona njegova." },
     { ko: ["investitor", "upravnik"], tekst: "Investitor je nadzidao sprat bez pitanja. Predsednik kućnog saveta je okačio obaveštenje na sprat koji ne postoji u planu." },
     { ko: ["izvrsitelj", "regal"], tekst: "Izvršitelj je popisao regal. Kristal je ostao na podu, servis za goste takođe." },
-    { ko: ["promaja", "svekrva"], tekst: "Svekrva je zatvorila sve prozore. Promaja je ušla kroz ključaonicu, iz inata." },
     { ko: ["jerina", "majstor"], tekst: "Prokleta Jerina traži da bude gotovo juče. Majstor dolazi sutra. Tvrđava čeka." },
     { ko: ["kripto", "baba"], tekst: "Kripto entuzijasta je hteo da plati peršun novčićem sa psom. Baba sa pijace prima samo ono što zvecka." },
-    { ko: ["lajfkouc", "svekrva"], tekst: "Lajf kouč je svekrvi predložio da otpusti negativnu energiju. Svekrva nije ništa zamerila, samo je rekla." },
-    { ko: ["kontrolor", "student"], tekst: "Kontrolor je večitom studentu zatražio kartu. Student je obećao da će je pokazati u sledećem roku." },
-    { ko: ["konobar", "filozof"], tekst: "Konobar pamti svaki dug, a kafanski filozof nijedan. Račun od prošle zime i dalje stoji „na crtu“." },
     { ko: ["gejmer", "upravnik"], tekst: "Gejmer viče u slušalice u tri ujutru. Predsednik kućnog saveta okačio je obaveštenje sa pet uzvičnika." },
     { ko: ["macka", "golub"], tekst: "Mačka iz ministarstva i golub iz parka sede za istim stolom. Jedno od njih to shvata kao sednicu, drugo kao ručak." },
     { ko: ["teoreticar", "fikus"], tekst: "Teoretičar zavere tvrdi da fikus prisluškuje. Fikus se o tome nije izjasnio, što je teoretičaru dovoljan dokaz." },
     { ko: ["redditposetilac", "redditmoderator"], tekst: "Posetilac Reddita je na sednici postavio pitanje. Moderator ga je uklonio kao duplikat i zaključao sednicu." },
-    { ko: ["tetka", "baba"], tekst: "Tetka iz Nemačke je rekla da je paradajz „kod nas“ lepši. Baba sa pijace joj od tada meri bez „za sreću“." },
-    { ko: ["upravnik", "filozof"], tekst: "Predsednik kućnog saveta traži tišinu od tri do pet. Kafanski filozof tada tek počinje da izlaže strategiju." }
+    { ko: ["tetka", "baba"], tekst: "Tetka iz Nemačke je rekla da je paradajz „kod nas“ lepši. Baba sa pijace joj od tada meri bez „za sreću“." }
   ],
 
   /* Savezi: kad su oba lika iz para u vladi, to je jedan pun pogodak više (i poeni za ocenu). */
   savezi: [
     { ko: ["naduvani", "burek"], tekst: "Naduvani lik i burek-majstor: jedan je stalno gladan, drugi stalno peče. Idealna saradnja." },
     { ko: ["cico", "student"], tekst: "Ćićo i večiti student: zajedno imaju dvadeset dve godine studija i nijednu diplomu. Razumeju se bez reči." },
-    { ko: ["baba", "konobar"], tekst: "Baba sa pijace i konobar starog kova: on naručuje, ona meri. Računi se slažu bez kalkulatora." },
-    { ko: ["bakaajvar", "smederevac"], tekst: "Baka sa ajvarom i šporet smederevac: paprike se peku, vlada miriše, niko ne žuri kući." },
     { ko: ["trubac", "slavski"], tekst: "Trubač i slavski gost: jedan svira, drugi ne odlazi. Raspoloženje u vladi je na vrhuncu." },
     { ko: ["jugo", "majstor"], tekst: "Jugo 45 i majstor koji dolazi sutra: fali samo jedan deo, i jedini je koga majstor ima." },
-    { ko: ["deda", "filozof"], tekst: "Deda sa kazanom i kafanski filozof: jedan toči, drugi tumači. Strategija je gotova do ponoći." },
     { ko: ["golub", "portir"], tekst: "Golub iz parka i portir: jedan gleda odozgo, drugi sa ulaza. Ništa ne promakne." },
     { ko: ["kafekuvarica", "salter"], tekst: "Kafe-kuvarica i šalterska službenica: pauza traje koliko treba, a posle nje se sve reši." },
     { ko: ["gastarbajter", "tetka"], tekst: "Gastarbajter i tetka iz Nemačke: porede sve sa „kod nas gore“. Vlada je dobila nove standarde, i lavove na ogradi." },
@@ -1606,17 +1497,10 @@ window.PODACI = {
     baba: { kapa: "marama", bojaKape: "#b5443a", naocare: "obicne", usta: "osmeh", odeca: "#4a5a8a", dodaci: ["rumenilo"] },
     salter: { kosa: "pundja", bojaKose: "ridja", naocare: "obicne", usta: "ravna", odeca: "#6a5a8a" },
     kum: { kosa: "zalizana", bojaKose: "crna", brkovi: "obicni", usta: "zubi", dodaci: ["lanac"], odeca: "#1f1f24" },
-    filozof: { kosa: "bokovi", bojaKose: "smedja", brada: "neobrijan", dodaci: ["nos"], oci: "srecne", usta: "osmeh", odeca: "#7a5a3a" },
     upravnik: { kosa: "kratka", bojaKose: "seda", naocare: "obicne", usta: "mrgud", dodaci: ["kravata"], odeca: "#5a6a5a" },
     majstor: { kapa: "kacket", bojaKape: "#2f6fb5", bojaKose: "smedja", brada: "neobrijan", dodaci: ["olovka"], odeca: "#2f6fb5", usta: "smesak" },
-    selektor: { kosa: "celav", brada: "neobrijan", dodaci: ["trenerka"], odeca: "#2a8a5a", usta: "otvorena", oci: "ljute" },
-    svekrva: { kosa: "kovrdzava", bojaKose: "seda", naocare: "obicne", usta: "skupljena", dodaci: ["ogrlica"], odeca: "#7a4a6a" },
-    sahista: { kapa: "beretka", bojaKape: "#4a4a4a", bojaKose: "bela", brada: "puna", usta: "ravna", odeca: "#5a6a4a" },
-    konobar: { kosa: "razdeljak", bojaKose: "crna", brkovi: "tanki", dodaci: ["leptir"], odeca: "#1f1f24", usta: "smesak" },
-    kontrolor: { kapa: "sapka", bojaKose: "smedja", brkovi: "obicni", oci: "ljute", usta: "mrgud", odeca: "#2a3550" },
     gastarbajter: { kosa: "zalizana", bojaKose: "crna", naocare: "suncane", usta: "zubi", dodaci: ["lanac"], odeca: "#f1eee6" },
     deda: { kapa: "subara", bojaKose: "seda", brkovi: "veliki", usta: "osmeh", dodaci: ["nos"], odeca: "#5a4a3a" },
-    bakaajvar: { kapa: "marama", bojaKape: "#2f6f4f", naocare: "obicne", usta: "osmeh", dodaci: ["rumenilo"], odeca: "#b5443a" },
     burek: { kapa: "kapa", bojaKape: "#fbfbf8", bojaKose: "crna", brkovi: "obicni", usta: "osmeh", odeca: "#fbfbf8" },
     slavski: { kosa: "kratka", bojaKose: "smedja", oci: "srecne", usta: "zubi", dodaci: ["nos","kravata"], odeca: "#3a4a6a" },
     trubac: { kapa: "kapa", bojaKape: "#5a6a3a", bojaKose: "crna", brkovi: "obicni", usta: "skupljena", dodaci: ["rumenilo"], odeca: "#fbfbf8" },
